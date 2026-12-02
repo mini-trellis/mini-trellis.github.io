@@ -25,7 +25,7 @@ Run project commands from the repository root. `mini-trellis --help`, `<command>
 | `platforms` | List configured agents | `--json` |
 | `uninstall` | Remove the project's integration and all of `.trellis/` | `--dry-run`, `-y` |
 
-Init and refresh accept `--claude`, `--codex`, `--cursor`, `--opencode`, `--pi`, `--omp`, `--kiro`, `--dsh`, `--codebuddy`, `--zcode`, `--antigravity`, and `--droid`. OpenCode also accepts `--opencode-version 1|2`.
+Init and refresh accept `--claude`, `--codex`, `--cursor`, `--trae`, `--opencode`, `--pi`, `--omp`, `--kiro`, `--dsh`, `--codebuddy`, `--zcode`, `--antigravity`, and `--droid`. OpenCode also accepts `--opencode-version 1|2`.
 
 For init, `-y` accepts defaults, `-s` skips existing files, and `-f` overwrites existing files. Prefer ordinary init and review its prompts when adding an integration. Refresh applies normal managed updates directly; replacements requiring confirmation are listed in one `[y/N]` prompt. See [upgrade and refresh](/upgrade/).
 
@@ -50,7 +50,7 @@ For init, `-y` accepts defaults, `-s` skips existing files, and `-f` overwrites 
 | --- | --- | --- |
 | `--cwd <path>` | recall, read, list, search, context, extract | Choose the project; defaults to the working directory |
 | `--source docs\|history\|all` | recall | Project documents (default), supported conversations, or both |
-| `--platform <name>` | recall and session commands | `claude`, `codex`, `opencode`, `pi`, `droid`, or `all`; defaults to all |
+| `--platform <name>` | recall and session commands | `claude`, `codex`, `opencode`, `pi`, `droid`, `antigravity`, or `all`; defaults to all |
 | `--global` | list, search, context, extract | Include all projects; recall rejects this option |
 | `--since`, `--until` | Session selection | Inclusive date bounds (`YYYY-MM-DD`) |
 | `--limit N` | recall, list, search, projects | Defaults: recall 3, list/search 50, projects 30 |
@@ -58,7 +58,7 @@ For init, `-y` accepts defaults, `-s` skips existing files, and `-f` overwrites 
 | `--turns N` | context | Matching turns to return; default 3 |
 | `--around N` | context | Neighboring turns per match; default 1 |
 | `--max-chars N` | recall, read, context | Output budget; defaults 3000 / 4000 / 6000 |
-| `--include-children` | search, context | Merge OpenCode V1 child sessions into parents |
+| `--include-children` | search, context | Merge OpenCode V1, Droid, or Antigravity child sessions into parents |
 | `--phase <name>` | extract | `brainstorm`, `implement`, or `all`; defaults to all |
 | `--json` | All memory commands except help | Machine-readable output |
 
@@ -86,7 +86,7 @@ These are instructions used inside the coding agent, rather than additional `min
 | --- | --- |
 | Claude Code / OpenCode | `/mini-trellis:remember` |
 | Codex / ZCode | `$mini-trellis-remember` or the named skill |
-| Pi / OMP / Kiro / Antigravity / Droid | `/mini-trellis-remember` |
+| Pi / OMP / Kiro / Antigravity / Droid / Trae | `/mini-trellis-remember` |
 | Cursor / DeepSeek Harness | `mini-trellis-remember` skill |
 | CodeBuddy | Named skill; CLI also supports `/mini-trellis:remember` |
 

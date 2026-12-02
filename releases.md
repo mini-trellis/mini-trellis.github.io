@@ -8,8 +8,9 @@ lang_peer: /zh/releases/
 ---
 # Releases
 
-The current release is [v0.4.3](/releases/v0.4.3/). The wall-time comparison with Trellis is still [v0.3.1](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail](/releases/benchmark-detail/).
+The current release is [v0.4.4](/releases/v0.4.4/). The wall-time comparison with Trellis is still [v0.3.1](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail](/releases/benchmark-detail/).
 
+- [v0.4.4](/releases/v0.4.4/)
 - [v0.4.3](/releases/v0.4.3/)
 - [v0.4.2](/releases/v0.4.2/)
 - [v0.4.1](/releases/v0.4.1/)

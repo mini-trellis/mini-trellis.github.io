@@ -11,7 +11,7 @@ source_path: "docs/agents_CN.md"
 
 # Agent 配置
 
-以下集成都可以使用项目 Markdown。启动入口、原始对话读取和 compact 恢复因平台而异。本页对应 v0.4.3。
+以下集成都可以使用项目 Markdown。启动入口、原始对话读取和 compact 恢复因平台而异。本页对应 v0.4.4。
 
 <a id="capabilities"></a>
 ## 平台能力
@@ -21,6 +21,7 @@ source_path: "docs/agents_CN.md"
 | Claude Code | `--claude` | SessionStart | 支持 | 当前会话与压缩边界 |
 | Codex | `--codex` | 信任后的项目 Hook | 支持 | 当前会话与压缩边界 |
 | Cursor | `--cursor` | 本地 sessionStart 与技能 | — | 已保存的项目文档 |
+| Trae IDE | `--trae` | 新会话 SessionStart 与技能 | — | 已保存的项目文档 |
 | OpenCode V1 | `--opencode --opencode-version 1` | 插件 | 支持 | 手动选择会话 |
 | OpenCode V2 | `--opencode` | 每次模型请求 | — | 已保存的项目文档 |
 | Pi | `--pi` | 扩展与命令 | 支持 | 手动选择会话 |
@@ -29,7 +30,7 @@ source_path: "docs/agents_CN.md"
 | DeepSeek Harness | `--dsh` | 项目说明与技能 | — | 已保存的项目文档 |
 | CodeBuddy CLI / IDE | `--codebuddy` | SessionStart 与技能 | — | 已保存的项目文档 |
 | ZCode | `--zcode` | 信任后的 SessionStart | — | 已保存的项目文档 |
-| Google Antigravity | `--antigravity` | 项目技能与支持版本的 SessionStart | — | 已保存的项目文档 |
+| Google Antigravity | `--antigravity` | SessionStart 与技能 | 支持 | 当前会话与压缩边界 |
 | Factory Droid | `--droid` | SessionStart 与技能 | 支持 | 当前会话与压缩边界 |
 
 “—”表示尚未解析该平台的原始对话。可以提供 Markdown/文本导出供 [session-insight](/zh/history/) 整理。同一仓库可组合多个初始化参数。
@@ -66,6 +67,8 @@ mini-trellis init -u 你的名字 --cursor -y
 
 init 会写入 `AGENTS.md` 里的托管说明、`.cursor/skills/` 下的三个技能，以及只注册 `sessionStart` 的 `.cursor/hooks.json`。记录用技能 `mini-trellis-remember`。找回用 `mini-trellis mem recall`，摘录缺条件时再 `mem read`。
 
+启动上下文从当前 Cursor 项目读取，即使启动环境还带有其他 Agent 的项目路径。
+
 Cursor 本地 `sessionStart` 短入口已在 3.27.22 验证。确认整体使用效果时，新开会话并让 Agent 找回一条已保存的规则。短入口不可用时，也可以使用 `AGENTS.md` 和 `mem recall`。Cursor 托管云端不运行 `sessionStart`，自托管机器仍未验证。不解析 Cursor 对话历史。
 
 第一次这样走：
@@ -84,6 +87,22 @@ Cursor 本地 `sessionStart` 短入口已在 3.27.22 验证。确认整体使用
 | hook 成功了，模型却没有 recall 说明 | 根据 `AGENTS.md` 的项目入口，在新会话中明确要求执行 `mini-trellis mem recall`。 |
 | `cursor-config` 警告 | 按详情处理：先修正 JSON 或 hook 结构错误；缺少注册时运行 `init --cursor` 补回。用户 hook 会保留。 |
 | Cursor 托管云端 Agent | 不跑 `sessionStart`。仓库里的笔记还在，需要时自己 recall。 |
+
+<a id="trae"></a>
+## Trae IDE
+
+```bash
+mini-trellis init -u 你的名字 --trae
+mini-trellis doctor
+```
+
+在 Trae 中打开项目，将目录设为可信，在「设置 → Hooks → 项目」启用「已配置的 Hooks」。审查 SessionStart 命令后开启新对话并发送第一条消息，再运行 `mini-trellis doctor` 检查 Hook 执行情况。初始化安装 `.trae/skills/` 下的三个项目技能，在 `.trae/hooks.json` 注册一个 SessionStart。使用 `/mini-trellis-remember` 保存确认的知识，在后续会话中通过 `mem recall`、`mem read` 找回项目文档。
+
+Trae 当前文档中的 SessionStart 只对应新建会话（`source: startup`）。不解析 Trae 原始对话和压缩边界；跨会话复用依靠已保存的 Markdown。Trae 自带的项目记忆与已更新文档冲突时，按文档中的最新确认和更正记录核对当前规则。
+
+重复 init 和 refresh 保留用户 Hook 与设置。Hook JSON 或结构无效时，在写入资产前停止更新。旧项目加装 Trae 时会更新所需的受管会话与锁模块；这些模块有本地修改时，需通过 refresh 审查更新。卸载移除 mini-trellis 的注册和技能，保留用户 Hook 与技能。
+
+接入依据为 [Trae IDE Hook 合同](https://docs.trae.cn/ide_hook-configuration-reference)和[项目技能发现规则](https://docs.trae.cn/ide_skills)。
 
 <a id="opencode"></a>
 ## OpenCode V1 与 V2
@@ -228,11 +247,13 @@ mini-trellis doctor
 
 与 Codex、ZCode 共用 `.agents/skills/` 中的 remember、session-insight、update-spec。用 `/mini-trellis-remember` 保存决定，后续在新会话用 `mini-trellis mem recall <关键词>` 找到原项目约定。
 
-项目的 `.agents/hooks.json` 注册 `mini-trellis-session-start`。在 CLI 的 `/hooks` 或桌面端自定义面板核对该组，再开启新会话。`doctor` 显示注册与最近观察到的执行。
+项目的 `.agents/hooks.json` 在 `mini-trellis-session-start` 组中注册 `SessionStart` 和 `PreInvocation`。在 CLI 的 `/hooks` 或桌面端自定义面板核对该组，再开启新会话。`doctor` 显示注册与最近观察到的执行。
 
 现行版本使用 `.agents/` 并支持 `SessionStart`。CLI 从 1.5.4 起提供 `cwd`，早期输入则根据挂载目录定位同一个已初始化项目。只识别 `.agent/skills` 或没有 `SessionStart` 的旧版，可以打开项目根目录，让 Agent 读取 `AGENTS.md` 或按文件路径使用共享技能。参见官方[技能](https://antigravity.google/docs/skills)与 [Hook](https://antigravity.google/docs/hooks) 说明。
 
-用 `mini-trellis refresh --antigravity --dry-run` 预览更新。刷新保留已有 Hook 组和启用状态。旧自定义目录已有同名技能时，先移动或改名，再启用共享技能。
+对话压缩后，`PreInvocation` 提供一次交接提示，要求 Hook 输入包含 `hookEventName`，CLI 从 1.5.4 起提供该字段。运行 `mini-trellis mem context <conversationId> --platform antigravity` 可读取压缩前的对话。历史读取器依次检查 `ANTIGRAVITY_APP_DATA_DIR` 和 `~/.gemini/` 下的 `antigravity-cli`、`antigravity`、`antigravity-ide`。多工作区会话在每个所属工作区都可查到。为 search 或 context 加上 `--include-children` 可包含子会话。
+
+仅注册了 SessionStart 的旧版可通过 `mini-trellis refresh --antigravity` 升级，添加 `--dry-run` 可预览。刷新保留已有 Hook 组和启用状态。旧自定义目录已有同名技能时，先移动或改名，再启用共享技能。
 
 <a id="droid"></a>
 ## Factory Droid
