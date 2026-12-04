@@ -11,7 +11,7 @@ source_path: "docs/index.md"
 
 # Documentation
 
-mini-trellis keeps project knowledge in Markdown and provides separate document and conversation searches. These guides describe **v0.4.4**.
+mini-trellis keeps project knowledge in Markdown and provides separate document and conversation searches. These guides describe **v0.4.5**.
 
 ## Start here
 
