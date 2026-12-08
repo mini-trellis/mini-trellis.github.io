@@ -10,8 +10,9 @@ lang_peer: /releases/
 
 # 版本说明
 
-当前版本是 [v0.4.5](/zh/releases/v0.4.5/)。和 Trellis 的耗时对比仍是 [v0.3.1](/releases/v0.3.1/)。每次运行的数字在 [评测详情](/releases/benchmark-detail/)。
+当前版本是 [v0.4.6](/zh/releases/v0.4.6/)。和 Trellis 的耗时对比仍是 [v0.3.1](/releases/v0.3.1/)。每次运行的数字在 [评测详情](/releases/benchmark-detail/)。
 
+- [v0.4.6](/zh/releases/v0.4.6/)
 - [v0.4.5](/zh/releases/v0.4.5/)
 - [v0.4.4](/zh/releases/v0.4.4/)
 - [v0.4.3](/zh/releases/v0.4.3/)
