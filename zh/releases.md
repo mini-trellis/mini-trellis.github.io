@@ -12,6 +12,8 @@ lang_peer: /releases/
 
 当前版本是 [v0.4.6](/zh/releases/v0.4.6/)。和 Trellis 的耗时对比仍是 [v0.3.1](/releases/v0.3.1/)。每次运行的数字在 [评测详情](/releases/benchmark-detail/)。
 
+**试用候选版** [v0.5.0-rc.1](/zh/releases/v0.5.0-rc.1/) — 用项目知识规划任务，并从原计划跨会话继续到交付。
+
 - [v0.4.6](/zh/releases/v0.4.6/)
 - [v0.4.5](/zh/releases/v0.4.5/)
 - [v0.4.4](/zh/releases/v0.4.4/)
