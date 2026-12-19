@@ -87,6 +87,8 @@ Then confirm a correction to 4 total attempts for idempotent transient failures,
 
 [Factory Droid setup](/agents/#droid)
 
+[MiniMax Code setup](/agents/#minimax)
+
 <a id="upgrade-and-refresh"></a>
 [Upgrade and refresh](/upgrade/)
 
