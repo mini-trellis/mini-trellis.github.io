@@ -8,16 +8,53 @@
           "url": "/docs/"
         },
         {
+          "title": "Your first search",
+          "url": "/first-run/"
+        },
+        {
           "title": "Install and get started",
           "url": "/install/"
         },
         {
-          "title": "How it works",
-          "url": "/how-it-works/"
+          "title": "Why mini works this way",
+          "url": "/design/"
         },
         {
-          "title": "Examples",
+          "title": "How it works",
+          "url": "/how-it-works/"
+        }
+      ]
+    },
+    {
+      "title": "Examples",
+      "items": [
+        {
+          "title": "Prompts by task",
           "url": "/scenarios/"
+        },
+        {
+          "title": "Save a decision and find it again",
+          "url": "/case-memory/"
+        },
+        {
+          "title": "Turn a project rule into a release plan",
+          "url": "/case-plan/"
+        },
+        {
+          "title": "Hand the work to a fresh session",
+          "url": "/case-handoff/"
+        },
+        {
+          "title": "Find the original among 124 plans",
+          "url": "/case-find-plan/"
+        },
+        {
+          "title": "One link. Two jobs.",
+          "url": "/case-guide-links/"
+        },
+        {
+          "title": "Change the engine. Finish the order.",
+          "url": "/case-order-handoff/"
         }
       ]
     },
@@ -63,7 +100,7 @@
       "title": "Maintenance",
       "items": [
         {
-          "title": "Migrating from Trellis",
+          "title": "Migrate an existing project",
           "url": "/migration/"
         },
         {
@@ -84,7 +121,7 @@
       "title": "Project",
       "items": [
         {
-          "title": "Benchmarks",
+          "title": "Project knowledge experiments",
           "url": "/benchmarks/"
         },
         {
@@ -107,16 +144,53 @@
           "url": "/zh/docs/"
         },
         {
+          "title": "第一次检索",
+          "url": "/zh/first-run/"
+        },
+        {
           "title": "安装与快速开始",
           "url": "/zh/install/"
         },
         {
-          "title": "工作原理",
-          "url": "/zh/how-it-works/"
+          "title": "mini 为什么这样设计",
+          "url": "/zh/design/"
         },
         {
-          "title": "使用场景",
+          "title": "工作原理",
+          "url": "/zh/how-it-works/"
+        }
+      ]
+    },
+    {
+      "title": "使用案例",
+      "items": [
+        {
+          "title": "按场景选提示词",
           "url": "/zh/scenarios/"
+        },
+        {
+          "title": "存下一条决定，下次找回原文",
+          "url": "/zh/case-memory/"
+        },
+        {
+          "title": "把项目约定变成发布计划",
+          "url": "/zh/case-plan/"
+        },
+        {
+          "title": "换个会话，把下一份成果交回来",
+          "url": "/zh/case-handoff/"
+        },
+        {
+          "title": "从 124 份计划找回原来那一份",
+          "url": "/zh/case-find-plan/"
+        },
+        {
+          "title": "同一个链接，两种结果",
+          "url": "/zh/case-guide-links/"
+        },
+        {
+          "title": "换掉引擎，那笔订单还得付得成",
+          "url": "/zh/case-order-handoff/"
         }
       ]
     },
@@ -162,7 +236,7 @@
       "title": "维护与支持",
       "items": [
         {
-          "title": "从 Trellis 迁移",
+          "title": "迁移已有项目",
           "url": "/zh/migration/"
         },
         {
@@ -183,7 +257,7 @@
       "title": "项目",
       "items": [
         {
-          "title": "性能评测",
+          "title": "项目知识实验记录",
           "url": "/zh/benchmarks/"
         },
         {

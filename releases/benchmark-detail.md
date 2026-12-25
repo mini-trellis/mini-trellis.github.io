@@ -1,11 +1,14 @@
 ---
 layout: default
-title: "Benchmark detail"
+title: "v0.3.1 · Claude Code 端到端对照记录"
 nav_order: 7
 parent: "Releases"
 lang: zh
-lang_peer: /releases/
+lang_fallback: /releases/
 ---
+
+# v0.3.1 · Claude Code 端到端对照记录
+
 这次评测的目标很直接：在**同一套项目代码、同一份 `.trellis` 业务知识库、同一个 Claude Code、同一个模型与思考程度**下，实测把项目接入从 `Trellis` 换成 `mini-trellis` 后，完成同样的开发任务能不能更快、更省 Token。
 
 测试涵盖空载启动、日常写代码、查项目规范、按规范写实现，以及跨会话记规则与迭代修改，共 6 组任务，每组独立跑 3 次。结果显示：在两边自动检查全部通过的前提下，**`mini-trellis` 在每一组任务上都比 `Trellis` 更快、处理 Token 更低；全部任务累计耗时减少 38.4%（提速 1.62×），累计处理 Token 减少 40.1%（少用 162.7 万 Token）。**

@@ -10,10 +10,18 @@ lang_peer: /releases/
 
 # 版本说明
 
-当前版本是 [v0.4.8](/zh/releases/v0.4.8/)。和 Trellis 的耗时对比仍是 [v0.3.1](/releases/v0.3.1/)。每次运行的数字在 [评测详情](/releases/benchmark-detail/)。
+**当前正式版 [v0.5.0](/zh/releases/v0.5.0/)** · 项目知识按需检索，Plan 定目标，Task 接回同一份计划。
 
-**试用候选版** [v0.5.0-rc.4](/zh/releases/v0.5.0-rc.4/) — 按目标找回任务，带着项目知识继续。RC.4 增加 MiniMax Code 支持。
+[首次安装](/zh/install/) · [升级已有项目](/zh/upgrade/) · 从 RC 切回正式版请运行 `mini-trellis upgrade --tag latest`。
 
+## 历史版本
+
+历史耗时对比来自 [v0.3.1](/releases/v0.3.1/)。每次运行的数字在 [评测详情](/releases/benchmark-detail/)。
+
+- [v0.5.0-rc.4](/zh/releases/v0.5.0-rc.4/)
+- [v0.5.0-rc.3](/zh/releases/v0.5.0-rc.3/)
+- [v0.5.0-rc.2](/zh/releases/v0.5.0-rc.2/)
+- [v0.5.0-rc.1](/zh/releases/v0.5.0-rc.1/)
 - [v0.4.8](/zh/releases/v0.4.8/)
 - [v0.4.7](/zh/releases/v0.4.7/)
 - [v0.4.6](/zh/releases/v0.4.6/)

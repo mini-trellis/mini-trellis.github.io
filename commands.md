@@ -21,7 +21,7 @@ Run project commands from the repository root. `mini-trellis --help`, `<command>
 | `migrate` | Convert a Trellis installation | `--dry-run`, `-y`, `--opencode-version <version>` |
 | `upgrade` | Update the global CLI and refresh the current initialized project | `--dry-run`, `--tag <tag-or-version>` |
 | `refresh` | Update managed project files | `--dry-run`, `--json`, agent flags, `--opencode-version <version>` |
-| `doctor` | Inspect configuration, files, and the last observed hook result | `--json` |
+| `doctor` | Inspect configuration, files and the last observed hook run. It can also [locate missing managed entries and scripts](/upgrade/#check-capabilities) | `--json` |
 | `platforms` | List configured agents | `--json` |
 | `uninstall` | Remove the project's integration and all of `.trellis/` | `--dry-run`, `-y` |
 
@@ -78,9 +78,23 @@ These are instructions used inside the coding agent, rather than additional `min
 
 | Skill | Use it for |
 | --- | --- |
-| `mini-trellis-remember` | Update the owning topic. Add a dated journal only when useful or requested |
-| `mini-trellis-update-spec` | Maintain a durable project convention |
-| `mini-trellis-session-insight` | Organize selected conversations or text exports into project documents |
+| `mini-trellis-remember` | Save a confirmed correction, research finding or project description in its owning document. Add a dated journal only when useful or requested. |
+| `mini-trellis-plan` | Ground a plan in the project, clarify decisions and define acceptance. |
+| `mini-trellis-task` | Report progress, execute, verify or hand off the original plan. Find plans by goal and review open work without making changes. [Example](/using/#follow-a-plan) |
+| `mini-trellis-update-spec` | Maintain a durable contract and its index. Keep an existing docs contract in place. |
+| `mini-trellis-session-insight` | Find project evidence or local history. Organize selected records on request. Check for conflicts, duplicates and broken links without editing. |
+
+### Finding plans with the installed helper
+
+A new project may have no `.trellis/work/` directory yet. In that case `list` returns `not_found` without creating the directory. If you expect a plan, check the project root and where the plan was saved.
+
+Run `python3 .trellis/scripts/task_record.py list` from the project root. It checks up to 100 directory entries per batch. A page can end sooner for large results. When `truncated` is true, pass the returned `next_offset` to `python3 .trellis/scripts/task_record.py list --offset 100`, replacing 100 with that value. The offset includes skipped files. Combine the original paths across batches and restart if the directory changes. Review `issues` for unreadable or missing originals. Listing works without a session ID and leaves selections unchanged. [How Task reviews the results](/using/#follow-a-plan)
+
+If the host cuts off the JSON, retry the **same offset** with a smaller batch, such as `python3 .trellis/scripts/task_record.py list --offset 0 --limit 10`. Use the returned `next_offset` for the next call. The limit counts 1–100 directory entries, including skipped files. The list reads a file prefix and shows up to 320 characters from the first nonempty line. `first_line_truncated` flags a clipped or unavailable first line even on the final page. Search the originals for the requested issue or goal.
+
+In Codex, `python3 .trellis/scripts/task_record.py selected --host codex` checks the selected original. Use `--host claude` for Claude Code. `whole_plan` indicates that the command returned the entire short plan. SessionStart reserves space for project knowledge and recovery instructions, then includes the plan only if it fits in full. With `excerpt_omitted`, open the original path. For files over 1,000,000 bytes the helper checks the location without validating the encoding of the entire file. `current_lines` can point to a conventional heading, or `opening_lines` to the opening of another layout. Both are optional and give inclusive line numbers starting at 1. Conditions and acceptance can be elsewhere. Refresh locations after edits.
+
+### Recording by host
 
 | Agent | Recording entry |
 | --- | --- |

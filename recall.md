@@ -34,6 +34,14 @@ Illustrative output:
 
 Copy the actual `ref` from your output. One document hit can show two matching sections with source line numbers. `read` expands both from the same reference and reports a changed source. Excerpts from nested Markdown sections include the enclosing headings and as much of their introduction as the budget allows. Archive and supersession labels carry through to `read`. See [changed decisions](/writing-notes/#changed-decisions).
 
+`read` checks a known document at its recorded location. New refs from a Markdown link also identify the source document so that `read` can verify the link. Unrelated documents do not consume the discovery budget for those lookups. Older indirect refs may still need a bounded search. A `ref-scope-unverified` warning means that search could not confirm an eligible source.
+
+For an explicit `superseded_by` path, recall also checks the successor against the document source policy when the scan did not reach it. A scan can remain `incomplete` while returning the current successor. An unverified source reports `lineageFault: bounded`; a missing or excluded target reports `missing-target`.
+
+Try an exact business identifier such as `P0-3`. Full-width forms and surrounding punctuation are supported. `P0-30` alone cannot establish a match for `P0-3`. Keep meaningful short terms, including numbers, in the query. With equal coverage, evidence in a topic can take priority over repeated journal entries and matches confined to index titles or link labels. Use an explicit path to look up a specific record. Check the source and version before using a rule.
+
+Excerpts give matched sections priority and use spare space for neighboring passages. A partial document read gives the path and starting point for checking the original. Look for conditions beyond the excerpt. Recall reserves room for matches and references before quoting a replacement that has not already been shown. If the remaining space cannot fit its entire body, `successorExcerptOmitted` and `truncated` signal the omission. Open the path in `supersededBy` for the current rule. An existing replacement beyond the file read budget reports `bounded`. The old ref still reads the old document.
+
 <a id="sources"></a>
 ## Document sources
 
@@ -44,9 +52,15 @@ Copy the actual `ref` from your output. One document hit can show two matching s
 | `docs/` and `doc/` | Markdown and MDX, read as text |
 | Relative Markdown links | One bounded expansion level within the repository |
 
+A link in the root README can use `notes/%E7%BB%93%E8%AE%BA.md`, `notes/结论%201.md` or `<notes/结论 1.md>`. Discovery and `read` interpret the destination the same way. Removing the only eligible link prevents an old ref from returning the target text. A navigation entry in `.trellis/index.md` alone does not add a package to the scan. [Journal links](/writing-notes/#journal-links) have a separate scope.
+
 Ordinary documents respect `.gitignore`. Runtime files, scripts, secret-like filenames, and dependency/build directories are excluded. Discovery has file, size, depth, and time limits. Warnings and `incomplete` identify a partial search.
 
 The local transcript readers cover Claude Code, Codex, OpenCode V1, Pi, Factory Droid, and Antigravity. Platform support is listed in [Agent setup](/agents/#capabilities).
+
+Codex history includes `.jsonl` and Zstandard-compressed `.jsonl.zst` files in `~/.codex/sessions/` and `~/.codex/archived_sessions/`. Within the selected project, active sessions take priority over archived copies. A readable plain file takes priority over its compressed sibling. Existing refs still work after compression or archiving if the referenced dialogue is unchanged.
+
+If a file is unreadable, `recall` reports `incomplete` and keeps other hits. If decoding fails after some records were read, it keeps those records and warns of a `history-gap`. When JSON output would exceed the character budget, `recall` and `read` summarize repeated history warnings before dropping results. File details remain available on stderr.
 
 ## Choose a useful query
 
@@ -64,7 +78,7 @@ mini-trellis mem context <full-session-id> --platform claude --grep "retry"
 
 Session commands default to the current project. Use `--cwd /path/to/project` to select another project, or `--global` on session commands to broaden the scope. `recall` is always project-scoped and rejects `--global`. A platform filter narrows the conversations searched with `--source history` or `--source all`.
 
-`mem projects` lists known project paths. Text output can shorten session IDs; copy the full ID from JSON for context lookup. Ambiguous IDs are reported so you can narrow the project and platform.
+`mem projects` lists known project paths. Text output can shorten session IDs; copy the full ID from JSON for context lookup. Ambiguous IDs are reported so you can narrow the project and platform. `context --grep` uses the same width normalization and identifier boundaries as `recall`. Space-separated terms must appear in the same turn.
 
 <a id="compact"></a>
 ## After compact

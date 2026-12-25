@@ -11,14 +11,32 @@ source_path: "docs/agents.md"
 
 # Agent setup
 
-All listed integrations can use project Markdown. Startup delivery, raw conversation reading, and compact recovery depend on the platform. This page covers v0.4.8.
+This guide covers the integrations in 0.5.0. Codex, Claude Code and Antigravity are the primary maintenance focus. Work on the other integrations follows user feedback.
 
 ## Capabilities
 
+<a id="task-continuity"></a>
+### Picking up a plan
+
+After initialization or refresh with this version, every integration below provides Plan, Task, remember, update-spec and session-insight through native skill, command or prompt entries. Give Task the original Markdown plan path on any host. Codex and Claude Code can also locate a plan you explicitly selected in the same checkout when the host supplies a reliable session ID. Your current request determines whether Task reports progress or continues work.
+
+| Host | Five capabilities | Recovery of a selected plan |
+| --- | --- | --- |
+| Codex | All five | The project hook registers `startup`, `resume`, `clear` and `compact`. Once trusted, it can supply the selected plan on startup, resume and compact. |
+| Claude Code | All five | The project hook can recover a selection on startup, ordinary resume and compact. [Check and refresh the integration](/upgrade/#check-capabilities) in older projects. |
+| Antigravity | All five | SessionStart provides project knowledge and PreInvocation can deliver a post-compaction handoff. Task can find a plan by goal or use the supplied path. Antigravity has no `task_record` session binding. |
+| Other listed integrations | All five | Give Task a goal or the original path to resume work. |
+
+On Codex and Claude Code, `clear` skips the previously selected plan. A missing or unreadable original leaves the selection intact. A shared `.agents/skills/` directory alone cannot identify the configured hosts. When moving to a fresh session or another host, share the plan and its referenced files. Treat a preview as a hint. Reopen the original to check any hold and the scope of the current request before acting. [Try a handoff](/case-handoff/)
+
+In any integration, Task can also [find plans by goal](/case-find-plan/) in the current project.
+
+### Project knowledge and conversation history
+
 | Agent | Init flag | Knowledge entry | Local history | Compact handoff |
 | --- | --- | --- | --- | --- |
-| Claude Code | `--claude` | SessionStart | Yes | Current session / boundary |
-| Codex | `--codex` | Project hook, after trust | Yes | Current session / boundary |
+| Claude Code | `--claude` | SessionStart, including resume | Yes | Current session / boundary |
+| Codex | `--codex` | Trusted project hook, including resume | Yes | Current session / boundary |
 | Cursor | `--cursor` | Local sessionStart and skills | — | Saved project documents |
 | Trae IDE | `--trae` | Startup SessionStart and skills | — | Saved project documents |
 | OpenCode V1 | `--opencode --opencode-version 1` | Plugin | Yes | Select session manually |
@@ -30,7 +48,7 @@ All listed integrations can use project Markdown. Startup delivery, raw conversa
 | MiniMax Code | `--mcode` | Skills and opt-in SessionStart | — | Saved project documents |
 | CodeBuddy CLI / IDE | `--codebuddy` | SessionStart and skills | — | Saved project documents |
 | ZCode | `--zcode` | SessionStart, after trust | — | Saved project documents |
-| Google Antigravity | `--antigravity` | SessionStart and skills | Yes | Current session / boundary |
+| Google Antigravity | `--antigravity` | SessionStart, PreInvocation and skills | Yes | Current session / boundary |
 | Factory Droid | `--droid` | SessionStart and skills | Yes | Current session / boundary |
 
 A dash means native transcripts are not parsed. You can supply Markdown/text exports to [session-insight](/history/). Combine init flags to use more than one agent in a repository.
@@ -64,7 +82,7 @@ Use `$mini-trellis-remember`. Project trust and hook trust are checked separatel
 mini-trellis init -u your-name --cursor -y
 ```
 
-Init writes the managed block in `AGENTS.md`, three skills under `.cursor/skills/`, and a `.cursor/hooks.json` that registers only `sessionStart`. Record with the `mini-trellis-remember` skill. Recall with `mini-trellis mem recall`, then `mem read` when the excerpt is missing a condition.
+Init writes the managed block in `AGENTS.md`, the project skills under `.cursor/skills/`, and a `.cursor/hooks.json` that registers only `sessionStart`. Record with the `mini-trellis-remember` skill. Recall with `mini-trellis mem recall`, then `mem read` when the excerpt is missing a condition.
 
 Startup context comes from the current Cursor project, even when the launch environment contains another agent's project path.
 
@@ -95,7 +113,7 @@ mini-trellis init -u your-name --trae
 mini-trellis doctor
 ```
 
-Open the project in Trae, trust its directory, and enable the configured hooks under Settings → Hooks → Project. Review the SessionStart command, then start a new conversation and send its first message. Run `mini-trellis doctor` again to check the observed hook execution. Init writes three project skills under `.trae/skills/` and one SessionStart registration in `.trae/hooks.json`. Use `/mini-trellis-remember` to save confirmed knowledge; `mem recall` and `mem read` find the project documents in later sessions.
+Open the project in Trae, trust its directory, and enable the configured hooks under Settings → Hooks → Project. Review the SessionStart command, then start a new conversation and send its first message. Run `mini-trellis doctor` again to check the observed hook execution. Init writes five project skills under `.trae/skills/` and one SessionStart registration in `.trae/hooks.json`. Use `/mini-trellis-remember` to save confirmed knowledge; `mem recall` and `mem read` find the project documents in later sessions.
 
 Trae currently documents SessionStart for new sessions (`source: startup`). Native conversation history and compression boundaries are not parsed; saved Markdown remains available across sessions. If Trae's built-in project memory conflicts with an updated document, check the document's latest confirmed rule and correction record.
 
@@ -153,7 +171,7 @@ Repeated init and refresh preserve user hooks, environment and permissions. Inva
 <a id="zcode"></a>
 ## ZCode (Z.ai)
 
-Install the three project skills under `.agents/skills/`, shared with Codex, and a SessionStart hook in `.zcode/config.json`:
+Install the project skills under `.agents/skills/`, shared with Codex, and a SessionStart hook in `.zcode/config.json`:
 
 ```bash
 mini-trellis init -u your-name --zcode -y
@@ -230,7 +248,7 @@ mini-trellis init -u your-name --kiro -y
 kiro-cli chat --v3
 ```
 
-Open the project and accept Kiro's workspace trust prompt. `.kiro/hooks/mini-trellis.json` registers SessionStart, and `.kiro/skills/` contains remember, session-insight and update-spec. Start a new session to load the short project entry; use `/mini-trellis-remember` to save a confirmed decision and `mini-trellis mem recall <query>` to retrieve it later. After compact, use the saved project notes through `AGENTS.md` and recall.
+Open the project and accept Kiro's workspace trust prompt. `.kiro/hooks/mini-trellis.json` registers SessionStart, and `.kiro/skills/` contains remember, session-insight, update-spec, plan and task. Start a new session to load the short project entry; use `/mini-trellis-remember` to save a confirmed decision and `mini-trellis mem recall <query>` to retrieve it later. After compact, use the saved project notes through `AGENTS.md` and recall.
 
 `refresh --kiro` updates installed assets, and `doctor` checks registration and the latest execution. Existing Trellis projects use `mini-trellis migrate` to replace their Trellis skills, agents and workflow hook with this project entry. Kiro uses the [current standalone hook format](https://kiro.dev/docs/hooks/) and [Agent Skills](https://kiro.dev/docs/skills/).
 
@@ -244,7 +262,7 @@ mini-trellis init -u your-name --antigravity -y
 mini-trellis doctor
 ```
 
-The integration shares remember, session-insight, and update-spec with Codex and ZCode under `.agents/skills/`. Use `/mini-trellis-remember` to save a decision and `mini-trellis mem recall <query>` to find the project rule in a later session.
+The integration shares remember, session-insight, update-spec, plan, and task with Codex and ZCode under `.agents/skills/`. Use `/mini-trellis-remember` to save a decision and `mini-trellis mem recall <query>` to find the project rule in a later session.
 
 The project `.agents/hooks.json` registers `SessionStart` and `PreInvocation` in the `mini-trellis-session-start` group. Check the group in `/hooks` in the CLI or in the desktop Customizations panel, then open a new session. `doctor` reports the installed registration and the last observed execution.
 
@@ -262,7 +280,7 @@ mini-trellis init -u your-name --droid -y
 droid
 ```
 
-Run both commands from the project root. Init installs remember, session-insight and update-spec under `.factory/skills/`, the hook script `.factory/hooks/session-start.py`, and a SessionStart registration (`startup|resume|clear|compact`) in the project’s active hook configuration. New projects use `.factory/hooks.json`. When `SessionStart` already comes from `.factory/settings.json` or the legacy `.factory/hooks/hooks.json`, mini-trellis updates it there. The hook command uses a project-relative path, so start `droid` from the project root. Check the entry in `/hooks`, then open a new session.
+Run both commands from the project root. Init installs remember, session-insight, update-spec, plan and task under `.factory/skills/`, the hook script `.factory/hooks/session-start.py`, and a SessionStart registration (`startup|resume|clear|compact`) in the project’s active hook configuration. New projects use `.factory/hooks.json`. When `SessionStart` already comes from `.factory/settings.json` or the legacy `.factory/hooks/hooks.json`, mini-trellis updates it there. The hook command uses a project-relative path, so start `droid` from the project root. Check the entry in `/hooks`, then open a new session.
 
 Record with `/mini-trellis-remember`. Local history is read from `~/.factory/sessions/`. Subagent sessions list their parent session, and injected reminders, skill bodies and UI notices are left out of the dialogue. The compact handoff includes the session ID; use it with `mini-trellis mem context <full-session-id> --platform droid`.
 
@@ -281,9 +299,11 @@ Run these commands from the project root. To add MiniMax Code to an existing pro
 
 By default, `refresh` detects MiniMax Code through mini-trellis skills or installation records. A project's own `.minimax/hooks/session-start.py` does not trigger setup. If that script conflicts with the integration, `init --mcode` and `refresh --mcode` stop and preserve the file.
 
-mini-trellis maintains project instructions in `AGENTS.md` and installs three skills in [MiniMax Code's project skill directory](https://github.com/MiniMax-AI/minimax-code/blob/main/docs/tui-capabilities.md#skill-directory-links) at `.minimax/skills/`. Start a new session and check `/skills`. Save decisions with `/mini-trellis-remember`, maintain contracts with `/mini-trellis-update-spec`, and use `/mini-trellis-session-insight` to find project knowledge or organize Markdown from `/export`.
+Git may check the script out with CRLF line endings. Starting with RC.4, if the rest of the script matches the template or the recorded installation, it can go through normal refresh. Run `mini-trellis refresh --dry-run` first. If prompted to overwrite, review each listed file before confirming.
 
-For automatic context, review `.minimax/hooks/session-start.py` and its entry in `.minimax/hooks.json`. In a client with project hook settings, enable the project and `mini-trellis-session-start`, then start a fresh `mcode` session from the project root. [MiniMax Code controls both switches](https://github.com/MiniMax-AI/minimax-code/blob/83d6ef829e74471eef2ab0adfac9fad361c71967/packages/local-runtime-v2/src/service/hook-config/turn-hook-source.ts#L174-L202). If your client has no such controls, project instructions and all three skills still work. mini-trellis leaves user settings unchanged.
+mini-trellis maintains project instructions in `AGENTS.md` and installs five skills in [MiniMax Code's project skill directory](https://github.com/MiniMax-AI/minimax-code/blob/main/docs/tui-capabilities.md#skill-directory-links) at `.minimax/skills/`. Start a new session and check `/skills`. Save decisions with `/mini-trellis-remember`, maintain contracts with `/mini-trellis-update-spec`, and use `/mini-trellis-session-insight` to find project knowledge or organize Markdown from `/export`. Create a plan with `/mini-trellis-plan`. To continue in another session, give `/mini-trellis-task` the original plan path.
+
+For automatic context, review `.minimax/hooks/session-start.py` and its entry in `.minimax/hooks.json`. In a client with project hook settings, enable the project and `mini-trellis-session-start`, then start a fresh `mcode` session from the project root. [MiniMax Code controls both switches](https://github.com/MiniMax-AI/minimax-code/blob/83d6ef829e74471eef2ab0adfac9fad361c71967/packages/local-runtime-v2/src/service/hook-config/turn-hook-source.ts#L174-L202). If your client has no such controls, project instructions and all five skills still work. mini-trellis leaves user settings unchanged.
 
 SessionStart sends a short project overview and catalog. When you resume a session, the hook skips an unchanged overview. After compaction or a clear, it sends the overview again. `mini-trellis doctor` checks registration and reports the last observed execution. The host still controls whether the hook can run in the next session.
 

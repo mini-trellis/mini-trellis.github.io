@@ -18,16 +18,16 @@ Start with the document that already explains the topic. Write the decision, its
 | Material | Recommended home |
 | --- | --- |
 | Project purpose, modules, implemented behavior | Existing README or architecture guide |
-| A rule future changes should follow | `.trellis/spec/` |
-| An investigation, alternatives, or rejected approach | `.trellis/research/` |
-| Status, test runs and next steps | Existing plan or report |
-| Dated milestone or handoff | `.trellis/workspace/<name>/journal-*.md` |
+| A confirmed or corrected rule that applies to future changes | Update the guide or spec that owns it. Create a `.trellis/spec/` entry when no suitable document exists |
+| A question another task will face, with evidence and trade-offs | The existing topic or a stable topic in `.trellis/research/` |
+| Task progress, test results, outstanding checks and next steps | The original plan or report, with a link to the result |
+| A requested dated record, or an event or handoff worth finding by date | An optional `.trellis/workspace/<name>/journal-*.md` entry |
 
 Project documents under README, `docs/`, and `doc/` participate in recall. The [source reference](/recall/#sources) describes discovery in detail.
 
 Create `.trellis/index.md` on the first topic write. Give each selected topic one line, for example `- .trellis/spec/backend/callbacks.md — changing delivery retries`. Update the line when the topic moves or its purpose changes. Keep the current rule, exceptions, date and status in the owning document. When a value changes, update the affected version and keep other active versions explicit. Link the earlier decision or test. If this note is the only source for an old value or its rationale, preserve that evidence here.
 
-Hand-written entries can also use `- path.md - when to read` or `- [when to read](path.md)`. Use paths relative to the project root. An entry may point to a README or a document under `docs/` or `doc/` in a nested Git checkout or a package with a `package.json`. This adds a navigation link without expanding recall’s search roots. The startup message gives the number of invalid entries and up to three source line numbers. If no entry is usable, it lists the existing spec indexes.
+Hand-written entries can also use `- path.md - when to read` or `- [when to read](path.md)`. Use paths relative to the project root. Markdown links can use URL encoding, for example `[callback rules](docs/回调%20规则.md)`. An entry may point to a README or a document under `docs/` or `doc/` in a nested Git checkout or a package with a `package.json`. This adds a navigation link without expanding recall’s search roots. The startup message gives the number of invalid entries and up to three source line numbers. If no entry is usable, it lists the existing spec indexes.
 
 ## A short spec
 
@@ -42,7 +42,7 @@ first result. The uniqueness check happens within the ledger transaction.
 Implemented. The duplicate-delivery test covers retries of the same key.
 ```
 
-Link a new spec from the relevant directory's `index.md`. Keep each rule scoped to the module it affects. Ask the agent to use `mini-trellis-update-spec` when maintaining a durable convention.
+Link a new spec from the relevant directory's `index.md`. Keep each rule scoped to the module it affects. Ask the agent to use `mini-trellis-update-spec` when maintaining a durable convention. Include the business name, identifiers, conditions and a concrete example or test where useful. A plan can link directly to this rule and explain how it changes the acceptance check.
 
 ## A research note
 
@@ -66,11 +66,16 @@ This is an illustrative note; replace the policy and sources with those confirme
 <a id="a-journal-entry"></a>
 ## Topics, plans and optional journals
 
-Use remember when a rule is confirmed or corrected. Update the original section, preserve conditions, source and applicable version, verify it and return the topic link. Update affected descriptions as code changes. Keep status, next steps and test runs in the existing plan or report. A task module is optional.
+Use remember for ordinary corrections and project descriptions. For durable contracts, use update-spec to maintain the original section and its index. Preserve the source, conditions and applicable version. Verify the change once. When only an index link is missing, repair that link. Keep status, next steps and test runs in the existing plan or report.
 
 Start a research topic when evidence can inform a specific future decision and no existing document answers the question. Compare the question, subject and scope. Experiments on two upstream services can both refine the same retry topic. Manual resend approval belongs to a separate topic. Keep conclusions, reasoning, evidence links and open questions there. Link detailed runs in the original report. Once a spec or docs page owns the rule, keep the rationale in research and link to the current rule.
 
 Write a short journal only on explicit request or when a milestone or handoff is worth finding by date. For a lookup or a restatement of the same handoff, link to the original entry as written. Record a later occurrence, a new milestone or an explicitly requested separate entry even if the title matches. A journal can carry a handoff without a plan. During cleanup, recover unique decisions and corrections from older journals into their topics before reducing visibility. Repair incoming links when moving evidence.
+
+<a id="journal-links"></a>
+### Linking a journal to a topic
+
+`add_session.py --topic` accepts a readable, nonempty `.md` file in `.trellis/spec/` or `.trellis/research/`, a root `README*.md`, or a `.md` or `.mdx` file in project-root `docs/` or `doc/`. A package README and a task plan are outside this set. When a text reference suffices, put the actual path in `--summary` and omit the unsupported argument. If a structured link is required, report that gap. Correct invalid input before retrying.
 
 Test bullets retain the supplied outcome, including failures or tests not run. No commit evidence means only that there are no associated commits. A successful recorder exit verifies the journal and index, not the topic's meaning or the completion of development.
 
@@ -90,7 +95,7 @@ superseded_by: .trellis/research/current-retries.md
 ---
 ```
 
-The target is a path relative to the repository root. Recall follows a bounded replacement chain and can show an excerpt from the current note. `mem read` reports the successor path; retrieve that source when you need its body.
+The target is relative to the repository root. Recall follows a bounded chain. Recall quotes a replacement in full when the remaining space allows, otherwise it points to the file. Open that file for its conditions. Reading a ref from the previous note still returns the previous text with its replacement path.
 
 Missing targets, paths outside document sources, cycles, and overly long chains are reported as lineage faults. A changed modification time alone does not establish a replacement relationship.
 

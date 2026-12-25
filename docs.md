@@ -11,14 +11,20 @@ source_path: "docs/index.md"
 
 # Documentation
 
-mini-trellis keeps project knowledge in Markdown and provides separate document and conversation searches. These guides describe **v0.4.8**.
+**Can we publish the English guide today?** [Change one release rule](/first-run/), repeat the same search and see which files you now need. All you need is Git and the CLI.
+
+Already using an agent? [Pick a prompt for your task](/scenarios/), from updating an old decision to finishing work in a new session. For a challenge, [find one original among 124 plans](/case-find-plan/).
+
+These guides cover **[v0.5.0](/releases/v0.5.0/)**. [Install the stable release](/install/) to use Plan and Task. Moving from an RC? Run `mini-trellis upgrade --tag latest` in your project, then [check the integration](/upgrade/#check-capabilities).
+
+[Design](/design/) · [A real fix](/case-guide-links/) · [All examples](/scenarios/)
 
 ## Start here
 
 | Your starting point | Guide |
 | --- | --- |
 | A new or existing codebase | [Install and save your first decision](/install/) |
-| An existing Trellis project | [Migrate from Trellis](/migration/) |
+| An earlier project setup | [Migration guide](/migration/) |
 | Useful conversations to organize | [Turn selected history into project knowledge](/history/) |
 | A working installation | [Use it during development](/using/) |
 
@@ -27,7 +33,7 @@ mini-trellis keeps project knowledge in Markdown and provides separate document 
 - [How it works](/how-it-works/): startup context, project files, and local history.
 - [Writing and updating knowledge](/writing-notes/): conventions, research, journals, and changed decisions.
 - [Search and recall](/recall/): sources, excerpts, references, and compact recovery.
-- [Examples](/scenarios/): a new project, an existing codebase, a bug fix, and a shared repository.
+- [Prompts by task](/scenarios/) cover finding a source, saving a decision, tracing a discussion, making a plan and resuming work.
 - [Agent setup](/agents/): platform capabilities and installation details.
 
 ## Reference and maintenance
@@ -37,8 +43,8 @@ mini-trellis keeps project knowledge in Markdown and provides separate document 
 - [Upgrade, refresh, and uninstall](/upgrade/)
 - [FAQ](/faq/)
 - [Troubleshooting](/troubleshooting/)
-- [Benchmarks](/benchmarks/)
+- [Project knowledge experiments](/benchmarks/)
 - [Release history](/releases/)
 - [Contributing](/contributing/)
 
-The Markdown in this directory is the source for the website's guides. See [documentation maintenance](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source) for synchronization and checks.
+The website guides come from `docs/` in the main repository. See [documentation maintenance](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source) for synchronization and checks.

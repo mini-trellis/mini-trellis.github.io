@@ -12,6 +12,48 @@
     badge.src = link.dataset.badgeSrc;
   });
 
+  const steps = document.querySelector('.lab-tools');
+  if (steps) {
+    const buttons = steps.querySelectorAll('button');
+    const selectStep = selected => {
+      buttons.forEach(button => {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        const scene = document.getElementById(button.getAttribute('aria-controls'));
+        scene.setAttribute('aria-hidden', String(!active));
+      });
+    };
+    buttons.forEach(button => button.addEventListener('click', () => selectStep(button)));
+    selectStep(buttons[0]);
+    steps.hidden = false;
+  }
+
+  const reel = document.querySelector('.launch-reel');
+  if (reel) {
+    const video = reel.querySelector('video');
+    const overlay = reel.querySelector('.launch-play');
+    const showPoster = () => {
+      video.controls = false;
+      overlay.hidden = false;
+    };
+    const showControls = () => {
+      overlay.hidden = true;
+      video.controls = true;
+    };
+    const playFilm = () => {
+      showControls();
+      video.focus({preventScroll: true});
+      video.play().catch(error => {
+        if (error.name !== 'AbortError') showControls();
+      });
+    };
+    overlay.addEventListener('click', playFilm);
+    document.querySelector('[data-watch-film]').addEventListener('click', playFilm);
+    video.addEventListener('play', showControls);
+    video.addEventListener('ended', () => { video.load(); showPoster(); });
+    showPoster();
+  }
+
   const menu = document.getElementById('docs-menu-button');
   const sidebar = document.getElementById('docs-sidebar');
   if (menu && sidebar) {
@@ -30,27 +72,6 @@
     });
   }
 
-  const tabs = [...document.querySelectorAll('.demo-tabs [role="tab"]')];
-  function selectTab(tab, focus = false) {
-    tabs.forEach(item => {
-      const active = item === tab;
-      item.setAttribute('aria-selected', String(active));
-      item.tabIndex = active ? 0 : -1;
-      document.getElementById(item.getAttribute('aria-controls')).hidden = !active;
-    });
-    if (focus) tab.focus();
-  }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', event => {
-      const positions = {ArrowRight: (index + 1) % tabs.length, ArrowLeft: (index + tabs.length - 1) % tabs.length, Home: 0, End: tabs.length - 1};
-      if (event.key in positions) {
-        event.preventDefault();
-        selectTab(tabs[positions[event.key]], true);
-      }
-    });
-  });
-
   document.querySelectorAll('.prose table').forEach(table => {
     const wrap = document.createElement('div');
     wrap.className = 'table-scroll';
@@ -61,13 +82,14 @@
     wrap.append(table);
   });
 
-  document.querySelectorAll('.prose pre, .install-example pre').forEach(pre => {
-    const content = pre.querySelector('code')?.textContent ?? pre.textContent;
+  document.querySelectorAll('.prose pre, .install-example pre, .lab-request').forEach(pre => {
+    const target = pre.querySelector('code, p') || pre;
+    const content = target.textContent;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-button';
     button.textContent = text('Copy', '复制');
-    button.setAttribute('aria-label', text('Copy code', '复制代码'));
+    button.setAttribute('aria-label', pre.matches('.lab-request') ? text('Copy prompt', '复制提示词') : text('Copy example', '复制示例'));
     button.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(content);
@@ -75,7 +97,7 @@
       } catch {
         const selection = window.getSelection();
         const range = document.createRange();
-        range.selectNodeContents(pre.querySelector('code') || pre);
+        range.selectNodeContents(target);
         selection.removeAllRanges();
         selection.addRange(range);
         button.textContent = text('Select & copy', '请复制选中文本');
