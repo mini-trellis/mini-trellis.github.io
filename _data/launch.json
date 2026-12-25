@@ -1,0 +1,238 @@
+{
+  "en": {
+    "h1": "Keep the why",
+    "h2": "with the code.",
+    "sub": "Models evolve. Knowledge compounds.",
+    "lead": "A lightweight, open-source harness for frontier coding agents. Your project sets the checks. The model picks the approach.",
+    "start": "Try retrieval",
+    "watch": "Watch · 22s · Chinese titles",
+    "items": [
+      {
+        "label": "01 · Memory",
+        "file": "remember",
+        "title": "One source per decision",
+        "body": "Revise the original rule when it changes. Keep the current answer easy to find and its history in Git.",
+        "link": "Maintain a decision",
+        "route": "writing-notes"
+      },
+      {
+        "label": "02 · Context",
+        "file": "mem recall",
+        "title": "Read at the point of need",
+        "body": "Find a passage from a single clue. Follow the reference and check whether the original conditions still apply.",
+        "link": "Explore retrieval",
+        "route": "recall"
+      },
+      {
+        "label": "03 · Handoff",
+        "file": "task_plan.md",
+        "title": "Pick up at the next check",
+        "body": "Leave verified results, open questions and holds in one plan. Another session can see where to begin.",
+        "link": "Try the 124-plan challenge",
+        "route": "case-find-plan"
+      }
+    ],
+    "built": "New model. Same hard-won knowledge.",
+    "designBody": "A decision has to be easy to find and easy to change. In 0.5 we rebuilt retrieval and tasks so an agent can follow a reference to its source and check the result against the original plan.",
+    "designLink": "Explore the architecture",
+    "faq": "A few practical questions",
+    "more": "All questions",
+    "questions": [
+      [
+        "Where do I start?",
+        "Try the local exercise with Git and the CLI. Change one publishing rule and repeat the same search. Then connect an agent and try a question new contributors ask in your own repository."
+      ],
+      [
+        "Does every edit need a plan?",
+        "Ask for small edits directly. Use Plan when you need to agree on scope and checks. Already have a plan? Give Task the goal or the path."
+      ],
+      [
+        "Can a different agent take over?",
+        "Share the original plan, the files it references and the working changes. Tell Task whether to report progress or continue. Configured hooks can also resume a selected plan in Codex and Claude Code. In Antigravity and MiniMax Code, pass the path."
+      ],
+      [
+        "Do I need to call remember at the end?",
+        "Results, tests and open items stay in the plan or report. Update the original guide or spec only when you confirm a new lesson another task can reuse."
+      ]
+    ],
+    "docs": "Documentation",
+    "examples": "All examples",
+    "contrib": "Contributing",
+    "example": "In practice",
+    "openGuide": "Open guide",
+    "agent": "What the agent does",
+    "repo": "What stays in the repo",
+    "prompt": "Try this prompt",
+    "evalLink": "Read the development experiments",
+    "steps": [
+      {
+        "key": "remember",
+        "name": "Remember",
+        "title": "One review.",
+        "focus": "Every future PR.",
+        "request": "Update our publishing guide. Both languages now ship together. Revise the line that lets us translate later.",
+        "action": "Find the existing rule, check its scope and revise it in place.",
+        "result": "The guide gives one current answer. Ship both files together."
+      },
+      {
+        "key": "recall",
+        "name": "Recall",
+        "title": "One clue.",
+        "focus": "Find the source.",
+        "request": "All I remember is source_path. Find where to edit the site copy and explain why. Cite the source. No edits yet.",
+        "action": "Search the guide, then trace a generated page back to its source.",
+        "result": "The reply points to the original file. The working tree stays clean."
+      },
+      {
+        "key": "plan",
+        "name": "Plan",
+        "title": "Define the goal.",
+        "focus": "Set the checks.",
+        "request": "Use mini to plan a bilingual tutorial. Check the release policy and list files and acceptance checks. Stop before drafting.",
+        "action": "Turn the policy into two deliverables and concrete checks.",
+        "result": "One plan lists both drafts, previews and link checks."
+      },
+      {
+        "key": "task",
+        "name": "Task",
+        "title": "New session.",
+        "focus": "Same goal.",
+        "request": "Find the original tutorial plan. Reuse valid checks, finish the Chinese guide and verify both previews before handing off.",
+        "action": "Open the plan, check the evidence and finish the outstanding work.",
+        "result": "Both preview results and any gaps stay in the same plan."
+      },
+      {
+        "key": "insight",
+        "name": "Insight",
+        "title": "What did we",
+        "focus": "decide last time?",
+        "request": "Read exports/publishing.md. Why leave links in code blocks alone? Check the script and add the reason to our guide.",
+        "action": "Trace the decision in the supplied chat export. Check it against code and tests.",
+        "result": "The guide now explains the exception and what to test next time."
+      }
+    ],
+    "alt": "A golden pixel rides past the SAME PLAN keys toward the mini-trellis logo.",
+    "film": {
+      "title": "Pass the Pixel",
+      "play": "Play Pass the Pixel (Chinese titles)"
+    }
+  },
+  "zh": {
+    "h1": "把「为什么」",
+    "h2": "也留在仓库里。",
+    "sub": "模型持续进化，知识持续复利。",
+    "lead": "面向前沿编程 Agent 的轻量开源 Harness。让项目经验决定下一次验收，让模型自己选择解法。",
+    "start": "动手试一次检索",
+    "watch": "看 22 秒短片",
+    "items": [
+      {
+        "label": "01 · 项目记忆",
+        "file": "remember",
+        "title": "一条决定，一个出处",
+        "body": "规则变了，修订原来的那一条。让下一次检索找到现行约定，让 Git 保留它的来路。",
+        "link": "维护知识",
+        "route": "writing-notes"
+      },
+      {
+        "label": "02 · 上下文工程",
+        "file": "mem recall",
+        "title": "在需要时读到原文",
+        "body": "从一个词找到相关段落。沿着引用往回读，看看当时的条件今天还成不成立。",
+        "link": "看检索原理",
+        "route": "recall"
+      },
+      {
+        "label": "03 · 跨会话交付",
+        "file": "task_plan.md",
+        "title": "下一位从验收接手",
+        "body": "把做完的检查、还差的证据和暂缓的工作留在原计划。下个会话打开同一份文件，接着做。",
+        "link": "挑战 124 份计划",
+        "route": "case-find-plan"
+      }
+    ],
+    "built": "模型会换。项目的判断留下来。",
+    "designBody": "同一条经验，既要在需要时找得到，也要在过期时改得掉。0.5 重构了检索和任务，让 Agent 沿引用读到原文，沿原计划验证交付。",
+    "designLink": "看架构与设计",
+    "faq": "第一次用，常会问什么",
+    "more": "全部问题",
+    "questions": [
+      [
+        "我第一次用，从哪一步开始？",
+        "先用 Git 和 CLI 做一遍检索练习。改掉一句发布约定，再问同一个问题。接入 Agent 后，就可以拿自己项目里常被问到的规则试一次。"
+      ],
+      [
+        "每次开发都要先建计划吗？",
+        "小改直接做。需要一起确定范围和验收时请 Plan 帮忙。手上已有计划，把目标或路径交给 Task 就可以了。"
+      ],
+      [
+        "换个 Agent 能直接接手吗？",
+        "共享同一份原计划、工作文件和引用材料，告诉 Task 查进度还是继续做。Codex 和 Claude Code 配置好 Hook 后还可以恢复已选计划，Antigravity 和 MiniMax Code 可以凭路径接手。"
+      ],
+      [
+        "做完还要再说一次 remember 吗？",
+        "交付结果、测试和待办留在计划或报告里。只有确认了能跨任务复用的新结论，才需要更新原指南或规范。"
+      ]
+    ],
+    "docs": "完整文档",
+    "examples": "全部案例",
+    "contrib": "参与贡献",
+    "example": "能力演示",
+    "openGuide": "看完整用法",
+    "agent": "Agent 的动作",
+    "repo": "仓库里的结果",
+    "prompt": "试着这样说",
+    "evalLink": "看开发期对照实验",
+    "steps": [
+      {
+        "key": "remember",
+        "name": "Remember",
+        "title": "把评审里的那句话，",
+        "focus": "留给下次提交。",
+        "request": "更新发布指南。以后双语教程要中英文一起交，原文里允许稍后补译的那条也改掉。",
+        "action": "找到现行约定，核对适用范围，在原处修订。",
+        "result": "发布指南里只保留一条现行规则，两份稿一起交。"
+      },
+      {
+        "key": "recall",
+        "name": "Recall",
+        "title": "还记得一个词，",
+        "focus": "就能找到原文。",
+        "request": "我只记得 source_path。帮我找到官网正文该改在哪里，给出原文和理由。先别改文件。",
+        "action": "检索发布指南，跟随引用核对生成页和原稿。",
+        "result": "原稿路径和依据都在回复里，工作区保持原样。"
+      },
+      {
+        "key": "plan",
+        "name": "Plan",
+        "title": "先说清楚，",
+        "focus": "怎样才算交付。",
+        "request": "用 mini 创建任务，补一篇双语教程。先读发布约定，把文件名和怎么验写进计划，先别写正文。",
+        "action": "把双语约定变成两份文件和可执行的验收条件。",
+        "result": "同一份计划列明两份原稿、预览页和链接检查。"
+      },
+      {
+        "key": "task",
+        "name": "Task",
+        "title": "新开一个会话，",
+        "focus": "接着上次做。",
+        "request": "找到双语教程的原计划。沿用已通过的检查，补齐中文稿，验证两份预览后再交付。",
+        "action": "打开原计划，复核已有结果，完成剩余检查。",
+        "result": "原计划留下两份预览的验证结果和未完成项。"
+      },
+      {
+        "key": "insight",
+        "name": "Insight",
+        "title": "那次讨论，",
+        "focus": "最后定了什么？",
+        "request": "从 exports/publishing.md 找出为什么不能改写代码块里的链接。核对发布脚本，把结论补回指南。",
+        "action": "从指定的会话导出里提取决定，用脚本和测试复核。",
+        "result": "指南留下例外和依据，下一次改脚本就知道要测什么。"
+      }
+    ],
+    "alt": "金色像素经过拼出 SAME PLAN 的琴键，抵达 mini-trellis 标志旁的转轮。",
+    "film": {
+      "title": "Pass the Pixel",
+      "play": "播放《Pass the Pixel》，含音乐"
+    }
+  }
+}

@@ -11,15 +11,31 @@ source_path: "docs/agents_CN.md"
 
 # Agent 配置
 
-以下集成都可以使用项目 Markdown。启动入口、原始对话读取和 compact 恢复因平台而异。本页对应 v0.4.8。
+以下能力对应 0.5.0。Codex、Claude Code 和 Antigravity 是目前重点维护的宿主，其他集成根据实际使用反馈持续改进。
 
 <a id="capabilities"></a>
 ## 平台能力
 
+<a id="task-continuity"></a>
+### 怎样接回一份计划
+
+用 0.5 初始化或刷新后，下列集成都提供 Plan、Task、remember、update-spec 和 session-insight，入口随宿主采用技能、命令或提示词。在任一宿主都可以把原 Markdown 计划路径交给 Task。Codex 和 Claude Code 取得可靠会话标识时，还能定位同一工作树里由你明确选过的计划。查进度还是继续执行，由当前请求决定。
+
+| 宿主 | 五项能力入口 | 已选计划怎样恢复 |
+| --- | --- | --- |
+| Codex | 全部 | 项目 Hook 注册 `startup`、`resume`、`clear`、`compact`。Hook 获得信任后，启动、恢复和压缩后可以带回已选计划。 |
+| Claude Code | 全部 | 项目 Hook 在启动、普通恢复（`resume`）和压缩后可带回已选计划。旧项目升级后请[检查并刷新集成](/zh/upgrade/#check-capabilities)。 |
+| Antigravity | 全部 | SessionStart 给出知识入口，PreInvocation 可在压缩后提供交接线索。可让 Task 按目标查找或直接给出原路径。此宿主没有 `task_record` 会话绑定。 |
+| 其余已接入宿主 | 全部 | 用目标或原路径接手，由 Task 读取原计划。 |
+
+Codex 和 Claude Code 的 `clear` 都会跳过上一次选定的计划。原件缺失或不可读时保留原绑定。仅凭共享的 `.agents/skills/` 目录无法确定安装了哪些宿主。换到新会话或其他宿主时，共享原计划和它引用的文件。在同一项目里，Task 还能[按目标找回计划](/zh/case-find-plan/)。恢复提示只提供线索，执行前仍需打开原件，核对暂停条件和本次授权。[跨会话接手教程](/zh/case-handoff/)
+
+### 项目知识和对话历史
+
 | Agent | 初始化参数 | 知识入口 | 本地历史 | compact 交接 |
 | --- | --- | --- | --- | --- |
-| Claude Code | `--claude` | SessionStart | 支持 | 当前会话与压缩边界 |
-| Codex | `--codex` | 信任后的项目 Hook | 支持 | 当前会话与压缩边界 |
+| Claude Code | `--claude` | SessionStart，含 resume | 支持 | 当前会话与压缩边界 |
+| Codex | `--codex` | 信任后的项目 Hook，含 resume | 支持 | 当前会话与压缩边界 |
 | Cursor | `--cursor` | 本地 sessionStart 与技能 | — | 已保存的项目文档 |
 | Trae IDE | `--trae` | 新会话 SessionStart 与技能 | — | 已保存的项目文档 |
 | OpenCode V1 | `--opencode --opencode-version 1` | 插件 | 支持 | 手动选择会话 |
@@ -31,7 +47,7 @@ source_path: "docs/agents_CN.md"
 | MiniMax Code | `--mcode` | 技能与可选的 SessionStart | — | 已保存的项目文档 |
 | CodeBuddy CLI / IDE | `--codebuddy` | SessionStart 与技能 | — | 已保存的项目文档 |
 | ZCode | `--zcode` | 信任后的 SessionStart | — | 已保存的项目文档 |
-| Google Antigravity | `--antigravity` | SessionStart 与技能 | 支持 | 当前会话与压缩边界 |
+| Google Antigravity | `--antigravity` | SessionStart、PreInvocation 和技能 | 支持 | 当前会话与压缩边界 |
 | Factory Droid | `--droid` | SessionStart 与技能 | 支持 | 当前会话与压缩边界 |
 
 “—”表示尚未解析该平台的原始对话。可以提供 Markdown/文本导出供 [session-insight](/zh/history/) 整理。同一仓库可组合多个初始化参数。
@@ -66,7 +82,7 @@ mini-trellis init -u your-name --codex
 mini-trellis init -u 你的名字 --cursor -y
 ```
 
-init 会写入 `AGENTS.md` 里的托管说明、`.cursor/skills/` 下的三个技能，以及只注册 `sessionStart` 的 `.cursor/hooks.json`。记录用技能 `mini-trellis-remember`。找回用 `mini-trellis mem recall`，摘录缺条件时再 `mem read`。
+init 会写入 `AGENTS.md` 里的托管说明、`.cursor/skills/` 下的项目技能，以及只注册 `sessionStart` 的 `.cursor/hooks.json`。记录用技能 `mini-trellis-remember`。找回用 `mini-trellis mem recall`，摘录缺条件时再 `mem read`。
 
 启动上下文从当前 Cursor 项目读取，即使启动环境还带有其他 Agent 的项目路径。
 
@@ -97,7 +113,7 @@ mini-trellis init -u 你的名字 --trae
 mini-trellis doctor
 ```
 
-在 Trae 中打开项目，将目录设为可信，在「设置 → Hooks → 项目」启用「已配置的 Hooks」。审查 SessionStart 命令后开启新对话并发送第一条消息，再运行 `mini-trellis doctor` 检查 Hook 执行情况。初始化安装 `.trae/skills/` 下的三个项目技能，在 `.trae/hooks.json` 注册一个 SessionStart。使用 `/mini-trellis-remember` 保存确认的知识，在后续会话中通过 `mem recall`、`mem read` 找回项目文档。
+在 Trae 中打开项目，将目录设为可信，在「设置 → Hooks → 项目」启用「已配置的 Hooks」。审查 SessionStart 命令后开启新对话并发送第一条消息，再运行 `mini-trellis doctor` 检查 Hook 执行情况。初始化安装 `.trae/skills/` 下的五个项目技能，在 `.trae/hooks.json` 注册一个 SessionStart。使用 `/mini-trellis-remember` 保存确认的知识，在后续会话中通过 `mem recall`、`mem read` 找回项目文档。
 
 Trae 当前文档中的 SessionStart 只对应新建会话（`source: startup`）。不解析 Trae 原始对话和压缩边界；跨会话复用依靠已保存的 Markdown。Trae 自带的项目记忆与已更新文档冲突时，按文档中的最新确认和更正记录核对当前规则。
 
@@ -157,7 +173,7 @@ mini-trellis init -u 你的名字 --codebuddy -y
 <a id="zcode"></a>
 ## ZCode（智谱/Z.ai）
 
-安装与 Codex 共用的 `.agents/skills/` 三项项目技能，并在 `.zcode/config.json` 注册 SessionStart hook：
+安装与 Codex 共用的 `.agents/skills/` 项目技能，并在 `.zcode/config.json` 注册 SessionStart hook：
 
 ```bash
 mini-trellis init -u 你的名字 --zcode -y
@@ -234,7 +250,7 @@ mini-trellis init -u 你的名字 --kiro -y
 kiro-cli chat --v3
 ```
 
-打开项目并按 Kiro 提示信任工作区。`.kiro/hooks/mini-trellis.json` 注册 SessionStart，`.kiro/skills/` 提供 remember、session-insight、update-spec 三项技能。新会话载入简短项目入口；用 `/mini-trellis-remember` 保存已确认结论，后续通过 `mini-trellis mem recall <关键词>` 召回。compact 后通过 `AGENTS.md` 和 recall 继续读取已保存的项目知识。
+打开项目并按 Kiro 提示信任工作区。`.kiro/hooks/mini-trellis.json` 注册 SessionStart，`.kiro/skills/` 提供 remember、session-insight、update-spec、plan 和 task 技能。新会话载入简短项目入口；用 `/mini-trellis-remember` 保存已确认结论，后续通过 `mini-trellis mem recall <关键词>` 召回。compact 后通过 `AGENTS.md` 和 recall 继续读取已保存的项目知识。
 
 `refresh --kiro` 更新项目资产，`doctor` 检查注册与最近执行。已有 Trellis 项目使用 `mini-trellis migrate`，将 Trellis 技能、Agent 配置和流程 Hook 替换为此项目入口。接入采用 Kiro 当前的[独立 Hook 格式](https://kiro.dev/docs/hooks/)与 [Agent Skills](https://kiro.dev/docs/skills/)。
 
@@ -248,7 +264,7 @@ mini-trellis init -u 你的名字 --antigravity -y
 mini-trellis doctor
 ```
 
-与 Codex、ZCode 共用 `.agents/skills/` 中的 remember、session-insight、update-spec。用 `/mini-trellis-remember` 保存决定，后续在新会话用 `mini-trellis mem recall <关键词>` 找到原项目约定。
+与 Codex、ZCode 共用 `.agents/skills/` 中的 remember、session-insight、update-spec、plan 和 task。用 `/mini-trellis-remember` 保存决定，后续在新会话用 `mini-trellis mem recall <关键词>` 找到原项目约定。
 
 项目的 `.agents/hooks.json` 在 `mini-trellis-session-start` 组中注册 `SessionStart` 和 `PreInvocation`。在 CLI 的 `/hooks` 或桌面端自定义面板核对该组，再开启新会话。`doctor` 显示注册与最近观察到的执行。
 
@@ -266,7 +282,7 @@ mini-trellis init -u 你的名字 --droid -y
 droid
 ```
 
-两条命令都在项目根目录执行。初始化在 `.factory/skills/` 安装 remember、session-insight、update-spec 三项技能，写入 Hook 脚本 `.factory/hooks/session-start.py`，并在项目当前生效的配置中注册 SessionStart（`startup|resume|clear|compact`）。新项目使用 `.factory/hooks.json`。如果该事件来自 `.factory/settings.json` 或旧版 `.factory/hooks/hooks.json`，就在原文件中更新。Hook 命令使用相对项目根目录的路径，因此请在项目根目录启动 `droid`。在 `/hooks` 中核对该项，再开启新会话。
+两条命令都在项目根目录执行。初始化在 `.factory/skills/` 安装 remember、session-insight、update-spec、plan、task 五项技能，写入 Hook 脚本 `.factory/hooks/session-start.py`，并在项目当前生效的配置中注册 SessionStart（`startup|resume|clear|compact`）。新项目使用 `.factory/hooks.json`。如果该事件来自 `.factory/settings.json` 或旧版 `.factory/hooks/hooks.json`，就在原文件中更新。Hook 命令使用相对项目根目录的路径，因此请在项目根目录启动 `droid`。在 `/hooks` 中核对该项，再开启新会话。
 
 记录使用 `/mini-trellis-remember`。本地历史读取自 `~/.factory/sessions/`。子 Agent 会话会标出父会话；注入的提醒、技能正文和界面提示不计入对话。compact 交接提示带有会话 ID，可用 `mini-trellis mem context <完整会话-id> --platform droid` 查找。
 
@@ -285,9 +301,11 @@ mcode
 
 普通 `refresh` 根据 mini-trellis 专属技能或安装记录识别 MiniMax Code。项目自带的 `.minimax/hooks/session-start.py` 不会触发接入。显式运行 `init --mcode` 或 `refresh --mcode` 时，如果同名脚本属于用户，命令会停止并保留原文件。
 
-mini-trellis 在 `AGENTS.md` 中维护项目说明，并在 [MiniMax Code 的项目技能目录](https://github.com/MiniMax-AI/minimax-code/blob/main/docs/tui-capabilities.md#skill-directory-links) `.minimax/skills/` 安装三项技能。开启新会话后用 `/skills` 查看。用 `/mini-trellis-remember` 保存决定、`/mini-trellis-update-spec` 维护规范、`/mini-trellis-session-insight` 查找项目知识或整理 `/export` 导出的 Markdown。
+Git 检出时可能把脚本的换行改成 CRLF。从 RC.4 开始，如果换行以外的内容与模板或安装记录一致，脚本可以进入常规刷新流程。先用 `mini-trellis refresh --dry-run` 查看清单。若提示覆盖，核对每个文件后再确认。
 
-若要自动注入，请先审查 `.minimax/hooks/session-start.py` 和 `.minimax/hooks.json` 中的对应配置。在提供项目 Hook 设置的客户端里启用当前项目和 `mini-trellis-session-start`，再从项目根目录启动新的 `mcode` 会话。[这两项授权由 MiniMax Code 管理](https://github.com/MiniMax-AI/minimax-code/blob/83d6ef829e74471eef2ab0adfac9fad361c71967/packages/local-runtime-v2/src/service/hook-config/turn-hook-source.ts#L174-L202)。如果客户端没有相应开关，项目说明和三项技能仍然可用。mini-trellis 会保留原有用户设置。
+mini-trellis 在 `AGENTS.md` 中维护项目说明，并在 [MiniMax Code 的项目技能目录](https://github.com/MiniMax-AI/minimax-code/blob/main/docs/tui-capabilities.md#skill-directory-links) `.minimax/skills/` 安装五项技能。开启新会话后用 `/skills` 查看。用 `/mini-trellis-remember` 保存决定、`/mini-trellis-update-spec` 维护规范、`/mini-trellis-session-insight` 查找项目知识或整理 `/export` 导出的 Markdown。用 `/mini-trellis-plan` 制定计划。跨会话接续时，把原计划路径交给 `/mini-trellis-task`。
+
+若要自动注入，请先审查 `.minimax/hooks/session-start.py` 和 `.minimax/hooks.json` 中的对应配置。在提供项目 Hook 设置的客户端里启用当前项目和 `mini-trellis-session-start`，再从项目根目录启动新的 `mcode` 会话。[这两项授权由 MiniMax Code 管理](https://github.com/MiniMax-AI/minimax-code/blob/83d6ef829e74471eef2ab0adfac9fad361c71967/packages/local-runtime-v2/src/service/hook-config/turn-hook-source.ts#L174-L202)。如果客户端没有相应开关，项目说明和五项技能仍然可用。mini-trellis 会保留原有用户设置。
 
 SessionStart 发送简短的项目概况和知识目录。恢复同一会话时，内容没变就跳过，压缩或清空后重新发送。`mini-trellis doctor` 会检查注册情况并报告最近一次执行记录。下次会话能否执行，取决于宿主当前的授权。
 

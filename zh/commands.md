@@ -21,7 +21,7 @@ source_path: "docs/commands_CN.md"
 | `migrate` | 转换 Trellis 安装 | `--dry-run`、`-y`、`--opencode-version <version>` |
 | `upgrade` | 更新全局 CLI，并刷新当前已初始化项目 | `--dry-run`、`--tag <标签或版本>` |
 | `refresh` | 更新受管项目文件 | `--dry-run`、`--json`、平台参数、`--opencode-version <version>` |
-| `doctor` | 检查配置、文件和最近观察到的 Hook 结果 | `--json` |
+| `doctor` | 检查配置、文件和最近的 Hook 记录。还能[定位缺失的受管入口和脚本](/zh/upgrade/#check-capabilities) | `--json` |
 | `platforms` | 列出已配置的 Agent | `--json` |
 | `uninstall` | 删除项目集成与整个 `.trellis/` | `--dry-run`、`-y` |
 
@@ -78,9 +78,23 @@ mini-trellis mem search "回调" --cwd /path/to/project
 
 | 技能 | 用途 |
 | --- | --- |
-| `mini-trellis-remember` | 更新所属主题，按需记录有追溯价值的日志 |
-| `mini-trellis-update-spec` | 维护长期项目约定 |
-| `mini-trellis-session-insight` | 将选定对话或文本导出整理成项目文档 |
+| `mini-trellis-remember` | 将已确认的更正、调研发现或项目介绍写回所属原文，按需记录有追溯价值的日志。 |
+| `mini-trellis-plan` | 调查项目现状，澄清范围并形成有验收条件的计划。 |
+| `mini-trellis-task` | 按原计划查进度、执行、验收与交接。也可按目标查找和只读盘点。[示例](/zh/using/#follow-a-plan) |
+| `mini-trellis-update-spec` | 维护长期契约和索引。已有 docs 承载契约时直接维护原文。 |
+| `mini-trellis-session-insight` | 查项目资料和历史依据，按要求整理选定对话。也可只读检查冲突、重复和断链。 |
+
+### 用已安装的脚本查找计划
+
+第一次建计划前，项目里可能还没有 `.trellis/work/`。此时 `list` 返回 `not_found`，不会创建目录。已经有计划时，先确认当前项目根目录和计划的实际位置。
+
+在项目根目录运行 `python3 .trellis/scripts/task_record.py list`。每批检查最多 100 个目录项。遇到较长的候选信息时可能提前分页。`truncated` 为真时，用返回的 `next_offset` 代入下次命令，例如 `python3 .trellis/scripts/task_record.py list --offset 100`。偏移量也计入跳过的文件。按原路径合并各批结果，期间目录有变动就重新盘点。检查 `issues` 中不可读或缺失的原件。列表无需会话 ID，也不改变绑定。[Task 如何判读结果](/zh/using/#follow-a-plan)
+
+若宿主截断 JSON，保留**同一偏移量**缩小批次重试，例如 `python3 .trellis/scripts/task_record.py list --offset 0 --limit 10`。下一批使用返回的 `next_offset`。每批可选 1–100 个目录项，包含跳过的文件。列表只预读文件开头，首行提示最多 320 字符。`first_line_truncated` 表示未读到完整首行，最后一批也可能出现。查找问题编号或目标时还要看原文。
+
+在 Codex 用 `python3 .trellis/scripts/task_record.py selected --host codex` 查看选定原件。Claude Code 换成 `--host claude`。`whole_plan` 表示命令返回了整份短计划。启动提示先给知识入口和恢复指引留出空间，放得下整份计划才附上正文。`excerpt_omitted` 为真时，按返回的路径读原件。超过 1,000,000 字节的文件只核对位置，不校验全文编码。`current_lines` 可指向常用标题段，其他布局可能给出开头的 `opening_lines`。两者均为可选的定位提示，行号从 1 起，含首尾。限制和验收还可能在其他段落。文件变更后重新定位。
+
+### 各宿主保存入口
 
 | Agent | 记录入口 |
 | --- | --- |

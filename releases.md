@@ -8,10 +8,18 @@ lang_peer: /zh/releases/
 ---
 # Releases
 
-The current release is [v0.4.8](/releases/v0.4.8/). The wall-time comparison with Trellis is still [v0.3.1](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail](/releases/benchmark-detail/).
+**Current release [v0.5.0](/releases/v0.5.0/)** · Retrieve project decisions on demand, agree on acceptance criteria with Plan and continue the same work with Task.
 
-**Try the candidate** [v0.5.0-rc.4](/releases/v0.5.0-rc.4/) — Resume a plan with project knowledge. RC.4 adds MiniMax Code support.
+[Get started](/install/) · [Upgrade a project](/upgrade/) · To move from an RC to stable, run `mini-trellis upgrade --tag latest`.
 
+## Earlier releases
+
+The historical timing comparison covers [v0.3.1](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail (Chinese)](/releases/benchmark-detail/).
+
+- [v0.5.0-rc.4](/releases/v0.5.0-rc.4/)
+- [v0.5.0-rc.3](/releases/v0.5.0-rc.3/)
+- [v0.5.0-rc.2](/releases/v0.5.0-rc.2/)
+- [v0.5.0-rc.1](/releases/v0.5.0-rc.1/)
 - [v0.4.8](/releases/v0.4.8/)
 - [v0.4.7](/releases/v0.4.7/)
 - [v0.4.6](/releases/v0.4.6/)

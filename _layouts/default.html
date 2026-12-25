@@ -5,7 +5,8 @@ layout: base
 <div class="docs-mobile-bar"><span>{% if lang == 'zh' %}文档导航{% else %}Documentation{% endif %}</span><button type="button" id="docs-menu-button" aria-expanded="false" aria-controls="docs-sidebar" hidden>{% if lang == 'zh' %}目录{% else %}Menu{% endif %} <span aria-hidden="true">☰</span></button></div>
 <div class="docs-shell">
   <aside id="docs-sidebar" class="docs-sidebar">
-    <a class="docs-version" href="{% if lang == 'zh' %}/zh{% endif %}/releases/v{{ site.data.docs.version }}/">v{{ site.data.docs.version }} <span>{% if lang == 'zh' %}文档{% else %}Documentation{% endif %}</span></a>
+    {% assign edition = site.data.docs.version | split: '.' | slice: 0, 2 | join: '.' %}
+    <a class="docs-version" href="{% if lang == 'zh' %}/zh{% endif %}/docs/">v{{ edition }} <span>{% if lang == 'zh' %}文档{% else %}Documentation{% endif %}</span></a>
     <nav aria-label="{% if lang == 'zh' %}文档目录{% else %}Documentation navigation{% endif %}">
       {% for group in site.data.navigation[lang] %}
       <div class="nav-group"><h2>{{ group.title }}</h2><ul>
