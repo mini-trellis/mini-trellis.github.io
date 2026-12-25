@@ -40,6 +40,8 @@ Python 3.9+ is used for the source-sync and link checks. Open the localhost URL 
 - Check both languages, search results, code copy, example tabs, keyboard interaction, and the mobile documentation menu.
 - Run `git diff --check` in both repositories.
 
+After a Pages deployment, open `/case-guide-links/` and `/zh/case-guide-links/`. The “Install mini” link should open `/install/`. Copy the first code block and check that it still reads `[Install mini](install.md)`. GitHub Pages includes [jekyll-relative-links](https://github.com/benbalter/jekyll-relative-links), which the local build omits. Keep it disabled because the exporter already resolves links outside code samples.
+
 Search reads the generated `search.json` and filters by the current language. Core content and navigation remain available without JavaScript. Existing guide URLs are retained; historical section links in the day-to-day guide lead to their new reference pages.
 
 The homepage loads its npm download badge from Shields.io. If the image is unavailable or JavaScript is disabled, the npm link remains readable. Star History links to the interactive service; the site does not embed access tokens.
