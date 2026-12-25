@@ -5,7 +5,7 @@
     "sub": "Models evolve. Knowledge compounds.",
     "lead": "A lightweight, open-source harness for frontier coding agents. Your project sets the checks. The model picks the approach.",
     "start": "Try retrieval",
-    "watch": "Watch · 22s · Chinese titles",
+    "watch": "Watch the film · 22s",
     "items": [
       {
         "label": "01 · Memory",
@@ -58,6 +58,8 @@
     "docs": "Documentation",
     "examples": "All examples",
     "contrib": "Contributing",
+    "discussion": "LINUX DO discussion",
+    "article": "Design essay (Chinese)",
     "example": "In practice",
     "openGuide": "Open guide",
     "agent": "What the agent does",
@@ -114,7 +116,7 @@
     "alt": "A golden pixel rides past the SAME PLAN keys toward the mini-trellis logo.",
     "film": {
       "title": "Pass the Pixel",
-      "play": "Play Pass the Pixel (Chinese titles)"
+      "play": "Play Pass the Pixel with music"
     }
   },
   "zh": {
@@ -176,6 +178,8 @@
     "docs": "完整文档",
     "examples": "全部案例",
     "contrib": "参与贡献",
+    "discussion": "LINUX DO 讨论",
+    "article": "设计手记",
     "example": "能力演示",
     "openGuide": "看完整用法",
     "agent": "Agent 的动作",
