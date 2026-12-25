@@ -10,7 +10,7 @@ lang_peer: /zh/releases/
 
 The current release is [v0.4.8](/releases/v0.4.8/). The wall-time comparison with Trellis is still [v0.3.1](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail](/releases/benchmark-detail/).
 
-**Try the candidate** [v0.5.0-rc.1](/releases/v0.5.0-rc.1/) — plan with project knowledge and carry the work across sessions to delivery.
+**Try the candidate** [v0.5.0-rc.4](/releases/v0.5.0-rc.4/) — Resume a plan with project knowledge. RC.4 adds MiniMax Code support.
 
 - [v0.4.8](/releases/v0.4.8/)
 - [v0.4.7](/releases/v0.4.7/)
