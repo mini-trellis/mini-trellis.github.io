@@ -161,7 +161,8 @@
         const body = item.text.toLocaleLowerCase();
         const combined = title + ' ' + body;
         if (!terms.every(term => combined.includes(term))) return null;
-        const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 10 : 1), 0);
+        const exactTitle = title === query || title.replace(/^v(?=\d)/, '') === query;
+        const score = terms.reduce((sum, term) => sum + (title.includes(term) ? 10 : 1), exactTitle ? 1 : 0);
         return {item, score};
       }).filter(Boolean).sort((a, b) => b.score - a.score).slice(0, 10);
       status.textContent = matches.length ? text(`${matches.length} results`, `${matches.length} 条结果`) : text('No matching documents. Try a command or another keyword.', '未找到匹配文档，试试命令名称或其他关键词。');

@@ -37,11 +37,12 @@
   </div>
 </section>
 
+{% assign film_url = '/assets/groove-' | append: page.lang | append: '.mp4' | relative_url %}
 <figure id="in-action" class="launch-reel launch-wrap">
   <div class="launch-player">
     <video id="brand-film" controls playsinline preload="none" width="1280" height="720"
-           aria-label="{{ t.film.title }}" src="/assets/groove-zh.mp4" poster="/assets/pass-the-pixel.jpg">
-      <a href="/assets/groove-zh.mp4">{{ t.film.title }}</a>
+           aria-label="{{ t.film.title }}" src="{{ film_url }}" poster="/assets/pass-the-pixel.jpg">
+      <a href="{{ film_url }}">{{ t.film.title }}</a>
     </video>
     <button type="button" class="launch-play" aria-label="{{ t.film.play }}" hidden>
       <span aria-hidden="true"><i></i>0:22</span>
@@ -70,5 +71,9 @@
   <div>{% for item in t.questions %}<details><summary>{{ item[0] }}</summary><p>{{ item[1] }}</p></details>{% endfor %}</div>
 </section>
 <nav class="launch-resources launch-wrap" aria-label="{{ t.docs }}">
-  <a href="{{ base }}docs/"><strong>{{ t.docs }}</strong> ↗</a><a href="{{ base }}scenarios/">{{ t.examples }}</a><a href="{{ base }}contributing/">{{ t.contrib }}</a><a href="https://linux.do/t/topic/3017334">{% if page.lang == 'zh' %}LINUX DO 讨论{% else %}Community on LINUX DO{% endif %}</a>
+  <a href="{{ base }}docs/"><strong>{{ t.docs }}</strong> ↗</a>
+  <a href="{{ base }}scenarios/">{{ t.examples }}</a>
+  <a href="{{ base }}contributing/">{{ t.contrib }}</a>
+  <a href="https://linux.do/t/topic/3017334" hreflang="zh-CN">{{ t.discussion }}</a>
+  <a href="https://linux.do/t/topic/3430174" hreflang="zh-CN">{{ t.article }}</a>
 </nav>

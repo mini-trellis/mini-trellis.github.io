@@ -8,7 +8,7 @@
           "url": "/docs/"
         },
         {
-          "title": "Your first search",
+          "title": "First retrieval",
           "url": "/first-run/"
         },
         {
@@ -16,7 +16,7 @@
           "url": "/install/"
         },
         {
-          "title": "Why mini works this way",
+          "title": "Architecture",
           "url": "/design/"
         },
         {
@@ -152,7 +152,7 @@
           "url": "/zh/install/"
         },
         {
-          "title": "mini 为什么这样设计",
+          "title": "架构设计",
           "url": "/zh/design/"
         },
         {
