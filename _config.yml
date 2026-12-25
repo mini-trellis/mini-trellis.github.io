@@ -4,6 +4,9 @@ url: https://mini-trellis.github.io
 baseurl: ""
 permalink: pretty
 markdown: kramdown
+# sync-docs-site.py already resolves prose links. Keep Markdown examples literal.
+relative_links:
+  enabled: false
 highlighter: rouge
 kramdown:
   input: GFM
