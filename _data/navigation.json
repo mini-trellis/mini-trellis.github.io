@@ -4,24 +4,24 @@
       "title": "Start here",
       "items": [
         {
-          "title": "Documentation",
+          "title": "mini-trellis",
           "url": "/docs/"
-        },
-        {
-          "title": "First retrieval",
-          "url": "/first-run/"
         },
         {
           "title": "Install and get started",
           "url": "/install/"
         },
         {
-          "title": "Architecture",
-          "url": "/design/"
-        },
-        {
           "title": "How it works",
           "url": "/how-it-works/"
+        },
+        {
+          "title": "Commands, upgrades, tasks and specs",
+          "url": "/using/"
+        },
+        {
+          "title": "Real-world scenarios",
+          "url": "/scenarios/"
         }
       ]
     },
@@ -29,8 +29,8 @@
       "title": "Examples",
       "items": [
         {
-          "title": "Prompts by task",
-          "url": "/scenarios/"
+          "title": "First retrieval",
+          "url": "/first-run/"
         },
         {
           "title": "Save a decision and find it again",
@@ -45,16 +45,12 @@
           "url": "/case-handoff/"
         },
         {
-          "title": "Find the original among 124 plans",
-          "url": "/case-find-plan/"
-        },
-        {
-          "title": "One link. Two jobs.",
-          "url": "/case-guide-links/"
-        },
-        {
           "title": "Change the engine. Finish the order.",
           "url": "/case-order-handoff/"
+        },
+        {
+          "title": "Find the original among 124 plans",
+          "url": "/case-find-plan/"
         }
       ]
     },
@@ -62,8 +58,8 @@
       "title": "Guides",
       "items": [
         {
-          "title": "Day-to-day use",
-          "url": "/using/"
+          "title": "Architecture",
+          "url": "/design/"
         },
         {
           "title": "Writing and updating knowledge",
@@ -100,7 +96,7 @@
       "title": "Maintenance",
       "items": [
         {
-          "title": "Migrate an existing project",
+          "title": "Migrate from Trellis",
           "url": "/migration/"
         },
         {
@@ -129,6 +125,10 @@
           "url": "/contributing/"
         },
         {
+          "title": "Website publisher check",
+          "url": "/case-guide-links/"
+        },
+        {
           "title": "Releases",
           "url": "/releases/"
         }
@@ -140,24 +140,24 @@
       "title": "开始使用",
       "items": [
         {
-          "title": "文档",
+          "title": "mini-trellis",
           "url": "/zh/docs/"
         },
         {
-          "title": "第一次检索",
-          "url": "/zh/first-run/"
-        },
-        {
-          "title": "安装与快速开始",
+          "title": "安装与快速上手",
           "url": "/zh/install/"
-        },
-        {
-          "title": "架构设计",
-          "url": "/zh/design/"
         },
         {
           "title": "工作原理",
           "url": "/zh/how-it-works/"
+        },
+        {
+          "title": "命令、升级、任务与规范",
+          "url": "/zh/using/"
+        },
+        {
+          "title": "真实业务场景",
+          "url": "/zh/scenarios/"
         }
       ]
     },
@@ -165,8 +165,8 @@
       "title": "使用案例",
       "items": [
         {
-          "title": "按场景选提示词",
-          "url": "/zh/scenarios/"
+          "title": "第一次检索",
+          "url": "/zh/first-run/"
         },
         {
           "title": "存下一条决定，下次找回原文",
@@ -181,16 +181,12 @@
           "url": "/zh/case-handoff/"
         },
         {
-          "title": "从 124 份计划找回原来那一份",
-          "url": "/zh/case-find-plan/"
-        },
-        {
-          "title": "同一个链接，两种结果",
-          "url": "/zh/case-guide-links/"
-        },
-        {
           "title": "换掉引擎，那笔订单还得付得成",
           "url": "/zh/case-order-handoff/"
+        },
+        {
+          "title": "从 124 份计划找回原来那一份",
+          "url": "/zh/case-find-plan/"
         }
       ]
     },
@@ -198,8 +194,8 @@
       "title": "使用指南",
       "items": [
         {
-          "title": "日常使用",
-          "url": "/zh/using/"
+          "title": "架构设计",
+          "url": "/zh/design/"
         },
         {
           "title": "编写与更新知识",
@@ -236,7 +232,7 @@
       "title": "维护与支持",
       "items": [
         {
-          "title": "迁移已有项目",
+          "title": "从 Trellis 迁移到 mini",
           "url": "/zh/migration/"
         },
         {
@@ -263,6 +259,10 @@
         {
           "title": "贡献指南",
           "url": "/zh/contributing/"
+        },
+        {
+          "title": "官网发布器检查",
+          "url": "/zh/case-guide-links/"
         },
         {
           "title": "版本记录",

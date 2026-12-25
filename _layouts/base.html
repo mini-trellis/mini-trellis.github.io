@@ -42,7 +42,7 @@
       <nav class="top-nav" aria-label="{% if lang == 'zh' %}主导航{% else %}Main navigation{% endif %}">
         {% if page.url contains '/releases/' %}
           {% assign active = "releases" %}
-        {% elsif page.group == "Examples" or page.group == "使用案例" %}
+        {% elsif page.group == "Examples" or page.group == "使用案例" or page.url contains '/scenarios/' %}
           {% assign active = "examples" %}
         {% elsif page.home != true %}
           {% assign active = "docs" %}

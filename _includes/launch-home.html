@@ -7,7 +7,7 @@
   </div>
   <div class="launch-copy">
     <p><strong>{{ t.sub }}</strong> {{ t.lead }}</p>
-    <div class="launch-actions"><a class="button primary" href="{{ base }}first-run/">{{ t.start }} <span aria-hidden="true">→</span></a><a class="text-link" href="#in-action" data-watch-film>{{ t.watch }} <span aria-hidden="true">↓</span></a></div>
+    <div class="launch-actions"><a class="button primary" href="{{ base }}install/">{{ t.start }} <span aria-hidden="true">→</span></a><a class="text-link" href="#in-action" data-watch-film>{{ t.watch }} <span aria-hidden="true">↓</span></a></div>
   </div>
 </section>
 
@@ -22,6 +22,7 @@
     <article class="lab-scene" id="demo-{{ step.key }}">
       <div class="lab-brief">
         <div class="lab-mark" aria-hidden="true"><i></i><i></i><i></i></div>
+        <p class="lab-setup">{{ step.setup }}</p>
         <h2>{{ step.title }}<br><strong>{{ step.focus }}</strong></h2>
         <a href="{{ base }}scenarios/#{{ step.key }}">{{ t.openGuide }} <span aria-hidden="true">↗</span></a>
       </div>
