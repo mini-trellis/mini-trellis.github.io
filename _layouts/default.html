@@ -17,10 +17,9 @@ layout: base
   </aside>
   <main id="main-content" class="docs-main">
     <div class="doc-eyebrow">{% if page.group %}{{ page.group }}{% elsif lang == 'zh' %}版本记录{% else %}Releases{% endif %}</div>
-    <article class="prose">{{ content }}</article>
+    <article class="prose{% if page.url contains '/install/' %} install-guide{% endif %}">{{ content }}</article>
     <div class="doc-bottom">
-      {% assign release_ref = '/blob/v' | append: site.data.docs.version | append: '/' %}
-      {% if page.source_path %}<a href="{{ site.data.docs.source_repository | replace: '/blob/main/', release_ref }}{{ page.source_path }}">{% if lang == 'zh' %}查看文档源文件{% else %}View document source{% endif %} <span aria-hidden="true">↗</span></a>{% else %}<a href="https://github.com/mini-trellis/mini-trellis.github.io/blob/main/{{ page.path }}">{% if lang == 'zh' %}查看页面源文件{% else %}View page source{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
+      {% if page.source_path %}<a href="{{ site.data.docs.source_repository }}{{ page.source_path }}">{% if lang == 'zh' %}查看文档源文件{% else %}View document source{% endif %} <span aria-hidden="true">↗</span></a>{% else %}<a href="https://github.com/mini-trellis/mini-trellis.github.io/blob/main/{{ page.path }}">{% if lang == 'zh' %}查看页面源文件{% else %}View page source{% endif %} <span aria-hidden="true">↗</span></a>{% endif %}
       <a href="#top">{% if lang == 'zh' %}回到顶部{% else %}Back to top{% endif %} ↑</a>
     </div>
   </main>

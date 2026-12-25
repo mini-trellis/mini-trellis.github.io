@@ -4,7 +4,7 @@
     "h2": "with the code.",
     "sub": "Models evolve. Knowledge compounds.",
     "lead": "A lightweight, open-source harness for frontier coding agents. Your project sets the checks. The model picks the approach.",
-    "start": "Try retrieval",
+    "start": "Get started",
     "watch": "Watch the film · 22s",
     "items": [
       {
@@ -40,7 +40,7 @@
     "questions": [
       [
         "Where do I start?",
-        "Try the local exercise with Git and the CLI. Change one publishing rule and repeat the same search. Then connect an agent and try a question new contributors ask in your own repository."
+        "Open Get started. Use init for a new setup, or preview the migration if the project uses Trellis. Then ask your agent to walk you through a feature and save the steps you verified."
       ],
       [
         "Does every edit need a plan?",
@@ -61,7 +61,7 @@
     "discussion": "LINUX DO discussion",
     "article": "Design essay (Chinese)",
     "example": "In practice",
-    "openGuide": "Open guide",
+    "openGuide": "Try this example",
     "agent": "What the agent does",
     "repo": "What stays in the repo",
     "prompt": "Try this prompt",
@@ -70,47 +70,52 @@
       {
         "key": "remember",
         "name": "Remember",
-        "title": "One review.",
-        "focus": "Every future PR.",
-        "request": "Update our publishing guide. Both languages now ship together. Revise the line that lets us translate later.",
-        "action": "Find the existing rule, check its scope and revise it in place.",
-        "result": "The guide gives one current answer. Ship both files together."
+        "setup": "An empty project with mini set up",
+        "title": "The warehouse",
+        "focus": "reads by position.",
+        "request": "Our warehouse reads CSV fields by position. Ship only ready orders. Columns are sku,quantity,order_id. Use mini to record the rule and reason in docs/shipping.md as pending implementation.",
+        "action": "Save the filter, column order and reason together.",
+        "result": "Check the requirements in docs/shipping.md."
       },
       {
         "key": "recall",
         "name": "Recall",
-        "title": "One clue.",
-        "focus": "Find the source.",
-        "request": "All I remember is source_path. Find where to edit the site copy and explain why. Cite the source. No edits yet.",
-        "action": "Search the guide, then trace a generated page back to its source.",
-        "result": "The reply points to the original file. The working tree stays clean."
+        "setup": "A fresh session in the same project",
+        "title": "New orders.",
+        "focus": "Same format?",
+        "request": "Save as orders.csv and generate shipping.csv. Cite the source.\norder_id,status,sku,quantity\nB31,ready,SKU-6,3\nB32,cancelled,SKU-8,4\nB33,ready,SKU-2,2",
+        "action": "Find the shipping guide and apply the warehouse rules.",
+        "result": "The SKU comes first. Only B31 and B33 ship."
       },
       {
         "key": "plan",
         "name": "Plan",
-        "title": "Define the goal.",
-        "focus": "Set the checks.",
-        "request": "Use mini to plan a bilingual tutorial. Check the release policy and list files and acceptance checks. Stop before drafting.",
-        "action": "Turn the policy into two deliverables and concrete checks.",
-        "result": "One plan lists both drafts, previews and link checks."
+        "setup": "Use the two files you just checked",
+        "title": "One command",
+        "focus": "for every morning.",
+        "request": "Use mini to plan “Export shipments”. I want one command for daily use. Test it with these files. What should we do on days with nothing to ship? Ask me first.",
+        "action": "Read the guide and identify the sample and open question.",
+        "result": "The plan lists the expected file. Empty batches await a decision."
       },
       {
         "key": "task",
         "name": "Task",
-        "title": "New session.",
-        "focus": "Same goal.",
-        "request": "Find the original tutorial plan. Reuse valid checks, finish the Chinese guide and verify both previews before handing off.",
-        "action": "Open the plan, check the evidence and finish the outstanding work.",
-        "result": "Both preview results and any gaps stay in the same plan."
+        "setup": "Open a fresh session after the reply",
+        "title": "The warehouse",
+        "focus": "just got back to us.",
+        "request": "Resume “Export shipments”. Empty batches need a header-only file. Finish the plan, reuse valid checks, test the remaining cases and update the shipping guide.",
+        "action": "Find the plan, check progress and try an all-cancelled batch.",
+        "result": "The empty file has one header. The plan shows both results."
       },
       {
         "key": "insight",
         "name": "Insight",
-        "title": "What did we",
-        "focus": "decide last time?",
-        "request": "Read exports/publishing.md. Why leave links in code blocks alone? Check the script and add the reason to our guide.",
-        "action": "Trace the decision in the supplied chat export. Check it against code and tests.",
-        "result": "The guide now explains the exception and what to test next time."
+        "setup": "Share the note from the warehouse",
+        "title": "Why send",
+        "focus": "an empty file?",
+        "request": "The warehouse said, “We check for missing uploads nightly. A header alone tells us there was nothing to ship.” Use mini to check the guide and add the reason to the rule.",
+        "action": "Compare the note with the empty batch rule in the guide.",
+        "result": "A teammate can tell an empty shipping day from a missed upload."
       }
     ],
     "alt": "A golden pixel rides past the SAME PLAN keys toward the mini-trellis logo.",
@@ -124,7 +129,7 @@
     "h2": "也留在仓库里。",
     "sub": "模型持续进化，知识持续复利。",
     "lead": "面向前沿编程 Agent 的轻量开源 Harness。让项目经验决定下一次验收，让模型自己选择解法。",
-    "start": "动手试一次检索",
+    "start": "开始使用",
     "watch": "看 22 秒短片",
     "items": [
       {
@@ -160,7 +165,7 @@
     "questions": [
       [
         "我第一次用，从哪一步开始？",
-        "先用 Git 和 CLI 做一遍检索练习。改掉一句发布约定，再问同一个问题。接入 Agent 后，就可以拿自己项目里常被问到的规则试一次。"
+        "点“开始使用”。第一次接入的项目运行 init，用过 Trellis 的项目先预览迁移。接好后，让助手带你走一遍常用功能，把试通的步骤补进项目说明。"
       ],
       [
         "每次开发都要先建计划吗？",
@@ -181,7 +186,7 @@
     "discussion": "LINUX DO 讨论",
     "article": "设计手记",
     "example": "能力演示",
-    "openGuide": "看完整用法",
+    "openGuide": "跟着做一遍",
     "agent": "Agent 的动作",
     "repo": "仓库里的结果",
     "prompt": "试着这样说",
@@ -189,48 +194,53 @@
     "steps": [
       {
         "key": "remember",
-        "name": "Remember",
-        "title": "把评审里的那句话，",
-        "focus": "留给下次提交。",
-        "request": "更新发布指南。以后双语教程要中英文一起交，原文里允许稍后补译的那条也改掉。",
-        "action": "找到现行约定，核对适用范围，在原处修订。",
-        "result": "发布指南里只保留一条现行规则，两份稿一起交。"
+        "name": "记录约定",
+        "setup": "接好 mini 的空项目",
+        "title": "仓库读发货单，",
+        "focus": "只认列的位置。",
+        "request": "仓库按位置读发货单，只收待发货的订单。CSV 三列依次是商品编码、件数、订单号。请用 mini 把约定和原因写进 docs/发货.md，标明待实现。",
+        "action": "把筛选条件、列顺序和原因写在一起。",
+        "result": "打开 docs/发货.md 就能核对仓库的要求。"
       },
       {
         "key": "recall",
-        "name": "Recall",
-        "title": "还记得一个词，",
-        "focus": "就能找到原文。",
-        "request": "我只记得 source_path。帮我找到官网正文该改在哪里，给出原文和理由。先别改文件。",
-        "action": "检索发布指南，跟随引用核对生成页和原稿。",
-        "result": "原稿路径和依据都在回复里，工作区保持原样。"
+        "name": "查找依据",
+        "setup": "同一个项目，新开会话",
+        "title": "换一批订单，",
+        "focus": "还会按约定导出吗？",
+        "request": "请保存为订单.csv，生成发货.csv，告诉我依据。\n订单号,状态,商品编码,件数\nB31,待发货,SKU-6,3\nB32,已取消,SKU-8,4\nB33,待发货,SKU-2,2",
+        "action": "找出发货说明，按仓库的格式导出。",
+        "result": "第一列是商品编码。文件里只有 B31 和 B33。"
       },
       {
         "key": "plan",
-        "name": "Plan",
-        "title": "先说清楚，",
-        "focus": "怎样才算交付。",
-        "request": "用 mini 创建任务，补一篇双语教程。先读发布约定，把文件名和怎么验写进计划，先别写正文。",
-        "action": "把双语约定变成两份文件和可执行的验收条件。",
-        "result": "同一份计划列明两份原稿、预览页和链接检查。"
+        "name": "制定计划",
+        "setup": "用刚核对过的两份文件",
+        "title": "每天都要导出，",
+        "focus": "做成一条命令。",
+        "request": "使用 mini 创建“导出发货单”任务。每天用一条命令导出，用刚才的文件做验收样例。没有订单要发怎么办？先跟我确认。",
+        "action": "读发货说明，列出样例和需要决定的事。",
+        "result": "计划里能看到预期文件，空批次的处理等仓库确认。"
       },
       {
         "key": "task",
-        "name": "Task",
-        "title": "新开一个会话，",
-        "focus": "接着上次做。",
-        "request": "找到双语教程的原计划。沿用已通过的检查，补齐中文稿，验证两份预览后再交付。",
-        "action": "打开原计划，复核已有结果，完成剩余检查。",
-        "result": "原计划留下两份预览的验证结果和未完成项。"
+        "name": "接续任务",
+        "setup": "仓库回复了，换个会话继续",
+        "title": "上次等的答复，",
+        "focus": "今天到了。",
+        "request": "接着做“导出发货单”。仓库确认空批次只交表头。按原计划做完，沿用仍有效的结果，补验剩下的样例。把约定补回发货说明。",
+        "action": "找到原计划，核对进度，用全是取消单的订单验证。",
+        "result": "空批次只有一行表头。计划里能查到两种批次的结果。"
       },
       {
         "key": "insight",
-        "name": "Insight",
-        "title": "那次讨论，",
-        "focus": "最后定了什么？",
-        "request": "从 exports/publishing.md 找出为什么不能改写代码块里的链接。核对发布脚本，把结论补回指南。",
-        "action": "从指定的会话导出里提取决定，用脚本和测试复核。",
-        "result": "指南留下例外和依据，下一次改脚本就知道要测什么。"
+        "name": "整理讨论",
+        "setup": "把仓库的答复贴给助手",
+        "title": "那张空表，",
+        "focus": "为什么也得交？",
+        "request": "仓库说“我们每晚查漏传。只有表头，才知道今天确实没货。”请用 mini 核对发货说明，把当时的原因补到原处。",
+        "action": "对照原来的空批次约定，补上仓库的判断依据。",
+        "result": "同事能从发货说明分清“漏传”和“今天没货”。"
       }
     ],
     "alt": "金色像素经过拼出 SAME PLAN 的琴键，抵达 mini-trellis 标志旁的转轮。",
