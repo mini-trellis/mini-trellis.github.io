@@ -36,4 +36,4 @@ mini-trellis 让编程助手在项目里找到以前定下的规矩，也能接�
 - [编写与更新知识](/zh/writing-notes/) · [整理已有对话](/zh/history/) · [检索与召回](/zh/recall/)
 - [助手配置](/zh/agents/) · [命令与技能](/zh/commands/) · [配置与团队共享](/zh/configuration/)
 - [升级、刷新与卸载](/zh/upgrade/) · [常见问题](/zh/faq/) · [故障排查](/zh/troubleshooting/)
-- [v0.5.0 发布说明](/zh/releases/v0.5.0/) · [版本记录](/zh/releases/) · [参与贡献](/zh/contributing/) · [文档维护](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source)
+- [v0.5.1 发布说明](/zh/releases/v0.5.1/) · [版本记录](/zh/releases/) · [参与贡献](/zh/contributing/) · [文档维护](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source)
