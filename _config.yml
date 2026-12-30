@@ -5,7 +5,7 @@ baseurl: ""
 permalink: pretty
 markdown: kramdown
 # These guides follow the maintenance release while main carries newer work.
-release_guides: [migration.md, faq.md, troubleshooting.md, upgrade.md, agents.md]
+release_guides: [migration.md, faq.md, troubleshooting.md, upgrade.md, agents.md, commands.md, recall.md, writing-notes.md]
 # sync-docs-site.py already resolves prose links. Keep Markdown examples literal.
 relative_links:
   enabled: false

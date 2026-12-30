@@ -36,4 +36,4 @@ Suppose your warehouse reads a shipping file by column position. Agree on the or
 - [Write and update notes](/writing-notes/) · [Organize past conversations](/history/) · [Retrieval](/recall/)
 - [Agent setup](/agents/) · [Commands and skills](/commands/) · [Configuration and sharing](/configuration/)
 - [Upgrade, refresh and uninstall](/upgrade/) · [FAQ](/faq/) · [Troubleshooting](/troubleshooting/)
-- [v0.5.1 release notes](/releases/v0.5.1/) · [Changelog](/releases/) · [Contributing](/contributing/) · [Maintaining the docs](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source)
+- [v0.5.2 release notes](/releases/v0.5.2/) · [Changelog](/releases/) · [Contributing](/contributing/) · [Maintaining the docs](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source)

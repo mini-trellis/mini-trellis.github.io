@@ -11,7 +11,7 @@ source_path: "docs/agents_CN.md"
 
 # Agent 配置
 
-以下能力对应 0.5.1。Codex、Claude Code 和 Antigravity 是目前重点维护的宿主，其他集成根据实际使用反馈持续改进。
+以下能力对应 0.5.2。Codex、Claude Code 和 Antigravity 是目前重点维护的宿主，其他集成根据实际使用反馈持续改进。
 
 <a id="capabilities"></a>
 ## 平台能力
