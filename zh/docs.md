@@ -11,29 +11,40 @@ source_path: "docs/index_CN.md"
 
 # mini-trellis
 
-mini-trellis 让编程助手在项目里找到以前定下的规矩，也能接着上次没做完的工作。你照常在 Codex、Claude Code 或其他助手里提需求，约定和计划保存在仓库的 Markdown 文件里。
+mini-trellis 是面向前沿编程模型的轻量开源 Agent Harness。它将项目规范、技术决策和任务计划保存在 Git 仓库中，供 Codex、Claude Code、Cursor、OpenCode 等编程助手使用。
 
-比如，你和助手把仓库要求的列顺序写进发货说明。第二天换个会话，给它新订单，只说“生成今天的发货单”。打开文件看看，第一列还是仓库要求的商品编码吗？再看看助手引用的是哪份说明。
+[安装与快速开始](/zh/install/) · [工作流演示](/zh/demo/) · [支持的平台](/zh/agents/#capabilities) · [从 Trellis 迁移](/zh/migration/)
 
-## 开始使用
+<a id="为什么使用-mini-trellis"></a>
+## 核心能力
 
-- **[第一次接入 mini](/zh/install/)**　安装、选择助手、整理第一条项目知识，再用新会话试一次。
-- **[从 Trellis 迁移](/zh/migration/)**　先看文件变更，带上已有规范，继续一项未完成的任务。
-- **[已经装好了](/zh/install/#first-project)**　接手已有代码，或从空仓库做个发货工具。
+- **项目规范**　把接口约定、代码风格和测试要求写成 Markdown。团队通过 Git 评审和共享，各平台使用同一份规范。
+- **项目记忆**　按接口名或错误信息查找决策记录和排障笔记。从 [0.5.2](/zh/releases/v0.5.2/) 起，可以[按页查看结果](/zh/recall/#pages)，也可以继续读同一份原文。
+- **任务管理**　需要分阶段交付时，用一份计划记录目标、进度和验收结果。换会话或换人后，仍可按任务名称或路径继续。
 
-## 开始开发
+## 开发流程
 
-| 你想做什么 | 看这里 |
+接入项目后，照常在编程助手中描述需求。团队确定约束和验收标准，模型选择需要阅读的代码、实现方法和验证工具。
+
+范围明确的小改动可以直接交给助手。需要确认范围或交接工作时，可以创建计划。已有计划就在原文件里更新。开发日志按需记录。
+
+[工作原理](/zh/how-it-works/) · [日常使用](/zh/using/) · [开发场景](/zh/scenarios/)
+
+## 核心概念
+
+| 概念 | 在 mini-trellis 中的作用 |
 | --- | --- |
-| 了解助手怎么找到项目里的约定 | [工作原理](/zh/how-it-works/) |
-| 查常用命令、升级项目、制定计划或维护规范 | [命令、升级、任务与规范](/zh/using/) |
-| 接手项目、加功能、中途改需求、换会话继续 | [真实业务场景](/zh/scenarios/) |
-| 在终端里试一次搜索 | [第一次检索](/zh/first-run/) |
+| [Spec](/zh/writing-notes/) | 团队确认的开发约定。已有约定在原文中更新，新建的模块规范放在 `.trellis/spec/` 下 |
+| [知识目录](/zh/files/#catalog) | `.trellis/index.md` 列出项目资料的位置和阅读时机 |
+| [任务计划](/zh/using/#follow-a-plan) | `task_plan.md` 记录任务范围、验收条件和进度 |
+| [Skill](/zh/skills/) | 编程助手按需调用的操作说明，用于检索、记录、规划和执行 |
+| [Hook](/zh/agents/#capabilities) | 在平台支持的事件发生时运行的脚本，例如在会话启动时提供知识目录 |
+| [CLI](/zh/commands/) | 在终端运行的 `mini-trellis` 命令，用于安装配置、检索和维护 |
 
-## 继续阅读
+## 已有项目
 
-- [设计理念](/zh/design/) · [项目知识实验记录](/zh/benchmarks/)
-- [编写与更新知识](/zh/writing-notes/) · [整理已有对话](/zh/history/) · [检索与召回](/zh/recall/)
-- [助手配置](/zh/agents/) · [命令与技能](/zh/commands/) · [配置与团队共享](/zh/configuration/)
-- [升级、刷新与卸载](/zh/upgrade/) · [常见问题](/zh/faq/) · [故障排查](/zh/troubleshooting/)
-- [v0.5.1 发布说明](/zh/releases/v0.5.1/) · [版本记录](/zh/releases/) · [参与贡献](/zh/contributing/) · [文档维护](https://github.com/Tiger-zzZ/mini-trellis/blob/main/docs/maintenance-workflow.md#documentation-source)
+- **首次接入**　在仓库根目录[初始化项目](/zh/install/#new-project)，已有项目文档可以继续保留在原处。
+- **加入团队**　项目已经接入 mini-trellis 时，先[检查本机配置](/zh/configuration/#join)。
+- **使用 Trellis**　两个工具都使用 `.trellis/`，请先[预览迁移](/zh/migration/#preview)。
+
+[架构全景](/zh/design/) · [实验记录](/zh/benchmarks/) · [版本记录](/zh/releases/) · [参与贡献](/zh/contributing/)

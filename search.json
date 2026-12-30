@@ -4,8 +4,18 @@ permalink: /search.json
 ---
 {% assign docs = site.pages | where: 'layout', 'default' %}
 [
+{% for lang in site.data.launch %}
+  {% assign base = '/' %}{% if lang[0] == 'zh' %}{% assign base = '/zh/' %}{% endif %}
+  {% assign language = lang[0] %}
+  {% for topic in site.data.guide_topics %}
+    {% assign term = topic.term %}{% if language == 'zh' %}{% assign term = topic.term_zh | default: topic.term %}{% endif %}
+    {% assign aliases = topic.aliases %}{% if language == 'zh' %}{% assign aliases = topic.aliases_zh %}{% endif %}
+    {% if topic.commands and aliases %}{% assign aliases = topic.commands | concat: aliases %}{% elsif topic.commands %}{% assign aliases = topic.commands %}{% endif %}
+    {"title": {{ term | jsonify }},{% if aliases %} "aliases": {{ aliases | jsonify }},{% endif %} "url": {{ base | append: topic.path | relative_url | jsonify }}, "lang": {{ language | jsonify }}, "text": {{ topic[language] | jsonify }}},
+  {% endfor %}
+{% endfor %}
 {% for doc in docs %}
   {% capture label %}{{ doc.title }}{% if doc.group %} · {{ doc.group }}{% endif %}{% endcapture %}
-  {"title": {{ label | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "lang": {{ doc.lang | default: 'en' | jsonify }}, "text": {{ doc.content | markdownify | strip_html | normalize_whitespace | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {"title": {{ label | jsonify }}, "url": {{ doc.url | relative_url | jsonify }}, "lang": {{ doc.lang | default: 'en' | jsonify }}, "text": {{ doc.content | markdownify | strip_html | normalize_whitespace | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&amp;', '&' | jsonify }}}{% unless forloop.last %},{% endunless %}
 {% endfor %}
 ]

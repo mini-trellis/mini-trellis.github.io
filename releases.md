@@ -8,14 +8,15 @@ lang_peer: /zh/releases/
 ---
 # Releases
 
-**Current release [v0.5.1](/releases/v0.5.1/)** · Remove leftover Trellis instructions, keep project files and repair links to archived tasks.
+**Current release [v0.5.2](/releases/v0.5.2/)** · Search all eligible project documents, page through matches and read the source passages.
 
-[Get started](/install/) · [Upgrade a project](/upgrade/) · To move from an RC to stable, run `mini-trellis upgrade --tag latest`.
+[Get started](/install/) · [Back up and preview an upgrade](/upgrade/) · [Check for old instructions after migration](/migration/#repair)
 
 ## Earlier releases
 
-The historical timing comparison covers [v0.3.1](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail (Chinese)](/releases/benchmark-detail/).
+The historical timing comparison covers [v0.3.1 (Chinese)](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail (Chinese)](/releases/benchmark-detail/).
 
+- [v0.5.1](/releases/v0.5.1/)
 - [v0.5.0](/releases/v0.5.0/)
 - [v0.5.0-rc.4](/releases/v0.5.0-rc.4/)
 - [v0.5.0-rc.3](/releases/v0.5.0-rc.3/)

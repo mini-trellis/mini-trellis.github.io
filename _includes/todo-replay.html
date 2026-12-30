@@ -1,0 +1,43 @@
+{% assign z = site.data.replay %}{% assign k = 3 %}{% if lang == 'zh' %}{% assign k = 2 %}{% endif %}
+<div class="mt-replay" data-runtime="{{ z.seconds }}" role="region" aria-label="{% if lang == 'zh' %}待办应用开发过程{% else %}Adding filters to a to-do app{% endif %}">
+  <div class="mt-console">
+    <div class="mt-window"><i aria-hidden="true"></i><span>todo-list / starter</span><b>Agent CLI</b></div>
+    <div class="mt-output" tabindex="0" aria-label="{% if lang == 'zh' %}终端记录{% else %}Terminal transcript{% endif %}">
+      {% for line in z.rows %}
+        {% assign tool = line[1] %}{% assign body = line[k] | default: line[2] | escape %}
+        <div class="mt-row mt-{{ tool }}" data-second="{{ line[0] }}">{% case tool %}{% when 'bash', 'skill', 'read', 'edit' %}<b>{{ tool | capitalize }}</b>({{ body }}){% else %}{{ body }}{% endcase %}</div>
+      {% endfor %}
+    </div>
+    <div class="mt-status" hidden>
+      <span class="mt-usage" data-usage="{{ z.usage | jsonify | escape }}"></span>
+      <span class="mt-sample">{% if lang == 'zh' %}用量示意{% else %}Sample usage{% endif %}</span>
+    </div>
+  </div>
+  <div class="mt-pilot" hidden>
+    <div class="mt-controls">
+      <button class="mt-play" type="button" data-state="play">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path class="mt-icon-play" d="M5 3 17 10 5 17Z"/>
+          <path class="mt-icon-pause" d="M5 3h3.5v14H5Zm6.5 0H15v14h-3.5Z"/>
+          <path class="mt-icon-repeat" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 4v5h5M3.5 8a7 7 0 1 1 1.4 7"/>
+        </svg>
+      </button>
+      <div class="mt-track">
+        <input type="range" min="0" max="{{ z.seconds }}" value="0" step="0.1" aria-label="{% if lang == 'zh' %}播放位置{% else %}Playback position{% endif %}">
+        <div class="mt-steps">
+          {% for cap in z.chapters %}{% assign label = cap[2] %}{% if lang == 'zh' %}{% assign label = cap[1] %}{% endif %}
+          <button type="button" data-second="{{cap[0]}}" style="left:{{ cap[0] | times: 100.0 | divided_by: z.seconds }}%" aria-label="{{ label }}"><span>{{ label }}</span></button>
+          {% endfor %}
+        </div>
+        <i class="mt-position" aria-hidden="true"></i>
+      </div>
+      <span class="mt-clock"><span class="mt-time">0:00</span> / 0:{{ z.seconds }}</span>
+      <button type="button" class="mt-speed">1×</button>
+    </div>
+    <div class="mt-captions">
+      {% for cap in z.chapters %}
+        <div><strong>{% if lang == 'zh' %}{{cap[1]}}{% else %}{{cap[2]}}{% endif %}</strong><span>{% if lang == 'zh' %}{{cap[3]}}{% else %}{{cap[4]}}{% endif %}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</div>

@@ -1,252 +1,104 @@
 {
   "en": {
-    "h1": "Keep the why",
-    "h2": "with the code.",
-    "sub": "Models evolve. Knowledge compounds.",
-    "lead": "A lightweight, open-source harness for frontier coding agents. Your project sets the checks. The model picks the approach.",
+    "subtitle": "A lightweight, open-source agent harness for frontier coding models",
+    "lead": "Keep specs, decisions and task plans in your repository. Codex, Claude Code and other agents consult them as needed and choose how to implement and test each change.",
     "start": "Get started",
-    "watch": "Watch the film · 22s",
-    "items": [
-      {
-        "label": "01 · Memory",
-        "file": "remember",
-        "title": "One source per decision",
-        "body": "Revise the original rule when it changes. Keep the current answer easy to find and its history in Git.",
-        "link": "Maintain a decision",
-        "route": "writing-notes"
-      },
-      {
-        "label": "02 · Context",
-        "file": "mem recall",
-        "title": "Read at the point of need",
-        "body": "Find a passage from a single clue. Follow the reference and check whether the original conditions still apply.",
-        "link": "Explore retrieval",
-        "route": "recall"
-      },
-      {
-        "label": "03 · Handoff",
-        "file": "task_plan.md",
-        "title": "Pick up at the next check",
-        "body": "Leave verified results, open questions and holds in one plan. Another session can see where to begin.",
-        "link": "Try the 124-plan challenge",
-        "route": "case-find-plan"
-      }
-    ],
-    "built": "New model. Same hard-won knowledge.",
-    "designBody": "A decision has to be easy to find and easy to change. In 0.5 we rebuilt retrieval and tasks so an agent can follow a reference to its source and check the result against the original plan.",
-    "designLink": "Explore the architecture",
-    "faq": "A few practical questions",
-    "more": "All questions",
-    "questions": [
-      [
-        "Where do I start?",
-        "Open Get started. Use init for a new setup, or preview the migration if the project uses Trellis. Then ask your agent to walk you through a feature and save the steps you verified."
-      ],
-      [
-        "Does every edit need a plan?",
-        "Ask for small edits directly. Use Plan when you need to agree on scope and checks. Already have a plan? Give Task the goal or the path."
-      ],
-      [
-        "Can a different agent take over?",
-        "Share the original plan, the files it references and the working changes. Tell Task whether to report progress or continue. Configured hooks can also resume a selected plan in Codex and Claude Code. In Antigravity and MiniMax Code, pass the path."
-      ],
-      [
-        "Do I need to call remember at the end?",
-        "Results, tests and open items stay in the plan or report. Update the original guide or spec only when you confirm a new lesson another task can reuse."
-      ]
-    ],
     "docs": "Documentation",
-    "examples": "All examples",
-    "contrib": "Contributing",
-    "discussion": "LINUX DO discussion",
-    "article": "Design essay (Chinese)",
-    "example": "In practice",
-    "openGuide": "Try this example",
-    "agent": "What the agent does",
-    "repo": "What stays in the repo",
-    "prompt": "Try this prompt",
-    "evalLink": "Read the development experiments",
-    "steps": [
-      {
-        "key": "remember",
-        "name": "Remember",
-        "setup": "An empty project with mini set up",
-        "title": "The warehouse",
-        "focus": "reads by position.",
-        "request": "Our warehouse reads CSV fields by position. Ship only ready orders. Columns are sku,quantity,order_id. Use mini to record the rule and reason in docs/shipping.md as pending implementation.",
-        "action": "Save the filter, column order and reason together.",
-        "result": "Check the requirements in docs/shipping.md."
-      },
-      {
-        "key": "recall",
-        "name": "Recall",
-        "setup": "A fresh session in the same project",
-        "title": "New orders.",
-        "focus": "Same format?",
-        "request": "Save as orders.csv and generate shipping.csv. Cite the source.\norder_id,status,sku,quantity\nB31,ready,SKU-6,3\nB32,cancelled,SKU-8,4\nB33,ready,SKU-2,2",
-        "action": "Find the shipping guide and apply the warehouse rules.",
-        "result": "The SKU comes first. Only B31 and B33 ship."
-      },
-      {
-        "key": "plan",
-        "name": "Plan",
-        "setup": "Use the two files you just checked",
-        "title": "One command",
-        "focus": "for every morning.",
-        "request": "Use mini to plan “Export shipments”. I want one command for daily use. Test it with these files. What should we do on days with nothing to ship? Ask me first.",
-        "action": "Read the guide and identify the sample and open question.",
-        "result": "The plan lists the expected file. Empty batches await a decision."
-      },
-      {
-        "key": "task",
-        "name": "Task",
-        "setup": "Open a fresh session after the reply",
-        "title": "The warehouse",
-        "focus": "just got back to us.",
-        "request": "Resume “Export shipments”. Empty batches need a header-only file. Finish the plan, reuse valid checks, test the remaining cases and update the shipping guide.",
-        "action": "Find the plan, check progress and try an all-cancelled batch.",
-        "result": "The empty file has one header. The plan shows both results."
-      },
-      {
-        "key": "insight",
-        "name": "Insight",
-        "setup": "Share the note from the warehouse",
-        "title": "Why send",
-        "focus": "an empty file?",
-        "request": "The warehouse said, “We check for missing uploads nightly. A header alone tells us there was nothing to ship.” Use mini to check the guide and add the reason to the rule.",
-        "action": "Compare the note with the empty batch rule in the guide.",
-        "result": "A teammate can tell an empty shipping day from a missed upload."
-      }
-    ],
-    "alt": "A golden pixel rides past the SAME PLAN keys toward the mini-trellis logo.",
+    "migrate": "Migrate from Trellis",
     "film": {
       "title": "Pass the Pixel",
       "play": "Play Pass the Pixel with music"
-    }
-  },
-  "zh": {
-    "h1": "把「为什么」",
-    "h2": "也留在仓库里。",
-    "sub": "模型持续进化，知识持续复利。",
-    "lead": "面向前沿编程 Agent 的轻量开源 Harness。让项目经验决定下一次验收，让模型自己选择解法。",
-    "start": "开始使用",
-    "watch": "看 22 秒短片",
-    "items": [
-      {
-        "label": "01 · 项目记忆",
-        "file": "remember",
-        "title": "一条决定，一个出处",
-        "body": "规则变了，修订原来的那一条。让下一次检索找到现行约定，让 Git 保留它的来路。",
-        "link": "维护知识",
-        "route": "writing-notes"
-      },
-      {
-        "label": "02 · 上下文工程",
-        "file": "mem recall",
-        "title": "在需要时读到原文",
-        "body": "从一个词找到相关段落。沿着引用往回读，看看当时的条件今天还成不成立。",
-        "link": "看检索原理",
-        "route": "recall"
-      },
-      {
-        "label": "03 · 跨会话交付",
-        "file": "task_plan.md",
-        "title": "下一位从验收接手",
-        "body": "把做完的检查、还差的证据和暂缓的工作留在原计划。下个会话打开同一份文件，接着做。",
-        "link": "挑战 124 份计划",
-        "route": "case-find-plan"
-      }
-    ],
-    "built": "模型会换。项目的判断留下来。",
-    "designBody": "同一条经验，既要在需要时找得到，也要在过期时改得掉。0.5 重构了检索和任务，让 Agent 沿引用读到原文，沿原计划验证交付。",
-    "designLink": "看架构与设计",
-    "faq": "第一次用，常会问什么",
-    "more": "全部问题",
-    "questions": [
+    },
+    "alt": "A golden pixel rides past the SAME PLAN keys toward the mini-trellis logo.",
+    "featuresTitle": "Why mini-trellis?",
+    "features": [
       [
-        "我第一次用，从哪一步开始？",
-        "点“开始使用”。第一次接入的项目运行 init，用过 Trellis 的项目先预览迁移。接好后，让助手带你走一遍常用功能，把试通的步骤补进项目说明。"
+        "Project specs",
+        "Review Markdown specs alongside code. Teammates can follow the same conventions in different coding agents.",
+        "writing-notes"
       ],
       [
-        "每次开发都要先建计划吗？",
-        "小改直接做。需要一起确定范围和验收时请 Plan 帮忙。手上已有计划，把目标或路径交给 Task 就可以了。"
+        "Local search",
+        "Search for an API name or error message. Agents see matching passages first and can request more results or read on.",
+        "recall"
       ],
       [
-        "换个 Agent 能直接接手吗？",
-        "共享同一份原计划、工作文件和引用材料，告诉 Task 查进度还是继续做。Codex 和 Claude Code 配置好 Hook 后还可以恢复已选计划，Antigravity 和 MiniMax Code 可以凭路径接手。"
+        "Task management",
+        "Ask for small edits directly. When work spans sessions or people, track progress, checks and open questions in one plan.",
+        "using"
       ],
       [
-        "做完还要再说一次 remember 吗？",
-        "交付结果、测试和待办留在计划或报告里。只有确认了能跨任务复用的新结论，才需要更新原指南或规范。"
+        "Platform support",
+        "Install instructions, skills and hooks for the platforms you use. Share the same project files across tools.",
+        "agents"
       ]
     ],
-    "docs": "完整文档",
-    "examples": "全部案例",
-    "contrib": "参与贡献",
-    "discussion": "LINUX DO 讨论",
-    "article": "设计手记",
-    "example": "能力演示",
-    "openGuide": "跟着做一遍",
-    "agent": "Agent 的动作",
-    "repo": "仓库里的结果",
-    "prompt": "试着这样说",
-    "evalLink": "看开发期对照实验",
-    "steps": [
-      {
-        "key": "remember",
-        "name": "记录约定",
-        "setup": "接好 mini 的空项目",
-        "title": "仓库读发货单，",
-        "focus": "只认列的位置。",
-        "request": "仓库按位置读发货单，只收待发货的订单。CSV 三列依次是商品编码、件数、订单号。请用 mini 把约定和原因写进 docs/发货.md，标明待实现。",
-        "action": "把筛选条件、列顺序和原因写在一起。",
-        "result": "打开 docs/发货.md 就能核对仓库的要求。"
-      },
-      {
-        "key": "recall",
-        "name": "查找依据",
-        "setup": "同一个项目，新开会话",
-        "title": "换一批订单，",
-        "focus": "还会按约定导出吗？",
-        "request": "请保存为订单.csv，生成发货.csv，告诉我依据。\n订单号,状态,商品编码,件数\nB31,待发货,SKU-6,3\nB32,已取消,SKU-8,4\nB33,待发货,SKU-2,2",
-        "action": "找出发货说明，按仓库的格式导出。",
-        "result": "第一列是商品编码。文件里只有 B31 和 B33。"
-      },
-      {
-        "key": "plan",
-        "name": "制定计划",
-        "setup": "用刚核对过的两份文件",
-        "title": "每天都要导出，",
-        "focus": "做成一条命令。",
-        "request": "使用 mini 创建“导出发货单”任务。每天用一条命令导出，用刚才的文件做验收样例。没有订单要发怎么办？先跟我确认。",
-        "action": "读发货说明，列出样例和需要决定的事。",
-        "result": "计划里能看到预期文件，空批次的处理等仓库确认。"
-      },
-      {
-        "key": "task",
-        "name": "接续任务",
-        "setup": "仓库回复了，换个会话继续",
-        "title": "上次等的答复，",
-        "focus": "今天到了。",
-        "request": "接着做“导出发货单”。仓库确认空批次只交表头。按原计划做完，沿用仍有效的结果，补验剩下的样例。把约定补回发货说明。",
-        "action": "找到原计划，核对进度，用全是取消单的订单验证。",
-        "result": "空批次只有一行表头。计划里能查到两种批次的结果。"
-      },
-      {
-        "key": "insight",
-        "name": "整理讨论",
-        "setup": "把仓库的答复贴给助手",
-        "title": "那张空表，",
-        "focus": "为什么也得交？",
-        "request": "仓库说“我们每晚查漏传。只有表头，才知道今天确实没货。”请用 mini 核对发货说明，把当时的原因补到原处。",
-        "action": "对照原来的空批次约定，补上仓库的判断依据。",
-        "result": "同事能从发货说明分清“漏传”和“今天没货”。"
-      }
-    ],
-    "alt": "金色像素经过拼出 SAME PLAN 的琴键，抵达 mini-trellis 标志旁的转轮。",
+    "quick": "Install and use",
+    "installLabel": "Install the CLI for the first time",
+    "upgradeLink": "For an existing installation, see the upgrade guide",
+    "installText": "Requires Git, Node.js 18.17+ and Python 3.9+.",
+    "initLabel": "Initialize your project",
+    "initText": "Run this at the repository root and select your agents. If you use Trellis, preview the migration first.",
+    "usage": "Open the project in your coding agent. Describe what to change, what to preserve and how to check the result.",
+    "setup": "Installation guide",
+    "structure": "How it works",
+    "reference": "CLI reference",
+    "skills": "Using skills",
+    "faq": "FAQ",
+    "examples": "Development scenarios",
+    "contrib": "Contributing",
+    "discussion": "Community",
+    "article": "Design notes (Chinese)"
+  },
+  "zh": {
+    "subtitle": "<span>面向前沿编程模型的</span><span>轻量开源 Agent Harness</span>",
+    "lead": "把项目规范、技术决策和任务计划保存在仓库里。Codex、Claude Code 等编程助手按需查阅，自主选择实现和验证方法。",
+    "start": "快速开始",
+    "docs": "阅读文档",
+    "migrate": "从 Trellis 迁移",
     "film": {
       "title": "Pass the Pixel",
       "play": "播放《Pass the Pixel》，含音乐"
-    }
+    },
+    "alt": "金色像素经过拼出 SAME PLAN 的琴键，抵达 mini-trellis 标志旁的转轮。",
+    "featuresTitle": "为什么使用 mini-trellis",
+    "features": [
+      [
+        "项目规范",
+        "把接口约定和测试要求写成 Markdown，与代码一起评审。",
+        "writing-notes"
+      ],
+      [
+        "按需检索",
+        "按接口名或报错查找项目文档，需要时翻页或续读原文。",
+        "recall"
+      ],
+      [
+        "任务管理",
+        "简单改动直接交给助手。跨会话开发时，用一份计划跟踪进度。",
+        "using"
+      ],
+      [
+        "多平台支持",
+        "团队共享项目资料，每位开发者可以选用自己的编程助手。",
+        "agents"
+      ]
+    ],
+    "quick": "安装与使用",
+    "installLabel": "首次安装 CLI",
+    "upgradeLink": "已安装 mini-trellis 时，先查看升级步骤",
+    "installText": "需要 Git、Node.js 18.17+ 和 Python 3.9+。",
+    "initLabel": "初始化项目",
+    "initText": "在 Git 仓库根目录运行，按提示选择编程助手。已使用 Trellis 的项目请先预览迁移。",
+    "usage": "用助手打开项目，说明要改什么、保留哪些行为、怎样验收。",
+    "setup": "查看安装步骤",
+    "structure": "工作原理",
+    "reference": "CLI 命令",
+    "skills": "Skill 应用",
+    "faq": "常见问题",
+    "examples": "开发场景",
+    "contrib": "参与贡献",
+    "discussion": "社区讨论",
+    "article": "设计手记"
   }
 }

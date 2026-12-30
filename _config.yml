@@ -1,11 +1,14 @@
 title: mini-trellis
-description: Keep the why with the code. A lightweight harness for frontier coding agents.
+description: Keep project decisions and unfinished work available to coding agents across sessions.
 url: https://mini-trellis.github.io
 baseurl: ""
 permalink: pretty
+# Change this when the website assets or search schema change within a CLI release.
+docs_revision: "20261230"
 markdown: kramdown
 # These guides follow the maintenance release while main carries newer work.
-release_guides: [migration.md, faq.md, troubleshooting.md, upgrade.md, agents.md]
+release_reference: "v0.5.2"
+release_guides: [migration.md, faq.md, troubleshooting.md, upgrade.md, agents.md, commands.md, recall.md, writing-notes.md]
 # sync-docs-site.py already resolves prose links. Keep Markdown examples literal.
 relative_links:
   enabled: false

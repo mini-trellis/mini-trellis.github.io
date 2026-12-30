@@ -1,0 +1,316 @@
+{
+  "seconds": 49,
+  "chapters": [
+    [
+      0,
+      "会话启动",
+      "Start a session",
+      "启动 Hook 列出已有的规范索引。助手先运行项目原有的两项测试。",
+      "The startup hook lists the spec indexes. The agent runs the two existing tests."
+    ],
+    [
+      6,
+      "查阅规范",
+      "Find the rule",
+      "助手用页脚文字检索项目，找到原文中关于隐藏任务的计数规则。",
+      "The footer text leads the agent to the rule for counting hidden tasks."
+    ],
+    [
+      16,
+      "实现筛选",
+      "Add filters",
+      "助手增加三个筛选项，并为筛选、计数和勾选状态补上测试。",
+      "The agent adds filters and tests for visibility, counts and checkboxes."
+    ],
+    [
+      23,
+      "定位问题",
+      "Inspect the failure",
+      "已完成视图里没有未完成的任务，但整份列表里还有两项。",
+      "Completed hides both unfinished tasks. The footer should still count them."
+    ],
+    [
+      30,
+      "修正计数",
+      "Fix the count",
+      "按完整列表统计未完成的任务，再跑一次测试。",
+      "Count unfinished tasks across the full list, then run the tests again."
+    ],
+    [
+      39,
+      "更新约定",
+      "Save the rule",
+      "开发者确认后，助手将筛选规则和测试位置补进原文。",
+      "After confirmation, the agent updates the spec and links the tests."
+    ]
+  ],
+  "rows": [
+    [
+      0,
+      "hook",
+      "SessionStart  ·  todo-list/starter"
+    ],
+    [
+      0,
+      "detail",
+      "规范索引  .trellis/spec/guides/index.md",
+      "Spec index  .trellis/spec/guides/index.md"
+    ],
+    [
+      0,
+      "request",
+      "给待办列表增加状态筛选。先查清页脚的计数规则。",
+      "Add status filters. Check the footer rule before editing."
+    ],
+    [
+      2.1,
+      "agent",
+      "我先运行现有测试，再查项目里的计数约定。",
+      "I’ll run the existing tests and check the project rules."
+    ],
+    [
+      3.4,
+      "bash",
+      "node --test"
+    ],
+    [
+      4.6,
+      "success",
+      "2 passed"
+    ],
+    [
+      6,
+      "skill",
+      "mini-trellis-session-insight"
+    ],
+    [
+      7,
+      "bash",
+      "mini-trellis mem recall \"items left\""
+    ],
+    [
+      8.3,
+      "detail",
+      "[doc] docs/behavior.md:3  ·  Task list"
+    ],
+    [
+      9.6,
+      "read",
+      "docs/behavior.md"
+    ],
+    [
+      10.6,
+      "detail",
+      "隐藏的未完成事项也计入页脚总数。",
+      "Count every unfinished task, including hidden ones."
+    ],
+    [
+      11.8,
+      "read",
+      "todos.js, todos.test.js"
+    ],
+    [
+      13.1,
+      "agent",
+      "三项中只有 Book train tickets 已完成。只显示它时，页脚仍是 2 items left。",
+      "Only Book train tickets is done. Completed should still show 2 items left."
+    ],
+    [
+      16,
+      "request",
+      "按这个规则实现 All、Active 和 Completed，补上测试。",
+      "Add All, Active and Completed. Cover the count in the tests."
+    ],
+    [
+      18,
+      "edit",
+      "todos.test.js"
+    ],
+    [
+      18.9,
+      "detail",
+      "新增 3 项测试",
+      "Added 3 tests"
+    ],
+    [
+      19.8,
+      "edit",
+      "todos.js, app.js, index.html, styles.css"
+    ],
+    [
+      21,
+      "bash",
+      "node --test"
+    ],
+    [
+      23,
+      "fail",
+      "Completed keeps the full items left count"
+    ],
+    [
+      23.8,
+      "expected",
+      "expected  '2 items left'"
+    ],
+    [
+      24.5,
+      "actual",
+      "actual    '0 items left'"
+    ],
+    [
+      25.3,
+      "fail",
+      "4 passed   1 failed"
+    ],
+    [
+      26.4,
+      "read",
+      "todos.js"
+    ],
+    [
+      27.5,
+      "agent",
+      "计数函数收到的是筛选后的列表。Completed 隐藏了两项未完成任务。",
+      "The counter gets the filtered list. Completed hides both open tasks."
+    ],
+    [
+      30,
+      "edit",
+      "todos.js"
+    ],
+    [
+      30.9,
+      "remove",
+      "- return { visible, remaining: remainingLabel(visible) };"
+    ],
+    [
+      32.1,
+      "add",
+      "+ return { visible, remaining: remainingLabel(items) };"
+    ],
+    [
+      33.9,
+      "bash",
+      "node --test"
+    ],
+    [
+      35,
+      "success",
+      "5 passed   0 failed"
+    ],
+    [
+      36.1,
+      "agent",
+      "五项测试通过。Completed 只显示 Book train tickets，页脚显示 2 items left。",
+      "All five tests pass. Completed shows Book train tickets and 2 items left."
+    ],
+    [
+      39,
+      "request",
+      "交互已确认。把筛选行为和测试位置写回项目文档。",
+      "The filters work as expected. Document the behavior and link the tests."
+    ],
+    [
+      41.4,
+      "skill",
+      "mini-trellis-update-spec"
+    ],
+    [
+      42.8,
+      "edit",
+      "docs/behavior.md"
+    ],
+    [
+      43.8,
+      "detail",
+      "新增 Filters 小节，关联 todos.test.js",
+      "Added a Filters section and linked todos.test.js"
+    ],
+    [
+      45.3,
+      "agent",
+      "已更新项目约定。切换筛选项会保留勾选状态，刷新页面会恢复初始数据。",
+      "Updated the spec. Switching filters preserves checkboxes. Reloading resets the sample."
+    ]
+  ],
+  "usage": [
+    [
+      0,
+      0,
+      "0",
+      "0"
+    ],
+    [
+      2.1,
+      1,
+      "1.2k",
+      "90"
+    ],
+    [
+      6,
+      2,
+      "2.8k",
+      "180"
+    ],
+    [
+      9.6,
+      3,
+      "4.6k",
+      "270"
+    ],
+    [
+      13.1,
+      4,
+      "7.1k",
+      "410"
+    ],
+    [
+      18,
+      5,
+      "10.2k",
+      "850"
+    ],
+    [
+      19.8,
+      6,
+      "14.4k",
+      "1.5k"
+    ],
+    [
+      26.4,
+      7,
+      "19.5k",
+      "1.7k"
+    ],
+    [
+      30,
+      8,
+      "25.1k",
+      "1.9k"
+    ],
+    [
+      36.1,
+      9,
+      "31.2k",
+      "2.0k"
+    ],
+    [
+      41.4,
+      10,
+      "37.5k",
+      "2.1k"
+    ],
+    [
+      42.8,
+      11,
+      "44.2k",
+      "2.3k"
+    ],
+    [
+      45.3,
+      12,
+      "51.4k",
+      "2.4k"
+    ]
+  ]
+}

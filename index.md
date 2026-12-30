@@ -5,6 +5,6 @@ title: mini-trellis
 lang: en
 lang_peer: /zh/
 permalink: /
-description: "Keep the why with the code. A lightweight, open-source harness for frontier coding agents. Your project sets the checks. The model picks the approach."
+description: "mini-trellis is a lightweight, open-source agent harness for frontier coding models. Share project specs, search local documents and resume tasks across sessions."
 ---
 {% include launch-home.html %}

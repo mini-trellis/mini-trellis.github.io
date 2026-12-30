@@ -5,6 +5,6 @@ title: mini-trellis
 lang: zh
 lang_peer: /
 permalink: /zh/
-description: "把「为什么」也留在仓库里。面向前沿编程 Agent 的轻量开源 Harness。让项目经验决定下一次验收，让模型自己选择解法。"
+description: "mini-trellis 是面向前沿编程模型的轻量开源 Agent Harness，为 Codex、Claude Code 等编程助手提供项目规范、知识检索和任务管理。"
 ---
 {% include launch-home.html %}

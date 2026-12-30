@@ -1,0 +1,580 @@
+[
+  {
+    "term": "mini-trellis-remember",
+    "path": "skills/#remember",
+    "zh": "记录项目说明、调研结论和排障经验。",
+    "en": "Save project descriptions, research and troubleshooting notes."
+  },
+  {
+    "term": "mini-trellis-session-insight",
+    "path": "skills/#insight",
+    "zh": "查阅项目文档或相关讨论，核对决定与出处。",
+    "en": "Find project documents and earlier discussions to check a decision at its source."
+  },
+  {
+    "term": "mini-trellis-update-spec",
+    "path": "skills/#update-spec",
+    "zh": "把团队确认的规则补到原有规范，核对模块索引。",
+    "en": "Add an agreed rule to a spec and check the module index."
+  },
+  {
+    "term": "mini-trellis-plan",
+    "path": "skills/#plan",
+    "zh": "制定或修订计划，明确交付范围和验收条件。",
+    "en": "Create a task, define acceptance checks or revise an existing plan."
+  },
+  {
+    "term": "mini-trellis-task",
+    "path": "skills/#task",
+    "zh": "查找已有计划、查看进度或继续执行。",
+    "en": "Find a plan, check progress or resume work."
+  },
+  {
+    "term": "/mini-trellis:remember",
+    "path": "skills/#hosts",
+    "zh": "在 Claude Code 或 OpenCode 中记录项目知识。",
+    "en": "Record a finding in Claude Code and OpenCode."
+  },
+  {
+    "term": "chat.delta",
+    "path": "case-stream/#pages",
+    "zh": "查询断线续传协议，用模拟事件验证重连结果。",
+    "en": "Resume a streaming AI reply. Find both sources and test the replay."
+  },
+  {
+    "term": "mini-trellis mem recall",
+    "path": "recall/#lookup",
+    "zh": "在终端查项目资料，获取出处和原文引用。",
+    "en": "Search project sources in a terminal and obtain references.",
+    "aliases": [
+      "search",
+      "search docs",
+      "document search",
+      "memory"
+    ],
+    "aliases_zh": [
+      "搜索文档",
+      "查找文档",
+      "知识检索",
+      "记忆"
+    ]
+  },
+  {
+    "term": "mini-trellis mem read",
+    "path": "recall/#lookup",
+    "zh": "展开一次检索返回的引用，核对来源和上下文。",
+    "en": "Expand a search reference and check the original context."
+  },
+  {
+    "term": "mem recall --continue",
+    "path": "recall/#pages",
+    "zh": "查看下一页结果，沿用相同的查询和来源。",
+    "en": "Get more matches for the same query and sources.",
+    "aliases_zh": [
+      "查询翻页",
+      "下一页",
+      "翻页"
+    ],
+    "commands": [
+      "--continue",
+      "--limit",
+      "pagination",
+      "next",
+      "mem recall --limit",
+      "mini-trellis mem recall --continue"
+    ]
+  },
+  {
+    "term": "mem read --continue",
+    "path": "recall/#read-more",
+    "zh": "用原引用和本次读取返回的位置继续读同一份文档。",
+    "en": "Read the next part of a long document using the same reference.",
+    "aliases_zh": [
+      "续读",
+      "继续阅读",
+      "长文档"
+    ],
+    "commands": [
+      "--max-chars",
+      "unreadfrom",
+      "reads[i].next",
+      "offset",
+      "mini-trellis mem read --continue"
+    ]
+  },
+  {
+    "term": "mem read --successor",
+    "path": "recall/#replacement",
+    "zh": "用旧笔记的引用打开已声明的替代文档。",
+    "en": "Follow a declared replacement from the original reference.",
+    "aliases_zh": [
+      "替代文档",
+      "现行版本"
+    ],
+    "commands": [
+      "--successor",
+      "superseded_by",
+      "superseded",
+      "lineagefault",
+      "successorexcerptomitted"
+    ]
+  },
+  {
+    "term": "MEMBER-PAGE-01",
+    "path": "writing-notes/#replacement",
+    "zh": "对照旧的分页逻辑和现行的管理员筛选规则。",
+    "en": "Compare the old pagination logic with the current admin filter."
+  },
+  {
+    "term": "incomplete · truncated",
+    "path": "recall/#status",
+    "zh": "区分来源未查完和本页未显示完整。",
+    "en": "Distinguish a partial search from shortened output.",
+    "aliases_zh": [
+      "来源不完整",
+      "结果不全"
+    ],
+    "commands": [
+      "incomplete",
+      "truncated",
+      "excerpttruncated",
+      "changed",
+      "recall-page-invalid",
+      "ref-page-invalid",
+      "totalhits"
+    ]
+  },
+  {
+    "term": "Document sources",
+    "path": "recall/#sources",
+    "zh": "从 0.5.2 起，检索不再受 1,000 份文档的上限约束。查看目录和忽略规则。",
+    "en": "Check which files and links a project search follows.",
+    "aliases_zh": [
+      "检索范围",
+      "扫描上限",
+      "文件数量上限"
+    ],
+    "commands": [
+      "max_files",
+      "scan limits",
+      "discovery",
+      ".gitignore"
+    ],
+    "term_zh": "文档来源"
+  },
+  {
+    "term": "Project catalog · .trellis/index.md",
+    "path": "files/#catalog",
+    "zh": "在知识目录中注明资料的位置和适用条件。",
+    "en": "Add a project catalog entry that tells an agent when to use a source.",
+    "aliases": [
+      "project index",
+      "project catalog"
+    ],
+    "aliases_zh": [
+      "项目索引",
+      "知识目录",
+      "项目目录"
+    ],
+    "term_zh": "项目知识目录 · .trellis/index.md"
+  },
+  {
+    "term": ".trellis/spec/",
+    "path": "files/#spec",
+    "zh": "团队规范、模块索引和项目目录之间的关系。",
+    "en": "Team contracts, module indexes and the project catalog."
+  },
+  {
+    "term": ".trellis/research/",
+    "path": "files/#research",
+    "zh": "调研依据、排障记录和仍待确认的事项。",
+    "en": "Research findings, incident notes and open questions."
+  },
+  {
+    "term": ".trellis/work/ · task_plan.md",
+    "path": "files/#work",
+    "zh": "查找任务计划、进度和验收结果。",
+    "en": "Task plans, progress and acceptance results. Find an earlier plan."
+  },
+  {
+    "term": "Development journal · .trellis/workspace/",
+    "path": "files/#journal",
+    "zh": "按日期查找某位开发者的里程碑和交接记录。",
+    "en": "Personal journals and dated handoffs.",
+    "aliases": [
+      "journal",
+      "journals",
+      "development journal"
+    ],
+    "aliases_zh": [
+      "开发日志",
+      "工作日志",
+      "日志"
+    ],
+    "term_zh": "开发日志 · .trellis/workspace/"
+  },
+  {
+    "term": "Claude Code",
+    "path": "agents/#claude",
+    "zh": "在 Claude Code 中接入项目，检查 SessionStart 和技能。",
+    "en": "Set up Claude Code and check SessionStart and skills."
+  },
+  {
+    "term": "Codex",
+    "path": "agents/#codex",
+    "zh": "检查项目信任、Hook 和技能。",
+    "en": "Check project trust, hooks and skills."
+  },
+  {
+    "term": "OpenCode",
+    "path": "agents/#opencode",
+    "zh": "核对 OpenCode 集成和加载项目资料的方式。",
+    "en": "Check the OpenCode integration and how it reads project sources."
+  },
+  {
+    "term": "Antigravity",
+    "path": "agents/#antigravity",
+    "zh": "检查项目 Hook 和任务接续方式。",
+    "en": "Check project hooks and task handoff."
+  },
+  {
+    "term": ".trellis/config.yaml",
+    "path": "configuration/#settings",
+    "zh": "项目配置文件里的设置，哪些可以和团队共享。",
+    "en": "Settings in the project configuration file and what to share with the team."
+  },
+  {
+    "term": "METER-Q7",
+    "path": "case-find-plan/",
+    "zh": "从 124 份计划中找回一份，核对任务进度。",
+    "en": "Find one plan among 124 and check its progress."
+  },
+  {
+    "term": "configuration file",
+    "term_zh": "配置文件",
+    "path": "configuration/",
+    "zh": "查看 .trellis/config.yaml、开发者身份和共享设置。",
+    "en": "Check .trellis/config.yaml, developer identity and shared settings."
+  },
+  {
+    "term": "Quickstart · Install mini-trellis",
+    "term_zh": "快速开始 · 安装 mini-trellis",
+    "path": "install/",
+    "zh": "安装 CLI，初始化仓库，检查助手配置。",
+    "en": "Install the CLI, initialize a repository and check agent setup.",
+    "aliases": [
+      "first installation",
+      "fresh install",
+      "quick start",
+      "get started",
+      "getting started"
+    ],
+    "aliases_zh": [
+      "第一次使用",
+      "首次使用",
+      "首次安装",
+      "入门",
+      "新手入门"
+    ]
+  },
+  {
+    "term": "Project rules · Correct an existing spec",
+    "term_zh": "项目规范 · 更正已有规则",
+    "path": "writing-notes/",
+    "zh": "选择 README、开发指南或调研笔记，更新正文和索引。",
+    "en": "Decide where to record a rule or decision, from the README to a module guide or research note.",
+    "aliases": [
+      "readme",
+      "project notes"
+    ],
+    "aliases_zh": [
+      "readme",
+      "项目笔记"
+    ]
+  },
+  {
+    "term": "Agent harness · Lightweight design",
+    "term_zh": "Agent Harness · 轻量设计",
+    "path": "design/",
+    "zh": "项目资料、模型分工和可选的任务计划。",
+    "en": "What belongs in the project, what the model decides and when a plan helps."
+  },
+  {
+    "term": "Using skills · Skills",
+    "term_zh": "Skill 应用 · 技能",
+    "path": "skills/",
+    "zh": "Skill 的用途、调用方式和参考。",
+    "en": "What a skill does and how to invoke it.",
+    "aliases": [
+      "skill"
+    ],
+    "aliases_zh": [
+      "skill",
+      "skills"
+    ]
+  },
+  {
+    "term": "Task management · Plans",
+    "term_zh": "任务管理 · 任务计划",
+    "path": "using/#follow-a-plan",
+    "zh": "制定计划、跟踪进度和交接任务。",
+    "en": "Create or revise plans, implement changes and hand off tasks."
+  },
+  {
+    "term": "SessionStart contract",
+    "term_zh": "SessionStart contract",
+    "path": "first-run/",
+    "zh": "在空仓库中检索初始化时安装的指南。",
+    "en": "Search the guide installed in the project."
+  },
+  {
+    "term": "Continue a task · Handoff",
+    "term_zh": "任务接续 · 交接",
+    "path": "using/#task-inventory",
+    "zh": "按任务名称或路径核对进度。",
+    "en": "Check task progress by name or path.",
+    "aliases": [
+      "find a task",
+      "find a plan",
+      "check progress",
+      "resume a task"
+    ],
+    "aliases_zh": [
+      "接手工作",
+      "查找计划",
+      "查找任务",
+      "继续任务",
+      "会话恢复"
+    ]
+  },
+  {
+    "term": "mini-trellis init",
+    "term_zh": "mini-trellis init",
+    "path": "install/#new-project",
+    "zh": "在 Git 仓库根目录初始化。",
+    "en": "Initialize a Git repository for mini-trellis."
+  },
+  {
+    "term": "mini-trellis doctor",
+    "term_zh": "mini-trellis doctor",
+    "path": "install/#verify",
+    "zh": "核对平台和配置。",
+    "en": "Verify platforms and configuration."
+  },
+  {
+    "term": "Workflow demo · Terminal demo · To-do list",
+    "term_zh": "工作流演示 · 终端演示 · 待办列表",
+    "path": "demo/",
+    "zh": "在待办列表里切换筛选项，复现计数错误并验证修复。",
+    "en": "Add filters to a to-do list and check the test results.",
+    "aliases": [
+      "demo",
+      "terminal",
+      "terminal demo",
+      "workflow"
+    ],
+    "aliases_zh": [
+      "terminal",
+      "demo",
+      "终端",
+      "终端演示",
+      "工作流演示"
+    ]
+  },
+  {
+    "term": "Scenario map · Member directory",
+    "term_zh": "场景地图 · 成员目录 · 真实业务场景",
+    "path": "scenarios/#map",
+    "zh": "选择开发场景，查看提示词、操作流程和验收标准。",
+    "en": "Find prompts, steps and acceptance criteria for common tasks.",
+    "aliases": [
+      "examples",
+      "example",
+      "scenarios"
+    ],
+    "aliases_zh": [
+      "场景",
+      "示例"
+    ]
+  },
+  {
+    "term": "First task",
+    "term_zh": "第一个任务 · 快速上手",
+    "path": "install/#first-project",
+    "zh": "用现有的待办应用完成第一次修改。",
+    "en": "Make a change to an existing to-do app."
+  },
+  {
+    "term": "Migrate from Trellis",
+    "term_zh": "从 Trellis 迁移",
+    "path": "migration/",
+    "zh": "备份项目，预览改动并检查原有任务和规范。",
+    "en": "Back up the project, preview the migration and check existing work.",
+    "aliases": [
+      "migration",
+      "migrate",
+      "trellis"
+    ],
+    "aliases_zh": [
+      "trellis",
+      "迁移",
+      "迁移指南"
+    ]
+  },
+  {
+    "term": "Repair old task links",
+    "term_zh": "修复旧指令和归档链接",
+    "path": "migration/#repair",
+    "zh": "迁移后检查 legacy-trellis 和 legacy-task-links，核对归档前后的文件。",
+    "en": "Check legacy-trellis and legacy-task-links after migration.",
+    "aliases": [
+      "repair migration",
+      "legacy-trellis",
+      "legacy-task-links"
+    ],
+    "aliases_zh": [
+      "修复迁移",
+      "迁移修复",
+      "归档断链",
+      "legacy-trellis",
+      "legacy-task-links"
+    ]
+  },
+  {
+    "term": "Upgrade the CLI",
+    "term_zh": "升级 CLI",
+    "path": "upgrade/",
+    "zh": "确认当前版本，预览升级，检查哪些项目需要单独刷新。",
+    "en": "Check the current version and preview the upgrade before refreshing a project.",
+    "aliases": [
+      "update",
+      "upgrade",
+      "--dry-run"
+    ],
+    "aliases_zh": [
+      "升级",
+      "更新",
+      "--dry-run"
+    ],
+    "commands": [
+      "mini-trellis upgrade",
+      "mini-trellis upgrade --dry-run",
+      "mini-trellis upgrade --tag latest",
+      "mini-trellis upgrade --tag latest --dry-run"
+    ]
+  },
+  {
+    "term": "Uninstall mini-trellis",
+    "term_zh": "卸载 mini-trellis",
+    "path": "upgrade/#uninstall",
+    "zh": "选择只卸载 CLI，或在备份后移除整个项目集成。",
+    "en": "Remove just the CLI or back up project files before removing the integration.",
+    "aliases": [
+      "uninstall",
+      "remove mini-trellis"
+    ],
+    "aliases_zh": [
+      "卸载",
+      "卸载项目"
+    ],
+    "commands": [
+      "mini-trellis uninstall",
+      "mini-trellis uninstall -y",
+      "mini-trellis uninstall --dry-run",
+      "npm uninstall -g mini-trellis"
+    ]
+  },
+  {
+    "term": "Return to the previous version",
+    "term_zh": "回到升级前的版本",
+    "path": "upgrade/#rollback",
+    "zh": "核对原 CLI 版本和项目备份，检查刷新过的文件。",
+    "en": "Check the previous CLI version and compare project files with your backup.",
+    "aliases": [
+      "rollback",
+      "roll back"
+    ],
+    "aliases_zh": [
+      "回滚",
+      "退回旧版"
+    ]
+  },
+  {
+    "term": "CLI reference",
+    "term_zh": "CLI 命令",
+    "path": "commands/",
+    "zh": "查看命令、参数及其作用范围。",
+    "en": "Look up commands, flags and their scope.",
+    "aliases": [
+      "cli",
+      "commands",
+      "command line"
+    ],
+    "aliases_zh": [
+      "命令行",
+      "命令",
+      "cli"
+    ]
+  },
+  {
+    "term": "Agent startup hooks",
+    "term_zh": "编程助手的启动 Hook",
+    "path": "agents/#capabilities",
+    "zh": "了解各平台如何读取项目说明，核对启动 Hook 的执行记录。",
+    "en": "Check how each agent loads project context and how to verify a hook run.",
+    "aliases": [
+      "hook",
+      "hooks"
+    ],
+    "aliases_zh": [
+      "挂钩",
+      "hook",
+      "hooks",
+      "启动钩子"
+    ]
+  },
+  {
+    "term": "Preview a migration",
+    "term_zh": "备份并预览迁移",
+    "path": "migration/#preview",
+    "zh": "将项目资料备份到项目外，再核对迁移预览。",
+    "en": "Back up the whole project, then check the proposed changes before migrating.",
+    "commands": [
+      "mini-trellis migrate",
+      "mini-trellis migrate --dry-run",
+      "migrate --dry-run"
+    ]
+  },
+  {
+    "term": "Refresh a project",
+    "term_zh": "单独刷新项目",
+    "path": "upgrade/#refresh",
+    "zh": "用本机 CLI 预览并更新受管项目文件。",
+    "en": "Preview and update managed project files with the installed CLI.",
+    "commands": [
+      "mini-trellis refresh",
+      "mini-trellis refresh --dry-run",
+      "refresh"
+    ]
+  },
+  {
+    "term": "Session context · --include-children",
+    "term_zh": "查看相关轮次 · --include-children",
+    "path": "history/#session-context",
+    "zh": "选择上下文范围，检查哪些平台会包含其他工作副本的子会话。",
+    "en": "Choose a context window and check which child sessions can come from other worktrees."
+  },
+  {
+    "term": "Extract a session · --phase",
+    "term_zh": "导出对话 · --phase",
+    "path": "history/#export-scope",
+    "zh": "核对筛选阶段的限制，避免导出不需要的内容。",
+    "en": "Check when a phase filter can still return the entire session."
+  },
+  {
+    "term": "Cursor",
+    "path": "agents/#cursor",
+    "zh": "检查 Cursor 的项目技能与启动 Hook。",
+    "en": "Check project skills and the startup hook in Cursor."
+  }
+]

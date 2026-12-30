@@ -60,8 +60,11 @@ def main():
                 errors.append(f'{file.relative_to(root)}: missing fragment {href}')
     index = json.loads((root / 'search.json').read_text())
     for item in index:
-        path = root / item['url'].lstrip('/') / 'index.html'
-        if path not in pages or item['lang'] not in ('en', 'zh'):
+        target = urlsplit(item['url'])
+        path = root / target.path.lstrip('/') / 'index.html'
+        if (target.scheme or target.netloc or path not in pages
+                or (target.fragment and unquote(target.fragment) not in pages[path].ids)
+                or item['lang'] not in ('en', 'zh')):
             errors.append(f'Invalid search entry: {item["url"]}')
     for error in errors:
         print(error)

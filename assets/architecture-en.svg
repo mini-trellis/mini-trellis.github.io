@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name desc" width="800" height="488" viewBox="0 0 800 488">
+<title id="name">mini-trellis components and files</title><desc id="desc">Project instructions and available hooks guide the agent. It reads relevant files, edits code and runs checks. Specs and plans can be shared through Git. Session selections stay local.</desc>
+<defs>
+  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#5a8978"/></marker>
+  <style>
+    text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#183b32}
+    .head {font-size:18px;font-weight:650}
+    .body {font-size:15px;fill:#375c4e}
+    .mono {font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:14.5px;fill:#136144}
+    .main {font-size:20px;font-weight:650;fill:#fff}
+    .note {font-size:16px;fill:#e2f7ed}
+    .route {fill:none;stroke:#5a8978;stroke-width:1.8;marker-end:url(#arrow)}
+  </style>
+</defs>
+<rect width="800" height="488" fill="#f8faf7"/>
+<rect x="22" y="21" width="365" height="76" rx="10" fill="#fff" stroke="#c1d6ca"/>
+<rect x="413" y="21" width="365" height="76" rx="10" fill="#fff" stroke="#c1d6ca"/>
+<text x="204" y="52" text-anchor="middle" class="head">Project instructions</text>
+<text x="204" y="77" text-anchor="middle" class="mono">AGENTS.md</text>
+<text x="596" y="52" text-anchor="middle" class="head">Platform integration</text>
+<text x="596" y="77" text-anchor="middle" class="body">Startup hook, plugin or extension</text>
+<path class="route" d="M204 97V136"/>
+<path class="route" d="M596 97V136"/>
+<rect x="80" y="138" width="640" height="88" rx="10" fill="#134e3d" stroke="#134e3d"/>
+<text x="400" y="173" text-anchor="middle" class="main">Coding agent</text>
+<text x="400" y="201" text-anchor="middle" class="note">Finds sources, uses skills as needed, edits code and runs checks</text>
+<path class="route" d="M204 230V265" marker-start="url(#arrow)"/>
+<path class="route" d="M596 230V265" marker-start="url(#arrow)"/>
+<rect x="22" y="268" width="365" height="119" rx="10" fill="#fff" stroke="#c1d6ca"/>
+<rect x="413" y="268" width="365" height="119" rx="10" fill="#fff" stroke="#c1d6ca"/>
+<text x="204" y="299" text-anchor="middle" class="head">Project knowledge</text>
+<text x="204" y="326" text-anchor="middle" class="body">Use the catalog or search with mem</text>
+<text x="204" y="351" text-anchor="middle" class="mono">.trellis/index.md</text>
+<text x="204" y="373" text-anchor="middle" class="mono">docs/  ·  .trellis/spec/</text>
+<text x="596" y="299" text-anchor="middle" class="head">Task plans (optional)</text>
+<text x="596" y="326" text-anchor="middle" class="body">Plan defines scope. Task checks or resumes.</text>
+<text x="596" y="351" text-anchor="middle" class="mono">.trellis/work/</text>
+<text x="596" y="373" text-anchor="middle" class="mono">task_plan.md</text>
+<rect x="22" y="410" width="756" height="55" rx="10" fill="#fff5e7" stroke="#e8cda6"/>
+<text x="42" y="444" text-anchor="start" class="head">Local only</text>
+<text x="185" y="444" text-anchor="start" class="body">Identity and plan selection</text>
+<text x="758" y="444" text-anchor="end" class="mono">.trellis/.developer   ·   .trellis/.runtime/</text>
+</svg>

@@ -10,14 +10,15 @@ lang_peer: /releases/
 
 # 版本说明
 
-**当前正式版 [v0.5.1](/zh/releases/v0.5.1/)** · 清理 Trellis 残留指令，保留项目资料，修复旧任务的归档链接。
+**当前正式版 [v0.5.2](/zh/releases/v0.5.2/)** · 检索全部符合条件的项目文档，按需翻页并展开原文。
 
-[首次安装](/zh/install/) · [升级已有项目](/zh/upgrade/) · 从 RC 切回正式版请运行 `mini-trellis upgrade --tag latest`。
+[首次安装](/zh/install/) · [升级前备份与预览](/zh/upgrade/) · [检查迁移后的旧指令](/zh/migration/#repair)
 
 ## 历史版本
 
 历史耗时对比来自 [v0.3.1](/releases/v0.3.1/)。每次运行的数字在 [评测详情](/releases/benchmark-detail/)。
 
+- [v0.5.1](/zh/releases/v0.5.1/)
 - [v0.5.0](/zh/releases/v0.5.0/)
 - [v0.5.0-rc.4](/zh/releases/v0.5.0-rc.4/)
 - [v0.5.0-rc.3](/zh/releases/v0.5.0-rc.3/)
