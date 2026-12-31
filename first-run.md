@@ -25,7 +25,7 @@ You can also search the README and `docs/` before initializing a repository. Try
 mini-trellis mem recall "SessionStart contract" --limit 1
 ```
 
-In an empty repository initialized with 0.5.2, the output includes these lines. The reference value and body are omitted here.
+In an empty repository initialized with 0.5.3, the output includes these lines. The reference value and body are omitted here.
 
 ```plaintext
 [doc] .trellis/spec/guides/mini-memory.md:15  § SessionStart contract  strong
@@ -44,7 +44,7 @@ In `SessionStart contract`, check how mini selects entries from `.trellis/index.
 <a id="read-more"></a>
 ## Continue reading the guide
 
-Use the reference for `mini-memory.md` from the [previous step](#find-guide) and limit this read to 1,200 characters. The exercise uses the guide from a new 0.5.2 project. If your project kept a shorter guide or a different heading, try another long document.
+Use the reference for `mini-memory.md` from the [previous step](#find-guide) and limit this read to 1,200 characters. The exercise uses the guide from a new 0.5.3 project. If your project kept a shorter guide or a different heading, try another long document.
 
 ```bash
 mini-trellis mem read "REF" --max-chars 1200

@@ -19,6 +19,8 @@ shared_anchors: ["add-agent", "check-capabilities", "cli", "cli-removal", "confl
 <a id="cli"></a>
 ## Upgrade the CLI
 
+If you use [Claude Desktop with Git worktrees](/agents/#claude-worktree), upgrade where you installed the hook, usually in the main checkout. If you already updated the CLI with npm, run `mini-trellis refresh --claude` there.
+
 At the root of an existing mini project, record your current version. Back up project files and custom settings outside the project, including files ignored by Git. If you set `TRELLIS_PYTHON_CMD` at initialization, supply the same value for upgrades, refreshes and migrations. Otherwise the CLI looks for Python 3.9 or later.
 
 ```bash
@@ -34,9 +36,9 @@ After checking your backup, run the following command to upgrade to the latest s
 mini-trellis upgrade --tag latest
 ```
 
-Without `--tag`, stable versions follow `latest`, release candidates follow `rc` and beta versions follow `beta`. To pin [0.5.2](/releases/v0.5.2/), replace `latest` with `0.5.2` in both commands.
+Without `--tag`, stable versions follow `latest`, release candidates follow `rc` and beta versions follow `beta`. To pin [0.5.3](/releases/v0.5.3/), replace `latest` with `0.5.3` in both commands.
 
-Run `mini-trellis --version` to check the installed version. With 0.5.2, [try a continued read](/first-run/#read-more) using the built-in project guide.
+Run `mini-trellis --version` to check the installed version. You can also [try a continued read](/first-run/#read-more) using the built-in project guide.
 
 <a id="do-i-need-a-separate-refresh"></a>
 <a id="integration-refresh"></a>

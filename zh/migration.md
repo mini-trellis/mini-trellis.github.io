@@ -16,14 +16,14 @@ shared_anchors: ["confirm", "files", "history", "hooks", "opencode", "preflight"
 
 Trellis 和 mini 共用 `.trellis/`。从 Trellis 0.5.19、0.6.17 或 0.7 beta 切换过来，直接用 `migrate`，跳过新项目的 `init`。你可以继续用自己写的规范、日志和调研，旧任务默认归档。
 
-本页适用于 mini 0.5.1 和 0.5.2。迁移后助手仍引用旧命令时，先[检查旧入口](#repair)。
+本页适用于 mini 0.5.1 至 0.5.3。迁移后助手仍引用旧命令时，先[检查旧入口](#repair)。
 
 <a id="preview"></a>
 ## 1. 备份并预览
 
 把 `.trellis/`、`AGENTS.md` 和助手配置目录另存到项目外。别漏掉 Git 忽略的文件和共享的 `.agents/`。用 Antigravity 时，`.agent/` 和 `.agents/` 两个目录都要备份。还没装 CLI 的话，先[安装命令行工具](/zh/install/)。
 
-运行 `mini-trellis --version` 确认 CLI 版本。以下备份和断链修复从 0.5.1 开始提供。版本早于 0.5.1 时，先用 `npm install -g mini-trellis@0.5.2` 只更新 CLI。
+运行 `mini-trellis --version` 确认 CLI 版本。以下备份和断链修复从 0.5.1 开始提供。版本早于 0.5.1 时，先用 `npm install -g mini-trellis@0.5.3` 只更新 CLI。
 
 在项目根目录预览改动。此命令不会改写项目文件。
 
@@ -119,7 +119,7 @@ mini-trellis doctor
 <a id="repair"></a>
 ## 修复旧指令和归档链接
 
-先用 `mini-trellis --version` 确认已安装 0.5.1 或 0.5.2。若版本较早，请先按[备份并预览](#preview)更新 CLI。在仓库根目录运行以下只读检查，查看诊断结果和拟修改的路径。
+先用 `mini-trellis --version` 确认版本在 0.5.1 至 0.5.3 之间。若版本较早，请先按[备份并预览](#preview)更新 CLI。在仓库根目录运行以下只读检查，查看诊断结果和拟修改的路径。
 
 ```bash
 mini-trellis doctor

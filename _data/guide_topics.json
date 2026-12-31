@@ -1161,5 +1161,46 @@
     "aliases": [
       "what’s new in 0.5.2"
     ]
+  },
+  {
+    "term": "Claude Desktop in Git worktrees",
+    "term_zh": "Claude Desktop 与 Git 工作树",
+    "path": "agents/#claude-worktree",
+    "zh": "启动 Hook 读取会话所在工作树的分支、项目资料和已选计划。",
+    "en": "The startup hook reads the branch, project documents and selected plan from the session’s worktree.",
+    "aliases_zh": [
+      "Claude Desktop",
+      "工作树",
+      "多工作树",
+      "Git 工作树",
+      "Claude Desktop 工作树",
+      "worktree",
+      "git worktree"
+    ],
+    "aliases": [
+      "Claude Desktop",
+      "worktree",
+      "git worktree",
+      "Claude Desktop worktree",
+      "linked worktree"
+    ]
+  },
+  {
+    "term": "0.5.3 release notes",
+    "term_zh": "0.5.3 版本记录",
+    "path": "releases/v0.5.3/",
+    "zh": "修复 Claude Desktop 在其他工作树中启动会话时误用主工作树上下文的问题。",
+    "en": "Fixes a startup issue where Claude Desktop could use the main checkout’s context in a linked worktree.",
+    "commands": [
+      "0.5.3",
+      "v0.5.3"
+    ],
+    "aliases_zh": [
+      "0.5.3 更新",
+      "0.5.3 新功能"
+    ],
+    "aliases": [
+      "what’s new in 0.5.3"
+    ]
   }
 ]

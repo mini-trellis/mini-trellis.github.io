@@ -19,6 +19,8 @@ shared_anchors: ["add-agent", "check-capabilities", "cli", "cli-removal", "confl
 <a id="cli"></a>
 ## 升级 CLI
 
+使用 [Claude Desktop 和 Git 工作树](/zh/agents/#claude-worktree) 时，请在安装 Hook 的目录（通常是主工作树）执行升级。如果已通过 npm 更新 CLI，在该目录运行 `mini-trellis refresh --claude` 即可。
+
 在已接入 mini 的项目根目录记录当前版本。把项目资料和自定义配置备份到项目外，包括 Git 忽略的文件。如果初始化时设置过 `TRELLIS_PYTHON_CMD`，升级、刷新和迁移时也要提供相同设置。未指定时，CLI 会查找 Python 3.9 或更新版本。
 
 ```bash
@@ -34,9 +36,9 @@ mini-trellis upgrade --tag latest --dry-run
 mini-trellis upgrade --tag latest
 ```
 
-省略 `--tag` 时，正式版跟随 `latest`，候选版跟随 `rc`，Beta 版跟随 `beta`。要固定到 [0.5.2](/zh/releases/v0.5.2/)，将预览和执行命令里的 `latest` 都换成 `0.5.2`。
+省略 `--tag` 时，正式版跟随 `latest`，候选版跟随 `rc`，Beta 版跟随 `beta`。要固定到 [0.5.3](/zh/releases/v0.5.3/)，将预览和执行命令里的 `latest` 都换成 `0.5.3`。
 
-升级后运行 `mini-trellis --version` 确认版本。使用 0.5.2 时，可以用[项目内置指南](/zh/first-run/#read-more)试读一份长文档。
+升级后运行 `mini-trellis --version` 确认版本。也可以用[项目内置指南](/zh/first-run/#read-more)试读一份长文档。
 
 <a id="需要单独刷新项目吗"></a>
 <a id="integration-refresh"></a>

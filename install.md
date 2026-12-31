@@ -90,7 +90,7 @@ You can [add another agent](/upgrade/#add-agent) later.
 <a id="layout"></a>
 ### Check the project files
 
-The tree shows selected files in `starter` after running `mini-trellis init -u Alex --codex` with mini-trellis 0.5.2.
+The tree shows selected files in `starter` after running `mini-trellis init -u Alex --codex` with mini-trellis 0.5.3.
 
 ```plaintext
 starter/
@@ -262,4 +262,4 @@ mkdir mini-practice && cd mini-practice && git init
 mini-trellis mem recall "SessionStart contract" --limit 1
 ```
 
-In a new 0.5.2 project, the result points to `.trellis/spec/guides/mini-memory.md`. You can now [start a new project](/scenarios/#new-project) or read [How it works](/how-it-works/).
+In a new 0.5.3 project, the result points to `.trellis/spec/guides/mini-memory.md`. You can now [start a new project](/scenarios/#new-project) or read [How it works](/how-it-works/).

@@ -7,7 +7,7 @@ permalink: pretty
 docs_revision: "20261231"
 markdown: kramdown
 # These guides follow the maintenance release while main carries newer work.
-release_reference: "v0.5.2"
+release_reference: "v0.5.3"
 release_guides: [migration.md, faq.md, troubleshooting.md, upgrade.md, agents.md, commands.md, recall.md, writing-notes.md]
 # sync-docs-site.py already resolves prose links. Keep Markdown examples literal.
 relative_links:

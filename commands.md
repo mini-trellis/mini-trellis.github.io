@@ -81,7 +81,7 @@ mini-trellis mem help
 
 `search --include-children` merges only matching sessions. On OpenCode V1 and Droid, `context --include-children` can include sessions from other worktrees even with `--cwd`. OpenCode V1 ignores `--phase` and returns the full conversation. On other platforms, `brainstorm` can also return every turn if old task markers are missing. Review the output before sharing it.
 
-In 0.5.2, `context --grep "spec index"` matches `index for the spec`. The same flag on `extract` misses that phrase. The multi-word description in `mem help` applies only to `context`.
+`context --grep "spec index"` matches `index for the spec`. The same flag on `extract` misses that phrase. The multi-word description in `mem help` applies only to `context`.
 
 The platform filter applies to history in `--source history` and `--source all`. Dates filter session commands, not the unified recall results. Read accepts refs from the selected project. Extract is unbounded and does not use `--max-chars`.
 

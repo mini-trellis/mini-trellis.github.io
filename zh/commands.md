@@ -81,7 +81,7 @@ mini-trellis mem help
 
 `search --include-children` 只合并符合筛选条件的子会话。OpenCode V1 和 Droid 的 `context --include-children` 即使指定 `--cwd`，仍可能合并其他工作副本的子会话。OpenCode V1 会忽略 `--phase` 并返回完整对话。其他平台缺少旧版任务标记时，`brainstorm` 也可能返回全文。分享前请核对输出范围。
 
-在 0.5.2 中，`context --grep "spec index"` 能匹配 `index for the spec`，`extract` 用同一参数找不到这句话。当前 `mem help` 对 `--grep` 的多词说明只适用于 `context`。
+`context --grep "spec index"` 能匹配 `index for the spec`，`extract` 用同一参数找不到这句话。当前 `mem help` 对 `--grep` 的多词说明只适用于 `context`。
 
 `recall` 的平台参数在 `--source history` 和 `--source all` 下筛选对话来源。日期参数用于会话命令，不筛选统一召回结果。`read` 读取选定项目中的引用。`extract` 不限制输出大小，也不使用 `--max-chars`。
 

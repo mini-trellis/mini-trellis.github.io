@@ -25,7 +25,7 @@ shared_anchors: ["change-rule", "check-rule", "find-guide", "read-more", "sample
 mini-trellis mem recall "SessionStart contract" --limit 1
 ```
 
-在用 0.5.2 初始化的空仓库里，可以看到以下几行。这里省略了引用值和正文。
+在用 0.5.3 初始化的空仓库里，可以看到以下几行。这里省略了引用值和正文。
 
 ```plaintext
 [doc] .trellis/spec/guides/mini-memory.md:15  § SessionStart contract  strong
@@ -44,7 +44,7 @@ mini-trellis mem read "REF"
 <a id="read-more"></a>
 ## 继续读同一份文档
 
-用[上一步](#find-guide)找到的 `mini-memory.md` 引用，把这次读取限制在 1,200 个字符内。练习使用 0.5.2 新建项目的指南。已有项目可能保留了较短的指南或不同的标题，也可以换一篇长文档练习。
+用[上一步](#find-guide)找到的 `mini-memory.md` 引用，把这次读取限制在 1,200 个字符内。练习使用 0.5.3 新建项目的指南。已有项目可能保留了较短的指南或不同的标题，也可以换一篇长文档练习。
 
 ```bash
 mini-trellis mem read "REF" --max-chars 1200

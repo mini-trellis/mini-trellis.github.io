@@ -16,14 +16,14 @@ shared_anchors: ["confirm", "files", "history", "hooks", "opencode", "preflight"
 
 Trellis and mini share `.trellis/`. To switch from Trellis 0.5.19, 0.6.17 or 0.7 beta, use `migrate` and skip the new-project `init` step. Keep using your own specs, journals and research. Mini archives old tasks by default.
 
-This guide covers mini 0.5.1 and 0.5.2. If an agent still suggests Trellis commands, [check for old instructions](#repair).
+This guide covers mini 0.5.1 through 0.5.3. If an agent still suggests Trellis commands, [check for old instructions](#repair).
 
 <a id="preview"></a>
 ## 1. Back up and preview
 
 Copy `.trellis/`, `AGENTS.md` and the agent configuration directories outside the project. Include Git-ignored files and the shared `.agents/` directory. For Antigravity, back up both `.agent/` and `.agents/`. If needed, [install the CLI](/install/).
 
-Run `mini-trellis --version`. Backup and link repair are available starting with 0.5.1. If you have an earlier version, update only the CLI with `npm install -g mini-trellis@0.5.2`.
+Run `mini-trellis --version`. Backup and link repair are available starting with 0.5.1. If you have an earlier version, update only the CLI with `npm install -g mini-trellis@0.5.3`.
 
 Preview the changes at the repository root. This command leaves your project files untouched.
 
@@ -124,7 +124,7 @@ The [plan](/using/#follow-a-plan) tracks active work. Historical material stays 
 <a id="repair"></a>
 ## Repair old instructions and archived task links
 
-Check for 0.5.1 or 0.5.2 with `mini-trellis --version`. If you have an older release, [back up and update the CLI](#preview) first. Run these read-only checks at the repository root to see the diagnosis and the proposed changes.
+Check for version 0.5.1 through 0.5.3 with `mini-trellis --version`. If you have an older release, [back up and update the CLI](#preview) first. Run these read-only checks at the repository root to see the diagnosis and the proposed changes.
 
 ```bash
 mini-trellis doctor

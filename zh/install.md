@@ -90,7 +90,7 @@ mini-trellis init
 <a id="layout"></a>
 ### 初始化后的目录结构
 
-以 Codex 为例，在 `starter` 目录运行 `mini-trellis init -u Alex --codex` 后，检查这些文件（mini-trellis 0.5.2）。
+以 Codex 为例，在 `starter` 目录运行 `mini-trellis init -u Alex --codex` 后，检查这些文件（mini-trellis 0.5.3）。
 
 ```plaintext
 starter/
@@ -255,4 +255,4 @@ mkdir mini-practice && cd mini-practice && git init
 mini-trellis mem recall "SessionStart contract" --limit 1
 ```
 
-在新建的 0.5.2 项目中，结果指向 `.trellis/spec/guides/mini-memory.md`。接下来可以[从零开始一个项目](/zh/scenarios/#new-project)，或了解[工作原理](/zh/how-it-works/)。
+在新建的 0.5.3 项目中，结果指向 `.trellis/spec/guides/mini-memory.md`。接下来可以[从零开始一个项目](/zh/scenarios/#new-project)，或了解[工作原理](/zh/how-it-works/)。

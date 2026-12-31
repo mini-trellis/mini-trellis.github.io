@@ -8,7 +8,7 @@ lang_peer: /zh/releases/
 ---
 # Releases
 
-**Current release [v0.5.2](/releases/v0.5.2/)** · Search all eligible project documents, page through matches and read the source passages.
+**Current release [v0.5.3](/releases/v0.5.3/)** · Claude Desktop reads startup context from the session’s Git worktree.
 
 [Get started](/install/) · [Back up and preview an upgrade](/upgrade/) · [Check for old instructions after migration](/migration/#repair)
 
@@ -16,6 +16,7 @@ lang_peer: /zh/releases/
 
 The historical timing comparison covers [v0.3.1 (Chinese)](/releases/v0.3.1/). Per-run numbers are in [Benchmark detail (Chinese)](/releases/benchmark-detail/).
 
+- [v0.5.2](/releases/v0.5.2/)
 - [v0.5.1](/releases/v0.5.1/)
 - [v0.5.0](/releases/v0.5.0/)
 - [v0.5.0-rc.4](/releases/v0.5.0-rc.4/)

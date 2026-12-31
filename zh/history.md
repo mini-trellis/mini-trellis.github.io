@@ -61,7 +61,7 @@ mini-trellis mem context "SESSION_ID" --platform codex \
 mini-trellis mem extract "SESSION_ID" --platform codex
 ```
 
-在 0.5.2 中，`extract --grep "git diff"` 查找连续子串，忽略大小写，无法匹配 `git --no-pager diff`。这与 `context --grep` 的多词匹配不同。
+`extract --grep "git diff"` 查找连续子串，忽略大小写，无法匹配 `git --no-pager diff`。这与 `context --grep` 的多词匹配不同。
 
 <a id="excerpt"></a>
 ## 整理会话或导出摘录

@@ -61,7 +61,7 @@ A phase filter can still return the full conversation. OpenCode V1 does not supp
 mini-trellis mem extract "SESSION_ID" --platform codex
 ```
 
-In 0.5.2, `extract --grep "git diff"` looks for a contiguous substring, ignoring case. It skips `git --no-pager diff`, which matches the multi-term search in `context --grep`.
+`extract --grep "git diff"` looks for a contiguous substring, ignoring case. It skips `git --no-pager diff`, which matches the multi-term search in `context --grep`.
 
 <a id="excerpt"></a>
 ## Work with selected sessions and excerpts

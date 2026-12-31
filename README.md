@@ -20,7 +20,7 @@ The workflow demo reads chapter positions, terminal output, captions and sample 
 
 The member directory exercise lives in `docs/examples/member-directory/` in the main repository. Sync packages the listed files into `assets/member-directory.zip` and copies its fixture into `_data/members.json`. Test the extracted starter with `node --test`. Its four existing tests should pass. Both separate checks in `node --test checks/role.js` should fail until the exercise is solved. The site shows a local simulation of the expected UI, using that same fixture.
 
-The “View page source” link opens the Markdown file used by GitHub Pages in this repository. Check that each `source_path` is available on `release/0.5.x` before switching the footer to the original guides. The eight guide pairs in `release_guides` also link to the source files at the `v0.5.2` release tag. Keep `release_reference` pinned to that version.
+The “View page source” link opens the Markdown file used by GitHub Pages in this repository. Check that each `source_path` is available on `release/0.5.x` before switching the footer to the original guides. The eight guide pairs in `release_guides` also link to the source files at the `v0.5.3` release tag. Keep `release_reference` pinned to that version.
 
 From the maintenance branch in the code repository, synchronize a separate website checkout.
 
