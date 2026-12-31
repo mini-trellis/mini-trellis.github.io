@@ -1,0 +1,43 @@
+{% assign cn = false %}{% if lang == 'zh' %}{% assign cn = true %}{% endif %}
+<section class="directory" data-directory hidden aria-label="{% if cn %}成员目录交互示例{% else %}Interactive member directory{% endif %}">
+  <header>
+    <strong>{% if cn %}成员目录{% else %}Member directory{% endif %}</strong>
+    <span>{% if cn %}筛选效果预览 · 本地模拟{% else %}Filter preview · Local simulation{% endif %}</span>
+  </header>
+  <div class="dir-controls">
+    <label class="dir-name">
+      <span>{% if cn %}按姓名搜索{% else %}Search by name{% endif %}</span>
+      <input type="search" autocomplete="off" spellcheck="false" placeholder="{% if cn %}输入姓名，例如 Ben{% else %}Try a name, such as Ben{% endif %}">
+    </label>
+    <fieldset>
+      <legend>{% if cn %}角色{% else %}Role{% endif %}</legend>
+      <div>
+        <label><input type="radio" name="role" value="" checked><span>{% if cn %}全部{% else %}All{% endif %}</span></label>
+        <label><input type="radio" name="role" value="admin"><span>{% if cn %}管理员{% else %}Admins{% endif %}</span></label>
+        <label><input type="radio" name="role" value="member"><span>{% if cn %}普通成员{% else %}Members{% endif %}</span></label>
+      </div>
+    </fieldset>
+  </div>
+  <div class="dir-results">
+    {% for member in site.data.members %}
+    <div class="dir-person" data-role="{{ member.role }}" data-name="{{ member.name }}" data-id="{{ member.id }}">
+      <b aria-hidden="true">{{ member.name | slice: 0 }}</b>
+      <strong>{{ member.name }}</strong>
+      <span>ID {{ member.id }}</span>
+      <span>{% if member.role == 'admin' %}{% if cn %}管理员{% else %}Admin{% endif %}{% elsif cn %}普通成员{% else %}Member{% endif %}</span>
+    </div>
+    {% endfor %}
+    <div class="dir-empty" hidden>{% if cn %}没有匹配的成员{% else %}No matches{% endif %}</div>
+  </div>
+  <div class="dir-pager">
+    <button type="button" data-reset>{% if cn %}清除筛选{% else %}Clear filters{% endif %}</button>
+    <button type="button" data-prev>{% if cn %}上一页{% else %}Previous{% endif %}</button>
+    <span data-page></span>
+    <button type="button" data-next>{% if cn %}下一页{% else %}Next{% endif %}</button>
+  </div>
+  <div class="dir-http">
+    <div><strong>GET</strong> <span data-url></span></div>
+    <div><strong>200</strong> <span data-result></span></div>
+  </div>
+  <span class="dir-announcement" role="status"></span>
+</section>

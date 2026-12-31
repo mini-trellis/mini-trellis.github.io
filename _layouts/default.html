@@ -2,20 +2,58 @@
 layout: base
 ---
 {% assign lang = page.lang | default: 'en' %}
+{% assign base = '/' %}{% if lang == 'zh' %}{% assign base = '/zh/' %}{% endif %}
+{% assign category_icons = 'book,agents,tune,help' | split: ',' %}
+{% if page.group == 'Examples' or page.group == '开发场景' %}
+  {% assign parent_url = base | append: 'scenarios/' %}
+{% elsif page.group == 'Contributing' or page.group == '参与贡献' %}
+  {% assign parent_url = base | append: 'contributing/' %}
+{% elsif page.url contains '/first-run/' %}
+  {% assign parent_url = base | append: 'recall/' %}
+{% endif %}
 <div class="docs-mobile-bar"><span>{% if lang == 'zh' %}文档导航{% else %}Documentation{% endif %}</span><button type="button" id="docs-menu-button" aria-expanded="false" aria-controls="docs-sidebar" hidden>{% if lang == 'zh' %}目录{% else %}Menu{% endif %} <span aria-hidden="true">☰</span></button></div>
 <div class="docs-shell">
   <aside id="docs-sidebar" class="docs-sidebar">
     <a class="docs-version" href="{% if lang == 'zh' %}/zh{% endif %}/releases/v{{ site.data.docs.version }}/">mini-trellis <span>v{{ site.data.docs.version }}</span></a>
     <nav aria-label="{% if lang == 'zh' %}文档目录{% else %}Documentation navigation{% endif %}">
       {% for group in site.data.navigation[lang] %}
-      <div class="nav-group"><h2>{{ group.title }}</h2><ul>
-        {% for item in group.items %}<li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a></li>{% endfor %}
-      </ul></div>
+        {% assign icon = category_icons[forloop.index0] %}
+        <div class="nav-group">
+          <h2>{% include doc-icon.html name=icon %} {{ group.title | replace: "Configuration and reference", "Configuration &amp; reference" }}</h2>
+          <ul>
+            {% for item in group.items %}
+              <li>
+                <a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+                {% if parent_url == item.url %}
+                  {% assign parent_label = item.title %}
+                  <a href="{{ page.url | relative_url }}" aria-current="page" class="nav-detail">{{ page.title }}</a>
+                {% endif %}
+                {% if page.url == item.url %}
+                  {% assign pos = forloop.index0 | minus: 1 %}
+                  {% unless forloop.first %}{% assign prev = group.items[pos] %}{% endunless %}
+                  {% assign next = group.items[forloop.index] %}
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+
       {% endfor %}
     </nav>
   </aside>
   <main id="main-content" class="docs-main">
-    <div class="doc-eyebrow">{% if page.group %}{{ page.group }}{% elsif lang == 'zh' %}版本记录{% else %}Releases{% endif %}</div>
+    <nav class="doc-eyebrow" aria-label="{% if lang == 'zh' %}文档位置{% else %}Breadcrumb{% endif %}">
+      <a href="{{ base }}docs/">{% if lang == 'zh' %}文档{% else %}Docs{% endif %}</a>
+      <span aria-hidden="true">/</span>
+      {% if parent_url %}
+        <a href="{{ parent_url }}">{{ parent_label }}</a>
+      {% elsif page.group %}
+        <span>{{ page.group }}</span>
+      {% else %}
+        <a href="{{ base }}releases/">{% if lang == 'zh' %}版本记录{% else %}Releases{% endif %}</a>
+      {% endif %}
+    </nav>
+
     {% assign article = content %}
     {% if page.url contains '/demo/' %}
       {% capture replay %}{% include todo-replay.html %}{% endcapture %}
@@ -23,22 +61,39 @@ layout: base
       {% assign intro = content | split: '<!-- todo-replay -->' | first %}
       {% assign guide = content | split: '<!-- replay-end -->' | last %}
       {% assign article = intro | append: replay | append: guide | replace: '<!-- todo-app -->', example %}
-    {% elsif page.url contains '/how-it-works/' %}
-      {% assign article = content | replace: 'srcset="assets/', 'srcset="/assets/' | replace: 'src="assets/', 'src="/assets/' %}
+    {% elsif page.url contains '/scenarios/' %}
+      {% assign intro = content | split: '<!-- member-fixture -->' | first %}
+      {% assign sample = content | split: '<!-- member-fixture -->' | last | split: '<!-- end-member-fixture -->' %}
+      {% capture directory %}
+        {% include member-preview.html %}
+        <details open class="fixture"><summary>{% if lang == 'zh' %}查看全部五名成员{% else %}View all five members{% endif %}</summary>{{ sample[0] }}</details>
+      {% endcapture %}
+      {% assign article = intro | append: directory | append: sample[1] %}
+    {% elsif content contains '<!-- start-links -->' %}
+      {% assign intro = content | split: '<!-- start-links -->' | first %}
+      {% assign sections = content | split: '<!-- start-links -->' | last | split: '<!-- end-start-links -->' %}
+      {% assign links = sections[0] | replace: '</a> — ', '</a> ' | replace: '</a>　', '</a> ' %}
+      {% capture article %}{{ intro }}<div class="start-links">{{ links }}</div>{{ sections[1] }}{% endcapture %}
     {% endif %}
-    <article class="prose{% if page.url contains '/install/' or page.url contains '/demo/' or page.url contains '/how-it-works/' or page.url contains '/design/' or page.url contains '/using/' or page.url contains '/scenarios/' or page.url contains '/writing-notes/' %} manual{% endif %}{% if page.url contains '/writing-notes/' %} notes-guide{% endif %}{% if page.url == '/docs/' or page.url == '/zh/docs/' or page.url == '/files/' or page.url == '/zh/files/' or page.url contains '/skills/' %} docs-overview{% endif %}">{{ article }}</article>
-    {% assign start = site.data.navigation[lang] | first %}
-    {% for entry in start.items %}
-      {% if entry.url == page.url %}
-        {% assign pos = forloop.index0 | minus: 1 %}
-        {% assign prev = start.items[pos] %}
-        {% assign next = start.items[forloop.index] %}
-        <nav class="guide-pages" aria-label="{% if lang == 'zh' %}相邻章节{% else %}Adjacent guides{% endif %}">
-          {% unless forloop.first %}<a rel="prev" href="{{ prev.url | relative_url }}">← {{ prev.title }}</a>{% endunless %}
-          {% if next %}<a rel="next" href="{{ next.url | relative_url }}">{{ next.title }} →</a>{% endif %}
-        </nav>
-      {% endif %}
-    {% endfor %}
+
+    <article class="prose{% if page.source_path %} guide{% endif %}{% if page.url contains '/install/' or page.url contains '/demo/' or page.url contains '/how-it-works/' or page.url contains '/design/' or page.url contains '/using/' or page.url contains '/scenarios/' or page.url contains '/writing-notes/' %} manual{% endif %}{% if page.url contains '/writing-notes/' %} notes-guide{% endif %}{% if page.url == '/docs/' or page.url == '/zh/docs/' or page.url == '/files/' or page.url == '/zh/files/' or page.url contains '/skills/' %} docs-overview{% endif %}">{{ article }}</article>
+    {% if prev or next or parent_url %}
+      <nav class="guide-pages" aria-label="{% if lang == 'zh' %}相关章节{% else %}Related guides{% endif %}">
+        {% if prev %}<a rel="prev" href="{{ prev.url | relative_url }}"><small>{% if lang == 'zh' %}上一篇{% else %}Previous{% endif %}</small>← {{ prev.title }}</a>{% endif %}
+        {% if next %}<a rel="next" href="{{ next.url | relative_url }}"><small>{% if lang == 'zh' %}下一篇{% else %}Next{% endif %}</small>{{ next.title }} →</a>{% endif %}
+        {% if parent_url %}<a rel="up" href="{{ parent_url }}"><small>{% if lang == 'zh' %}返回{% else %}Back to{% endif %}</small>← {{ parent_label }}</a>{% endif %}
+      </nav>
+    {% endif %}
+
+    {% if page.source_path and article contains '<img ' %}
+      <dialog id="diagram-viewer" aria-label="{% if lang == 'zh' %}放大查看配图{% else %}Expanded figure{% endif %}">
+        <form method="dialog">
+          <a target="_blank" rel="noopener">{% if lang == 'zh' %}在新标签页打开{% else %}Open in new tab{% endif %} ↗</a>
+          <button autofocus>{% if lang == 'zh' %}关闭{% else %}Close{% endif %} <kbd>Esc</kbd></button>
+        </form>
+        <div class="diagram-frame"></div>
+      </dialog>
+    {% endif %}
     <div class="doc-bottom">
       <a href="https://github.com/mini-trellis/mini-trellis.github.io/blob/main/{{ page.path }}">{% if lang == 'zh' %}查看页面源文件{% else %}View page source{% endif %} <span aria-hidden="true">↗</span></a>
       {% if page.source_path and site.release_guides contains page.name %}

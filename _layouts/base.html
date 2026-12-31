@@ -13,7 +13,11 @@
   <meta name="color-scheme" content="light">
   {% assign asset_version = site.data.docs.version | append: '-' | append: site.docs_revision | url_encode %}
   {% assign page_name = page.title | default: site.title %}
-  {% if page.url == '/docs/' or page.url == '/zh/docs/' %}
+  {% if page.home %}
+    {% if lang == 'zh' %}{% assign page_name = 'mini-trellis · 面向编程助手的轻量开源框架' %}{% else %}{% assign page_name = 'mini-trellis · A lightweight harness for coding agents' %}{% endif %}
+  {% elsif page.url contains '/releases/v' %}
+    {% if lang == 'zh' %}{% assign page_name = page_name | append: ' 版本说明' %}{% else %}{% assign page_name = page_name | append: ' release notes' %}{% endif %}
+  {% elsif page.url == '/docs/' or page.url == '/zh/docs/' %}
     {% if lang == 'zh' %}{% assign page_name = 'mini-trellis 文档' %}{% else %}{% assign page_name = 'mini-trellis documentation' %}{% endif %}
   {% endif %}
   {% capture title %}{{ page_name | escape }}{% unless page_name contains site.title %} · {{ site.title | escape }}{% endunless %}{% endcapture %}
@@ -25,7 +29,7 @@
     {% assign summary = '' %}
     {% for paragraph in paragraphs offset:1 %}
       {% assign candidate = paragraph | split: '</p>' | first | strip_html | normalize_whitespace %}
-      {% if candidate contains ' · ' and page.parent %}{% continue %}{% endif %}
+      {% if candidate contains ' · ' and page.parent and page.has_children != true %}{% continue %}{% endif %}
       {% if candidate.size > 20 %}
         {% assign summary = candidate %}
         {% break %}
@@ -53,6 +57,10 @@
   {% endif %}
   <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}?v={{ asset_version }}">
+  {% if page.url contains '/scenarios/' %}
+  <link rel="stylesheet" href="{{ '/assets/member-preview.css' | relative_url }}?v={{ asset_version }}">
+  <script defer src="{{ '/assets/member-preview.js' | relative_url }}?v={{ asset_version }}"></script>
+  {% endif %}
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
   {% if page.home %}
@@ -101,7 +109,14 @@
     <label class="sr-only" for="search-input">{% if lang == 'zh' %}关键词{% else %}Search terms{% endif %}</label>
     <input id="search-input" type="search" autocomplete="off" placeholder="{% if lang == 'zh' %}搜索命令、平台或问题…{% else %}Search commands, agents, or questions…{% endif %}">
     <p id="search-status" role="status" aria-live="polite"></p>
+    <div class="search-suggestions">
+      <button type="button">{% if lang == 'zh' %}加入团队{% else %}Join a team{% endif %}</button>
+      <button type="button">Codex Hook</button>
+      <button type="button">{% if lang == 'zh' %}找不到 Skill{% else %}Missing skill{% endif %}</button>
+      <button type="button">{% if lang == 'zh' %}查询翻页{% else %}Next page{% endif %}</button>
+    </div>
     <ul id="search-results"></ul>
+    <div class="search-help"><span>↑ ↓</span> {% if lang == 'zh' %}选择结果{% else %}Select{% endif %} <span>↵</span> {% if lang == 'zh' %}打开{% else %}Open{% endif %}</div>
   </dialog>
 </body>
 </html>

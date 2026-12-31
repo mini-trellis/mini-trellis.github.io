@@ -1,43 +1,47 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name desc" width="800" height="488" viewBox="0 0 800 488">
-<title id="name">mini-trellis 组件与文件</title><desc id="desc">平台的项目指引和可用的启动 Hook 为助手提供入口。助手按需读取项目资料、编辑代码、执行验证。计划与规范可通过 Git 共享，会话选择留在本机。</desc>
-<defs>
-  <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#5a8978"/></marker>
-  <style>
-    text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#183b32}
-    .head {font-size:18px;font-weight:650}
-    .body {font-size:15px;fill:#375c4e}
-    .mono {font-family:ui-monospace,"SFMono-Regular",Consolas,monospace;font-size:14.5px;fill:#136144}
-    .main {font-size:20px;font-weight:650;fill:#fff}
-    .note {font-size:16px;fill:#e2f7ed}
-    .route {fill:none;stroke:#5a8978;stroke-width:1.8;marker-end:url(#arrow)}
-  </style>
-</defs>
-<rect width="800" height="488" fill="#f8faf7"/>
-<rect x="22" y="21" width="365" height="76" rx="10" fill="#fff" stroke="#c1d6ca"/>
-<rect x="413" y="21" width="365" height="76" rx="10" fill="#fff" stroke="#c1d6ca"/>
-<text x="204" y="52" text-anchor="middle" class="head">项目指引</text>
-<text x="204" y="77" text-anchor="middle" class="mono">AGENTS.md</text>
-<text x="596" y="52" text-anchor="middle" class="head">平台集成</text>
-<text x="596" y="77" text-anchor="middle" class="body">启动 Hook、插件或扩展</text>
-<path class="route" d="M204 97V136"/>
-<path class="route" d="M596 97V136"/>
-<rect x="80" y="138" width="640" height="88" rx="10" fill="#134e3d" stroke="#134e3d"/>
-<text x="400" y="173" text-anchor="middle" class="main">编程助手</text>
-<text x="400" y="201" text-anchor="middle" class="note">根据需求查资料、按需调用 Skill、修改代码并验证</text>
-<path class="route" d="M204 230V265" marker-start="url(#arrow)"/>
-<path class="route" d="M596 230V265" marker-start="url(#arrow)"/>
-<rect x="22" y="268" width="365" height="119" rx="10" fill="#fff" stroke="#c1d6ca"/>
-<rect x="413" y="268" width="365" height="119" rx="10" fill="#fff" stroke="#c1d6ca"/>
-<text x="204" y="299" text-anchor="middle" class="head">项目知识</text>
-<text x="204" y="326" text-anchor="middle" class="body">从目录查找，或用 mem 检索原文</text>
-<text x="204" y="351" text-anchor="middle" class="mono">.trellis/index.md</text>
-<text x="204" y="373" text-anchor="middle" class="mono">docs/  ·  .trellis/spec/</text>
-<text x="596" y="299" text-anchor="middle" class="head">任务计划（可选）</text>
-<text x="596" y="326" text-anchor="middle" class="body">Plan 制定计划，Task 查进度或继续执行</text>
-<text x="596" y="351" text-anchor="middle" class="mono">.trellis/work/</text>
-<text x="596" y="373" text-anchor="middle" class="mono">task_plan.md</text>
-<rect x="22" y="410" width="756" height="55" rx="10" fill="#fff5e7" stroke="#e8cda6"/>
-<text x="42" y="444" text-anchor="start" class="head">仅限本机</text>
-<text x="185" y="444" text-anchor="start" class="body">开发者身份和会话选择</text>
-<text x="758" y="444" text-anchor="end" class="mono">.trellis/.developer   ·   .trellis/.runtime/</text>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 820 456" width="820" height="456">
+  <title id="title">mini-trellis 的组件与存储边界</title>
+  <desc id="desc">助手从项目指引和平台集成获取入口，按需调用 Skill。项目文档和任务计划可随 Git 交接，开发者身份和会话选择保留在本机。</desc>
+  <defs>
+    <style>
+      text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#15372d}
+      .label {font-size:19px;font-weight:650}
+      .small {font-size:15px;fill:#496259}
+      .mono {font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#214d40}
+      .mono {font-variant-ligatures:none}
+      .edge {fill:none;stroke:#6d8a7f;stroke-width:1.8;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#6d8a7f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="454" rx="17" stroke="#dce7df" stroke-width="1.3" fill="#f7faf8"/>
+  <rect x="21" y="21" width="378" height="84" rx="13" stroke="#d2e1db" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(61 63) scale(1)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#e6efff"/><g transform="translate(-12 -12)" fill="none" stroke="#2b61ae" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9ZM14 3v6h6M8 13h8m-8 4h5"/></g></g>
+  <text x="97" y="56" text-anchor="start" class="label">项目指引</text>
+  <text x="97" y="81" text-anchor="start" class="mono">AGENTS.md</text>
+  <path d="M210 109V139" class="edge"/>
+  <rect x="421" y="21" width="378" height="84" rx="13" stroke="#d2e1db" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(461 63) scale(1)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#e6efff"/><g transform="translate(-12 -12)" fill="none" stroke="#2b61ae" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M7 2v5m10-5v5M5 7h14v3a7 7 0 0 1-14 0zm7 10v5"/></g></g>
+  <text x="497" y="56" text-anchor="start" class="label">平台集成</text>
+  <text x="497" y="81" text-anchor="start" class="mono">Hook · Plugin · Extension</text>
+  <path d="M610 109V139" class="edge"/>
+  <rect x="80" y="145" width="660" height="76" rx="14" stroke="#144b3c" stroke-width="1.3" fill="#144b3c"/>
+  <g transform="translate(119 183) scale(1)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#286151"/><g transform="translate(-12 -12)" fill="none" stroke="#e2fff0" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></g></g>
+  <text x="156" y="190" text-anchor="start" class="label" style="fill:white;font-size:21px">编程助手</text>
+  <text x="698" y="189" text-anchor="end" class="small" style="font-size:17px;fill:#ecfff5">按需调用 Skill，修改代码并运行测试</text>
+  <path d="M150 227V274" class="edge" marker-start="url(#arrow)"/>
+  <path d="M408 227V274" class="edge" marker-start="url(#arrow)"/>
+  <path d="M666 227V274" class="edge" marker-start="url(#arrow)"/>
+  <rect x="21" y="281" width="511" height="153" rx="13" stroke="#d6e5dc" stroke-width="1.3" fill="#fff"/>
+  <rect x="545" y="281" width="254" height="153" rx="13" stroke="#e8d9b3" stroke-width="1.3" fill="#fffaf0"/>
+  <text x="43" y="312" text-anchor="start" class="label" style="fill:#156143;font-size:17px">可通过 Git 共享</text>
+  <text x="568" y="312" text-anchor="start" class="label" style="fill:#885519;font-size:17px">保留在本机</text>
+  <path d="M43 326H510M277 339V415" stroke="#dfebe5"/><path d="M568 326H777" stroke="#eddebf"/>
+  <text x="43" y="354" text-anchor="start" class="label" style="font-size:16px">项目知识与目录</text>
+  <text x="43" y="382" text-anchor="start" class="mono">docs/  ·  .trellis/spec/</text>
+  <text x="43" y="408" text-anchor="start" class="mono">.trellis/index.md</text>
+  <text x="302" y="354" text-anchor="start" class="label" style="font-size:16px">任务计划与进度</text>
+  <text x="302" y="382" text-anchor="start" class="mono">.trellis/work/</text>
+  <text x="302" y="408" text-anchor="start" class="mono">&lt;task&gt;/task_plan.md</text>
+  <text x="568" y="354" text-anchor="start" class="label" style="font-size:16px">开发者身份与会话状态</text>
+  <text x="568" y="382" text-anchor="start" class="mono">.trellis/.developer</text>
+  <text x="568" y="408" text-anchor="start" class="mono">.trellis/.runtime/</text>
 </svg>

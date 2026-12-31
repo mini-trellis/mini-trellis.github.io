@@ -1,97 +1,116 @@
 {
   "en": {
     "subtitle": "A lightweight, open-source agent harness for frontier coding models",
-    "lead": "Keep specs, decisions and task plans in your repository. Codex, Claude Code and other agents consult them as needed and choose how to implement and test each change.",
+    "lead": "Keep specs, decisions and plans in Git. Codex, Claude Code and other agents consult the original sources and choose how to implement and test each change.",
     "start": "Get started",
-    "docs": "Documentation",
+    "docs": "Introduction",
     "migrate": "Migrate from Trellis",
     "film": {
       "title": "Pass the Pixel",
       "play": "Play Pass the Pixel with music"
     },
     "alt": "A golden pixel rides past the SAME PLAN keys toward the mini-trellis logo.",
-    "featuresTitle": "Why mini-trellis?",
+    "featuresTitle": "How mini fits your project",
     "features": [
       [
-        "Project specs",
-        "Review Markdown specs alongside code. Teammates can follow the same conventions in different coding agents.",
-        "writing-notes"
+        "Review specs alongside code",
+        "Keep API contracts and test requirements in your existing Markdown guides. Review changes to the rules together with the implementation.",
+        "writing-notes/",
+        "book"
       ],
       [
-        "Local search",
-        "Search for an API name or error message. Agents see matching passages first and can request more results or read on.",
-        "recall"
+        "Search local documents",
+        "Look up an endpoint or error message. Page through matches or read more of the source without running a search service.",
+        "recall/#lookup",
+        "search"
       ],
       [
-        "Task management",
-        "Ask for small edits directly. When work spans sessions or people, track progress, checks and open questions in one plan.",
-        "using"
+        "Plan when you need to",
+        "Ask for small changes directly. When work spans sessions, track progress, test results and open questions in one plan.",
+        "using/#follow-a-plan",
+        "plan"
       ],
       [
-        "Platform support",
-        "Install instructions, skills and hooks for the platforms you use. Share the same project files across tools.",
+        "Choose from 14 platforms",
+        "Share specs and plans across tools. Each developer can choose an agent and check which hooks and skills it supports.",
+        "agents/#capabilities",
         "agents"
       ]
     ],
-    "quick": "Install and use",
-    "installLabel": "Install the CLI for the first time",
-    "upgradeLink": "For an existing installation, see the upgrade guide",
+    "quick": "First-time setup",
+    "installLabel": "Install the CLI",
+    "upgradeLink": "Upgrade mini",
     "installText": "Requires Git, Node.js 18.17+ and Python 3.9+.",
-    "initLabel": "Initialize your project",
-    "initText": "Run this at the repository root and select your agents. If you use Trellis, preview the migration first.",
-    "usage": "Open the project in your coding agent. Describe what to change, what to preserve and how to check the result.",
-    "setup": "Installation guide",
+    "initLabel": "Initialize at the Git repository root",
+    "initText": "Select your coding agents. If this project uses Trellis, back up your files and preview the migration first.",
+    "usage": "Review project scripts and enable only hooks you trust. Run ",
+    "setup": "Start your first task",
     "structure": "How it works",
     "reference": "CLI reference",
     "skills": "Using skills",
     "faq": "FAQ",
-    "examples": "Development scenarios",
+    "examples": "Scenarios",
     "contrib": "Contributing",
     "discussion": "Community",
-    "article": "Design notes (Chinese)"
+    "article": "Design notes (Chinese)",
+    "releaseLink": "Search pagination and continued reads",
+    "demo": "Terminal demo",
+    "join": "Join a team",
+    "verify": "Verify the integration",
+    "after": " to check your setup before starting a task.",
+    "resources": "Documentation and community",
+    "groups": [
+      "Guides",
+      "Reference",
+      "Community"
+    ]
   },
   "zh": {
     "subtitle": "<span>面向前沿编程模型的</span><span>轻量开源 Agent Harness</span>",
-    "lead": "把项目规范、技术决策和任务计划保存在仓库里。Codex、Claude Code 等编程助手按需查阅，自主选择实现和验证方法。",
+    "lead": "团队在 Git 仓库里维护规范、决策和计划。Codex、Claude Code 等编程助手按需查阅原文，自主选择实现和验证方法。",
     "start": "快速开始",
-    "docs": "阅读文档",
+    "docs": "项目介绍",
     "migrate": "从 Trellis 迁移",
     "film": {
       "title": "Pass the Pixel",
       "play": "播放《Pass the Pixel》，含音乐"
     },
     "alt": "金色像素经过拼出 SAME PLAN 的琴键，抵达 mini-trellis 标志旁的转轮。",
-    "featuresTitle": "为什么使用 mini-trellis",
+    "featuresTitle": "项目知识与开发流程",
     "features": [
       [
-        "项目规范",
-        "把接口约定和测试要求写成 Markdown，与代码一起评审。",
-        "writing-notes"
+        "规范与代码一起评审",
+        "沿用项目里的 Markdown 文档。接口约定、测试要求和改动理由随代码一起提交。",
+        "writing-notes/",
+        "book"
       ],
       [
-        "按需检索",
-        "按接口名或报错查找项目文档，需要时翻页或续读原文。",
-        "recall"
+        "在本机检索原文",
+        "用接口名或报错定位相关段落。需要更多依据时再翻页、续读，无需部署检索服务。",
+        "recall/#lookup",
+        "search"
       ],
       [
-        "任务管理",
-        "简单改动直接交给助手。跨会话开发时，用一份计划跟踪进度。",
-        "using"
+        "按任务安排开发",
+        "小改动可以直接交给助手。跨会话的工作用一份计划记录进度、测试结果和待办事项。",
+        "using/#follow-a-plan",
+        "plan"
       ],
       [
-        "多平台支持",
-        "团队共享项目资料，每位开发者可以选用自己的编程助手。",
+        "支持 14 个编程平台",
+        "团队共用同一套规范和计划。每位开发者按需接入自己的助手，查看平台支持的 Hook 和 Skill。",
+        "agents/#capabilities",
         "agents"
       ]
     ],
-    "quick": "安装与使用",
-    "installLabel": "首次安装 CLI",
-    "upgradeLink": "已安装 mini-trellis 时，先查看升级步骤",
+    "quick": "首次接入项目",
+    "installLabel": "安装 CLI",
+    "upgradeLink": "升级现有版本",
     "installText": "需要 Git、Node.js 18.17+ 和 Python 3.9+。",
-    "initLabel": "初始化项目",
-    "initText": "在 Git 仓库根目录运行，按提示选择编程助手。已使用 Trellis 的项目请先预览迁移。",
-    "usage": "用助手打开项目，说明要改什么、保留哪些行为、怎样验收。",
-    "setup": "查看安装步骤",
+    "initLabel": "在 Git 仓库根目录初始化",
+    "initText": "按提示选择编程助手。使用 Trellis 的仓库请先备份并预览迁移。",
+    "usage": "检查项目脚本和权限，只启用信任的 Hook。运行",
+    "setup": "完成第一个任务",
     "structure": "工作原理",
     "reference": "CLI 命令",
     "skills": "Skill 应用",
@@ -99,6 +118,17 @@
     "examples": "开发场景",
     "contrib": "参与贡献",
     "discussion": "社区讨论",
-    "article": "设计手记"
+    "article": "设计手记",
+    "releaseLink": "检索结果翻页与原文续读",
+    "demo": "终端演示",
+    "join": "加入已有团队",
+    "verify": "检查平台配置",
+    "after": "核对配置，再开始第一个任务。",
+    "resources": "文档与社区",
+    "groups": [
+      "使用指南",
+      "参考资料",
+      "开源社区"
+    ]
   }
 }

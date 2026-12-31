@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a Jekyll build for local link/asset targets, fragments, and duplicate IDs."""
+"""Check links, media, search targets and shared section IDs in a Jekyll build."""
 import argparse
 import json
 from html.parser import HTMLParser
@@ -12,15 +12,40 @@ class Page(HTMLParser):
         self.ids = set()
         self.duplicates = []
         self.links = []
+        self.peer = None
+        self.shared = set()
+        self.member_count = 0
+        self.fixture_rows = 0
+        self.in_fixture = False
+        self.in_body = False
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if 'dir-person' in attrs.get('class', '').split():
+            self.member_count += 1
+        if tag == 'details' and 'fixture' in attrs.get('class', '').split():
+            self.in_fixture = True
+        if tag == 'tbody':
+            self.in_body = True
+        if self.in_fixture and self.in_body and tag == 'tr':
+            self.fixture_rows += 1
         if attrs.get('id'):
             if attrs['id'] in self.ids:
                 self.duplicates.append(attrs['id'])
             self.ids.add(attrs['id'])
-        for key in ('href', 'src'):
+        if attrs.get('data-shared-anchors'):
+            self.peer = attrs.get('href')
+            self.shared = set(attrs['data-shared-anchors'].split())
+        for key in ('href', 'src', 'poster', 'data-search-url'):
             if attrs.get(key):
                 self.links.append(attrs[key])
+
+    def handle_endtag(self, tag):
+        if tag == 'tbody':
+            self.in_body = False
+        elif tag == 'details':
+            self.in_fixture = False
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -37,6 +62,9 @@ def main():
     errors = []
     count = 0
     for file, page in pages.items():
+        # A Markdown table next to an HTML comment can render as a paragraph.
+        if page.fixture_rows != page.member_count:
+            errors.append(f'{file.relative_to(root)}: member table has {page.fixture_rows} rows, expected {page.member_count}')
         for duplicate in page.duplicates:
             errors.append(f'{file.relative_to(root)}: duplicate id #{duplicate}')
         for href in page.links:
@@ -58,6 +86,12 @@ def main():
                 errors.append(f'{file.relative_to(root)}: missing target {href}')
             elif url.fragment and dest in pages and unquote(url.fragment) not in pages[dest].ids:
                 errors.append(f'{file.relative_to(root)}: missing fragment {href}')
+            if href == page.peer and dest in pages:
+                peer = pages[dest]
+                if page.shared != peer.shared:
+                    errors.append(f'{file.relative_to(root)}: section IDs differ from {href}')
+                for key in sorted(page.shared - (page.ids & peer.ids)):
+                    errors.append(f'{file.relative_to(root)}: missing bilingual anchor #{key}')
     index = json.loads((root / 'search.json').read_text())
     for item in index:
         target = urlsplit(item['url'])

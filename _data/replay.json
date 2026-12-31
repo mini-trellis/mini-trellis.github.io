@@ -4,44 +4,44 @@
     [
       0,
       "会话启动",
-      "Start a session",
-      "启动 Hook 列出已有的规范索引。助手先运行项目原有的两项测试。",
-      "The startup hook lists the spec indexes. The agent runs the two existing tests."
+      "Start",
+      "启动 Hook 列出项目规范的索引。助手先跑一遍原有测试，确认两项都通过。",
+      "The startup hook lists the spec indexes. The agent checks that both existing tests pass."
     ],
     [
       6,
       "查阅规范",
       "Find the rule",
-      "助手用页脚文字检索项目，找到原文中关于隐藏任务的计数规则。",
-      "The footer text leads the agent to the rule for counting hidden tasks."
+      "用页脚上的 items left 检索。项目文档写明，隐藏的未完成事项也要计数。",
+      "Searching for “items left” leads to the rule. Hidden tasks still count."
     ],
     [
       16,
       "实现筛选",
       "Add filters",
-      "助手增加三个筛选项，并为筛选、计数和勾选状态补上测试。",
-      "The agent adds filters and tests for visibility, counts and checkboxes."
+      "加入 All、Active 和 Completed。新增三项测试，分别检查筛选、计数和勾选状态。",
+      "The agent adds three filters and tests which tasks appear, the count and the checkbox state."
     ],
     [
       23,
       "定位问题",
-      "Inspect the failure",
-      "已完成视图里没有未完成的任务，但整份列表里还有两项。",
-      "Completed hides both unfinished tasks. The footer should still count them."
+      "Test failure",
+      "Completed 视图只显示已完成的事项。按当前视图计数，页脚就会把 2 错算成 0。",
+      "Completed hides both open tasks. Counting only visible tasks gives 0 instead of 2."
     ],
     [
       30,
       "修正计数",
-      "Fix the count",
-      "按完整列表统计未完成的任务，再跑一次测试。",
-      "Count unfinished tasks across the full list, then run the tests again."
+      "Fix count",
+      "将完整列表传给计数函数。再次运行测试，五项全部通过。",
+      "Passing the full list to the counter fixes the regression. All five tests pass."
     ],
     [
       39,
       "更新约定",
-      "Save the rule",
-      "开发者确认后，助手将筛选规则和测试位置补进原文。",
-      "After confirmation, the agent updates the spec and links the tests."
+      "Update spec",
+      "开发者确认交互后，助手把筛选规则和测试位置写回项目原有的行为说明。",
+      "The developer checks the filters. The agent updates the project guide and links the tests."
     ]
   ],
   "rows": [
@@ -148,12 +148,12 @@
       "Completed keeps the full items left count"
     ],
     [
-      23.8,
+      23,
       "expected",
       "expected  '2 items left'"
     ],
     [
-      24.5,
+      23,
       "actual",
       "actual    '0 items left'"
     ],
@@ -179,12 +179,12 @@
       "todos.js"
     ],
     [
-      30.9,
+      30,
       "remove",
       "- return { visible, remaining: remainingLabel(visible) };"
     ],
     [
-      32.1,
+      30,
       "add",
       "+ return { visible, remaining: remainingLabel(items) };"
     ],

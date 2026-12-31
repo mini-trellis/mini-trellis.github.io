@@ -14,7 +14,7 @@ shared_anchors: ["catalog", "journal", "local", "research", "spec", "work"]
 
 [初始化项目](/zh/install/#new-project)时，mini 在项目根目录创建 `.trellis/`，并为选中的编程助手安装集成文件。下面是空仓库运行 `mini-trellis init --codex -u Sam` 后的主要文件。开发者目录名来自 `-u`。
 
-```text
+```plaintext
 .trellis/
 ├── config.yaml
 ├── .developer

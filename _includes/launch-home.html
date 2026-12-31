@@ -2,14 +2,13 @@
 {% assign base = '/' %}{% if page.lang == 'zh' %}{% assign base = '/zh/' %}{% endif %}
 <section class="launch-intro launch-wrap" aria-labelledby="launch-title">
   <div class="launch-copy">
-    <a class="launch-edition" href="{{ base }}releases/v{{ site.data.docs.version }}/"><span aria-hidden="true"></span>v{{ site.data.docs.version }} <span aria-hidden="true">↗</span></a>
+    <a class="launch-edition" href="{{ base }}releases/v{{ site.data.docs.version }}/"><span aria-hidden="true"></span>v{{ site.data.docs.version }} <span>{{ t.releaseLink }}</span> {% include doc-icon.html name="right" %}</a>
     <h1 id="launch-title">mini-trellis</h1>
     <p class="launch-subtitle">{{ t.subtitle }}</p>
     <p class="launch-lead">{{ t.lead }}</p>
     <div class="launch-actions">
       <a class="button primary" href="{{ base }}install/">{{ t.start }} <span aria-hidden="true">→</span></a>
-      <a class="text-link" href="{{ base }}docs/">{{ t.docs }}</a>
-      <a class="text-link" href="{{ base }}migration/">{{ t.migrate }}</a>
+      <a class="button launch-demo" href="{{ base }}demo/#terminal">{% include doc-icon.html name="terminal" %} {{ t.demo }} <small>0:49</small></a>
     </div>
   </div>
   {% assign film_url = '/assets/groove-' | append: page.lang | append: '.mp4' | relative_url %}
@@ -30,7 +29,10 @@
     <dl class="launch-list">
       {% for feature in t.features %}
       <div>
-        <dt><a href="{{ base }}{{ feature[2] }}/">{{ feature[0] }} <span aria-hidden="true">↗</span></a></dt>
+        <dt>
+          <span class="feature-sign">{% assign sign = feature[3] %}{% include doc-icon.html name=sign %}</span>
+          <a href="{{ base }}{{ feature[2] }}">{{ feature[0] }} {% include doc-icon.html name="right" %}</a>
+        </dt>
         <dd>{{ feature[1] }}</dd>
       </div>
       {% endfor %}
@@ -38,27 +40,48 @@
   </section>
   <section class="launch-setup" aria-labelledby="launch-quick">
     <h2 id="launch-quick">{{ t.quick }}</h2>
-    <h3>{{ t.installLabel }}</h3>
-    <p>{{ t.installText }} <a href="{{ base }}upgrade/">{{ t.upgradeLink }} →</a></p>
-    <pre><code>npm install -g mini-trellis</code></pre>
-    <h3>{{ t.initLabel }}</h3>
-    <p>{{ t.initText }} <a href="{{ base }}migration/">{{ t.migrate }} →</a></p>
-    <pre><code>mini-trellis init</code></pre>
-    <p>{{ t.usage }}</p>
-    <div class="launch-actions">
-      <a class="text-link" href="{{ base }}install/">{{ t.setup }} →</a>
-      <a class="text-link" href="{{ base }}demo/">{% if page.lang == 'zh' %}工作流演示{% else %}Workflow demo{% endif %} →</a>
-    </div>
+    <nav class="launch-paths" aria-label="{% if page.lang == 'zh' %}已有项目{% else %}Existing projects{% endif %}">
+      <a href="{{ base }}configuration/#join">{{ t.join }}</a>
+      <a href="{{ base }}upgrade/">{{ t.upgradeLink }}</a>
+      <a href="{{ base }}migration/#preview">{{ t.migrate }}</a>
+    </nav>
+    <ol class="launch-steps">
+      <li>
+        <h3>{{ t.installLabel }}</h3>
+        <p>{{ t.installText }}</p>
+        <pre><code>npm install -g mini-trellis</code></pre>
+      </li>
+      <li>
+        <h3>{{ t.initLabel }}</h3>
+        <p>{{ t.initText }}</p>
+        <pre><code>mini-trellis init</code></pre>
+      </li>
+      <li>
+        <h3><a href="{{ base }}install/#verify">{{ t.verify }} {% include doc-icon.html name="right" %}</a></h3>
+        <p>{{ t.usage }}<code>mini-trellis doctor</code>{{ t.after }}</p>
+        <a class="text-link" href="{{ base }}install/#first-project">{{ t.setup }} →</a>
+      </li>
+    </ol>
   </section>
 </div>
 
-<nav class="launch-resources launch-wrap" aria-label="{{ t.docs }}">
-  <a href="{{ base }}how-it-works/">{{ t.structure }}</a>
-  <a href="{{ base }}skills/">{{ t.skills }}</a>
-  <a href="{{ base }}commands/">{{ t.reference }}</a>
-  <a href="{{ base }}scenarios/">{{ t.examples }}</a>
-  <a href="{{ base }}faq/">{{ t.faq }}</a>
-  <a href="{{ base }}contributing/">{{ t.contrib }}</a>
-  <a href="https://linux.do/t/topic/3017334" hreflang="zh-CN">{{ t.discussion }} ↗</a>
-  <a href="https://linux.do/t/topic/3430174" hreflang="zh-CN">{{ t.article }} ↗</a>
+<nav class="launch-resources launch-wrap" aria-label="{{ t.resources }}">
+  <div>
+    <h2>{{ t.groups[0] }}</h2>
+    <a href="{{ base }}docs/">{{ t.docs }}</a>
+    <a href="{{ base }}how-it-works/">{{ t.structure }}</a>
+    <a href="{{ base }}scenarios/">{{ t.examples }}</a>
+  </div>
+  <div>
+    <h2>{{ t.groups[1] }}</h2>
+    <a href="{{ base }}skills/">{{ t.skills }}</a>
+    <a href="{{ base }}commands/">{{ t.reference }}</a>
+    <a href="{{ base }}faq/">{{ t.faq }}</a>
+  </div>
+  <div>
+    <h2>{{ t.groups[2] }}</h2>
+    <a href="{{ base }}contributing/">{{ t.contrib }}</a>
+    <a href="https://linux.do/t/topic/3017334" hreflang="zh-CN">{{ t.discussion }} ↗</a>
+    <a href="https://linux.do/t/topic/3430174" hreflang="zh-CN">{{ t.article }} ↗</a>
+  </div>
 </nav>

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc" viewBox="0 0 820 426" width="820" height="426">
+  <title id="title">Roles and modules behind a change</title>
+  <desc id="desc">The developer defines acceptance criteria. The agent edits code and runs tests. Platform integration supplies context. The agent can read project knowledge or manage a plan on demand.</desc>
+  <defs>
+    <style>
+      text {font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;fill:#15372d}
+      .label {font-size:19px;font-weight:650}
+      .small {font-size:15px;fill:#496259}
+      .mono {font:15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#214d40}
+      .mono {font-variant-ligatures:none}
+      .edge {fill:none;stroke:#6d8a7f;stroke-width:1.8;marker-end:url(#arrow)}
+    </style>
+    <marker id="arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto-start-reverse"><path d="M0 0L6 3 0 6Z" fill="#6d8a7f"/></marker>
+  </defs>
+  <rect x="1" y="1" width="818" height="424" rx="16" stroke="#dee8e2" stroke-width="1.3" fill="#fbfcfb"/>
+  <rect x="22" y="24" width="212" height="133" rx="13" stroke="#d4e0da" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(128 61) scale(1.07)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#e6efff"/><g transform="translate(-12 -12)" fill="none" stroke="#2b61ae" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1c0-4 3-6 7.5-6s7.5 2 7.5 6v1"/></g></g>
+  <text x="128" y="110" text-anchor="middle" class="label">Developer</text>
+  <text x="128" y="136" text-anchor="middle" class="small">Sets acceptance criteria</text>
+  <rect x="304" y="24" width="212" height="133" rx="13" stroke="#92c7ae" stroke-width="1.3" fill="#eff9f3"/>
+  <g transform="translate(410 61) scale(1.07)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#ddf3e9"/><g transform="translate(-12 -12)" fill="none" stroke="#0c7251" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m7 9 3 3-3 3m6 0h4"/></g></g>
+  <text x="410" y="110" text-anchor="middle" class="label">Coding agent</text>
+  <text x="410" y="136" text-anchor="middle" class="small">Chooses an approach</text>
+  <rect x="586" y="24" width="212" height="133" rx="13" stroke="#d4e0da" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(692 61) scale(1.07)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#f0edff"/><g transform="translate(-12 -12)" fill="none" stroke="#6256a4" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="m7 6-5 6 5 6M17 6l5 6-5 6M14 3l-4 18"/></g></g>
+  <text x="692" y="110" text-anchor="middle" class="label">Code and tests</text>
+  <text x="692" y="136" text-anchor="middle" class="small">Files and commands</text>
+  <path d="M238 78h62" class="edge"/>
+  <path d="M300 99h-62" class="edge"/>
+  <text x="269" y="64" text-anchor="middle" class="small">Goal</text>
+  <text x="269" y="124" text-anchor="middle" class="small">Result</text>
+  <path d="M520 78h62" class="edge"/>
+  <path d="M582 99h-62" class="edge"/>
+  <text x="551" y="64" text-anchor="middle" class="small">Edit</text>
+  <text x="551" y="124" text-anchor="middle" class="small">Verify</text>
+  <rect x="21" y="245" width="778" height="161" rx="13" stroke="#d3e2da" stroke-width="1.3" fill="#f0f5f2"/>
+  <path d="M157 276V219Q157 207 169 207H332Q346 207 346 194V162" class="edge"/>
+  <text x="238" y="193" text-anchor="middle" class="small">Startup context</text>
+  <path d="M410 163V276" class="edge" marker-start="url(#arrow)"/>
+  <text x="424" y="232" text-anchor="start" class="small">Read and update</text>
+  <path d="M474 163V194Q474 207 488 207H651Q663 207 663 219V276" class="edge" marker-start="url(#arrow)"/>
+  <text x="580" y="193" text-anchor="middle" class="small">Optional</text>
+  <text x="37" y="268" text-anchor="start" class="mono" style="font-weight:700">mini-trellis</text>
+  <rect x="38" y="282" width="238" height="108" rx="13" stroke="#d2e1db" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(76 319) scale(0.92)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#e6efff"/><g transform="translate(-12 -12)" fill="none" stroke="#2b61ae" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M7 2v5m10-5v5M5 7h14v3a7 7 0 0 1-14 0zm7 10v5"/></g></g>
+  <text x="106" y="313" text-anchor="start" class="label" style="font-size:17px">Integration</text>
+  <text x="106" y="337" text-anchor="start" class="mono">Hook · Plugin</text>
+  <text x="157" y="369" text-anchor="middle" class="small">Triggered by the platform</text>
+  <rect x="291" y="282" width="238" height="108" rx="13" stroke="#d2e1db" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(329 319) scale(0.92)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#ddf3e9"/><g transform="translate(-12 -12)" fill="none" stroke="#0c7251" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 6C9 4 5 4 2 4.6V19c3-.6 7-.6 10 1 3-1.6 7-1.6 10-1V4.6C19 4 15 4 12 6Zm0 0v14"/></g></g>
+  <text x="359" y="313" text-anchor="start" class="label" style="font-size:17px">Project knowledge</text>
+  <text x="359" y="337" text-anchor="start" class="mono">Spec · mem</text>
+  <text x="410" y="369" text-anchor="middle" class="small">Source files and search</text>
+  <rect x="544" y="282" width="238" height="108" rx="13" stroke="#d2e1db" stroke-width="1.3" fill="#fff"/>
+  <g transform="translate(582 319) scale(0.92)"><rect x="-20" y="-20" width="40" height="40" rx="11" fill="#ffefcf"/><g transform="translate(-12 -12)" fill="none" stroke="#986112" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="5" rx="1.7" fill="white"/><path d="m8 14 2.7 2.7L16 11"/></g></g>
+  <text x="612" y="313" text-anchor="start" class="label" style="font-size:17px">Task management</text>
+  <text x="612" y="337" text-anchor="start" class="mono">Plan · Task</text>
+  <text x="663" y="369" text-anchor="middle" class="small">Progress and checks</text>
+</svg>

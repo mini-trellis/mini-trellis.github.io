@@ -50,20 +50,40 @@
       "search",
       "search docs",
       "document search",
-      "memory"
+      "memory",
+      "find documents",
+      "local search"
     ],
     "aliases_zh": [
       "搜索文档",
       "查找文档",
       "知识检索",
-      "记忆"
+      "记忆",
+      "召回",
+      "知识召回",
+      "查资料",
+      "查文档",
+      "检索",
+      "本地搜索",
+      "本地检索",
+      "接口查找",
+      "搜索接口",
+      "查找接口",
+      "检索项目"
+    ],
+    "commands": [
+      "recall",
+      "mem recall"
     ]
   },
   {
     "term": "mini-trellis mem read",
     "path": "recall/#lookup",
     "zh": "展开一次检索返回的引用，核对来源和上下文。",
-    "en": "Expand a search reference and check the original context."
+    "en": "Expand a search reference and check the original context.",
+    "commands": [
+      "mem read"
+    ]
   },
   {
     "term": "mem recall --continue",
@@ -73,7 +93,11 @@
     "aliases_zh": [
       "查询翻页",
       "下一页",
-      "翻页"
+      "翻页",
+      "分页",
+      "查询分页",
+      "结果翻页",
+      "更多结果"
     ],
     "commands": [
       "--continue",
@@ -81,7 +105,12 @@
       "pagination",
       "next",
       "mem recall --limit",
-      "mini-trellis mem recall --continue"
+      "mini-trellis mem recall --continue",
+      "next page"
+    ],
+    "aliases": [
+      "more results",
+      "page through results"
     ]
   },
   {
@@ -92,7 +121,10 @@
     "aliases_zh": [
       "续读",
       "继续阅读",
-      "长文档"
+      "长文档",
+      "续读原文",
+      "原文续读",
+      "继续读"
     ],
     "commands": [
       "--max-chars",
@@ -100,6 +132,10 @@
       "reads[i].next",
       "offset",
       "mini-trellis mem read --continue"
+    ],
+    "aliases": [
+      "continue reading",
+      "read more"
     ]
   },
   {
@@ -217,25 +253,53 @@
     "term": "Claude Code",
     "path": "agents/#claude",
     "zh": "在 Claude Code 中接入项目，检查 SessionStart 和技能。",
-    "en": "Set up Claude Code and check SessionStart and skills."
+    "en": "Set up Claude Code and check SessionStart and skills.",
+    "commands": [
+      "--claude",
+      "claude",
+      "claude code hook",
+      "claude hook"
+    ],
+    "aliases_zh": [
+      "claude code 的 hook",
+      "claude 启动",
+      "claude code 启动"
+    ]
   },
   {
     "term": "Codex",
     "path": "agents/#codex",
     "zh": "检查项目信任、Hook 和技能。",
-    "en": "Check project trust, hooks and skills."
+    "en": "Check project trust, hooks and skills.",
+    "commands": [
+      "--codex",
+      "codex hook",
+      "codex hooks"
+    ],
+    "aliases_zh": [
+      "codex 的 hook",
+      "codex 启动",
+      "codex 钩子",
+      "codex 启动 hook"
+    ]
   },
   {
     "term": "OpenCode",
     "path": "agents/#opencode",
     "zh": "核对 OpenCode 集成和加载项目资料的方式。",
-    "en": "Check the OpenCode integration and how it reads project sources."
+    "en": "Check the OpenCode integration and how it reads project sources.",
+    "commands": [
+      "--opencode"
+    ]
   },
   {
     "term": "Antigravity",
     "path": "agents/#antigravity",
     "zh": "检查项目 Hook 和任务接续方式。",
-    "en": "Check project hooks and task handoff."
+    "en": "Check project hooks and task handoff.",
+    "commands": [
+      "--antigravity"
+    ]
   },
   {
     "term": ".trellis/config.yaml",
@@ -257,6 +321,19 @@
     "en": "Check .trellis/config.yaml, developer identity and shared settings."
   },
   {
+    "term": "Introduction",
+    "term_zh": "项目介绍",
+    "path": "docs/",
+    "zh": "了解 mini-trellis 如何在仓库里保存项目约定和任务进度。",
+    "en": "Learn how mini-trellis keeps project decisions and task progress in your repository.",
+    "aliases": [
+      "mini trellis"
+    ],
+    "aliases_zh": [
+      "mini trellis"
+    ]
+  },
+  {
     "term": "Quickstart · Install mini-trellis",
     "term_zh": "快速开始 · 安装 mini-trellis",
     "path": "install/",
@@ -267,14 +344,23 @@
       "fresh install",
       "quick start",
       "get started",
-      "getting started"
+      "getting started",
+      "install",
+      "installation"
     ],
     "aliases_zh": [
       "第一次使用",
       "首次使用",
       "首次安装",
       "入门",
-      "新手入门"
+      "新手入门",
+      "安装",
+      "开始使用",
+      "新手指南"
+    ],
+    "commands": [
+      "npm install",
+      "0 items left"
     ]
   },
   {
@@ -285,11 +371,24 @@
     "en": "Decide where to record a rule or decision, from the README to a module guide or research note.",
     "aliases": [
       "readme",
-      "project notes"
+      "project notes",
+      "spec",
+      "specs",
+      "save a rule",
+      "save a project rule",
+      "project spec",
+      "write a spec"
     ],
     "aliases_zh": [
       "readme",
-      "项目笔记"
+      "项目笔记",
+      "保存规范",
+      "记录规范",
+      "记住规范",
+      "保存规则",
+      "项目规则",
+      "团队规范",
+      "写规范"
     ]
   },
   {
@@ -337,14 +436,32 @@
       "find a task",
       "find a plan",
       "check progress",
-      "resume a task"
+      "resume a task",
+      "resume",
+      "resume last task",
+      "resume work",
+      "continue previous task",
+      "where is my plan",
+      "last task",
+      "previous plan"
     ],
     "aliases_zh": [
       "接手工作",
       "查找计划",
       "查找任务",
       "继续任务",
-      "会话恢复"
+      "会话恢复",
+      "恢复任务",
+      "继续上次任务",
+      "接着做",
+      "继续上次的任务",
+      "任务交接",
+      "找回计划",
+      "已有计划",
+      "查计划",
+      "找回上次",
+      "上次计划",
+      "找回任务"
     ]
   },
   {
@@ -352,14 +469,31 @@
     "term_zh": "mini-trellis init",
     "path": "install/#new-project",
     "zh": "在 Git 仓库根目录初始化。",
-    "en": "Initialize a Git repository for mini-trellis."
+    "en": "Initialize a Git repository for mini-trellis.",
+    "commands": [
+      "init"
+    ],
+    "aliases_zh": [
+      "初始化",
+      "初始化项目"
+    ]
   },
   {
     "term": "mini-trellis doctor",
     "term_zh": "mini-trellis doctor",
     "path": "install/#verify",
     "zh": "核对平台和配置。",
-    "en": "Verify platforms and configuration."
+    "en": "Verify platforms and configuration.",
+    "commands": [
+      "doctor"
+    ],
+    "aliases_zh": [
+      "检查安装",
+      "检查配置"
+    ],
+    "aliases": [
+      "verify setup"
+    ]
   },
   {
     "term": "Workflow demo · Terminal demo · To-do list",
@@ -379,6 +513,10 @@
       "终端",
       "终端演示",
       "工作流演示"
+    ],
+    "commands": [
+      "items left",
+      "docs/behavior.md"
     ]
   },
   {
@@ -418,7 +556,9 @@
     "aliases_zh": [
       "trellis",
       "迁移",
-      "迁移指南"
+      "迁移指南",
+      "迁移项目",
+      "迁移前"
     ]
   },
   {
@@ -454,7 +594,9 @@
     "aliases_zh": [
       "升级",
       "更新",
-      "--dry-run"
+      "--dry-run",
+      "更新版本",
+      "升级版本"
     ],
     "commands": [
       "mini-trellis upgrade",
@@ -471,11 +613,17 @@
     "en": "Remove just the CLI or back up project files before removing the integration.",
     "aliases": [
       "uninstall",
-      "remove mini-trellis"
+      "remove mini-trellis",
+      "remove cli",
+      "keep notes",
+      "remove integration"
     ],
     "aliases_zh": [
       "卸载",
-      "卸载项目"
+      "卸载项目",
+      "移除项目集成",
+      "删除项目文档",
+      "保留笔记"
     ],
     "commands": [
       "mini-trellis uninstall",
@@ -575,6 +723,443 @@
     "term": "Cursor",
     "path": "agents/#cursor",
     "zh": "检查 Cursor 的项目技能与启动 Hook。",
-    "en": "Check project skills and the startup hook in Cursor."
+    "en": "Check project skills and the startup hook in Cursor.",
+    "commands": [
+      "--cursor",
+      "cursor hook"
+    ]
+  },
+  {
+    "term": "Set up an existing project",
+    "term_zh": "已有项目接入",
+    "path": "install/#choose",
+    "zh": "从现有仓库开始，区分首次初始化、加入团队和迁移。",
+    "en": "Choose between first-time setup, joining a team and migrating an existing Trellis project.",
+    "aliases_zh": [
+      "已有项目",
+      "现有项目",
+      "已有仓库",
+      "已有项目接入",
+      "接入已有项目",
+      "老项目"
+    ],
+    "aliases": [
+      "existing project",
+      "existing repository",
+      "existing repo"
+    ]
+  },
+  {
+    "term": "Join a team that uses mini",
+    "term_zh": "加入已经使用 mini 的团队",
+    "path": "configuration/#join",
+    "zh": "检查已选平台和开发者身份，按需补充缺少的集成。",
+    "en": "Check the selected platforms and your local developer identity. Add a missing agent if needed.",
+    "aliases_zh": [
+      "新同事",
+      "加入项目",
+      "加入团队",
+      "接手项目",
+      "新成员",
+      "克隆项目"
+    ],
+    "aliases": [
+      "join a team",
+      "join an existing project",
+      "join a project",
+      "new teammate",
+      "join existing project"
+    ]
+  },
+  {
+    "term": "What to share in Git",
+    "term_zh": "共享范围与 Git",
+    "path": "configuration/#sharing",
+    "zh": "选择要和同事共享的文件。开发者身份和会话状态留在本机。",
+    "en": "Decide which files to share and which state belongs to each developer.",
+    "aliases_zh": [
+      "共享范围",
+      "哪些文件要提交",
+      "共享文件"
+    ],
+    "aliases": [
+      "what to commit",
+      "shared files"
+    ]
+  },
+  {
+    "term": "Privacy and data handling",
+    "term_zh": "数据与隐私",
+    "path": "configuration/#data-scope",
+    "zh": "查看哪些内容在本机读取，以及提供给助手的摘录可能发往哪里。",
+    "en": "Check what the CLI reads locally and what an agent can send to the model provider.",
+    "aliases_zh": [
+      "隐私",
+      "数据安全",
+      "数据范围",
+      "上传数据",
+      "数据隐私",
+      "隐私保护",
+      "上传",
+      "项目数据",
+      "数据保护",
+      "数据发给谁"
+    ],
+    "aliases": [
+      "privacy",
+      "data privacy",
+      "local data",
+      "private data",
+      "where does my data go",
+      "is data uploaded",
+      "data storage"
+    ]
+  },
+  {
+    "term": "A skill is missing",
+    "term_zh": "找不到 Skill",
+    "path": "troubleshooting/#missing-skill",
+    "zh": "检查平台的安装文件、信任设置和调用方式。",
+    "en": "Check installed files, trust settings and the skill name in your agent.",
+    "aliases_zh": [
+      "找不到 skill",
+      "找不到技能",
+      "skill 不生效",
+      "技能不生效",
+      "缺少技能",
+      "无法调用 skill"
+    ],
+    "aliases": [
+      "missing skill",
+      "skill not working",
+      "skill not found",
+      "skills missing"
+    ]
+  },
+  {
+    "term": "No search results",
+    "term_zh": "检索不到文档",
+    "path": "troubleshooting/#recall",
+    "zh": "检查工作目录、检索来源、关键词和读取告警。",
+    "en": "Verify the project directory, search sources, keywords and warnings.",
+    "aliases_zh": [
+      "检索不到",
+      "查不到",
+      "搜不到",
+      "找不到文档",
+      "没有结果",
+      "检索无结果",
+      "无匹配",
+      "找不到笔记"
+    ],
+    "aliases": [
+      "no search results",
+      "no results",
+      "recall finds nothing",
+      "missing document"
+    ]
+  },
+  {
+    "term": "Contributing",
+    "term_zh": "参与贡献",
+    "path": "contributing/",
+    "zh": "从源码运行检查，修改双语指南并预览官网。",
+    "en": "Check out the project, edit the guides and preview the website.",
+    "aliases_zh": [
+      "参与贡献",
+      "贡献",
+      "贡献指南",
+      "提交文档"
+    ],
+    "aliases": [
+      "contribute",
+      "contributing",
+      "contribution guide"
+    ],
+    "commands": [
+      "pnpm install"
+    ]
+  },
+  {
+    "term": "Retrieval checks in 0.5.2 · PR #43",
+    "term_zh": "0.5.2 检索验证 · PR #43",
+    "path": "benchmarks/#coverage",
+    "zh": "复核文档数量、嵌套目录和未被索引引用的文件对检索的影响。",
+    "en": "See how the tests cover large collections, nested folders and unlisted files.",
+    "commands": [
+      "pr #43",
+      "#43",
+      "pr 43",
+      "pr43"
+    ],
+    "aliases_zh": [
+      "召回优化",
+      "检索优化"
+    ],
+    "aliases": [
+      "retrieval tests"
+    ]
+  },
+  {
+    "term": "Duplicate events on reconnect",
+    "term_zh": "断线续传与重复事件",
+    "path": "case-stream/#incident",
+    "zh": "用事件序号识别重发内容，保留消息中原有的重复字。",
+    "en": "Distinguish a replayed event from a repeated character in a streamed reply.",
+    "aliases_zh": [
+      "断线续传",
+      "重连",
+      "重复字"
+    ],
+    "aliases": [
+      "reconnect",
+      "duplicate events"
+    ]
+  },
+  {
+    "term": "Run the member directory",
+    "term_zh": "运行成员目录示例",
+    "path": "scenarios/#member-starter",
+    "zh": "下载练习仓库，检查姓名搜索、分页和角色筛选。",
+    "en": "Download the starter, trace a page request and add a role filter.",
+    "aliases_zh": [
+      "成员目录示例",
+      "成员列表",
+      "角色筛选"
+    ],
+    "aliases": [
+      "member directory",
+      "role filter"
+    ]
+  },
+  {
+    "term": "JSON fields for mem recall and mem read",
+    "term_zh": "检索与阅读结果的 JSON 字段",
+    "path": "recall/#json-output",
+    "zh": "区分查询结果的 next、单篇续读位置和整批未读完的引用。",
+    "en": "Distinguish the next page of matches from a continuation within one source or a batch of references.",
+    "commands": [
+      "--json",
+      "json output"
+    ],
+    "aliases_zh": [
+      "返回字段",
+      "字段说明"
+    ]
+  },
+  {
+    "term": "Find a session",
+    "term_zh": "查找会话记录",
+    "path": "history/#find-session",
+    "zh": "按时间或关键字找到旧会话，核对项目目录和发言。",
+    "en": "Look up an earlier conversation by date or keyword and verify its project and messages.",
+    "commands": [
+      "mem list",
+      "mem search"
+    ],
+    "aliases_zh": [
+      "查历史",
+      "查会话",
+      "会话记录",
+      "聊天记录"
+    ],
+    "aliases": [
+      "chat history",
+      "search sessions"
+    ]
+  },
+  {
+    "term": "Trae IDE",
+    "term_zh": "Trae IDE",
+    "path": "agents/#trae",
+    "zh": "配置 Trae IDE，核对项目入口与平台能力。",
+    "en": "Set up Trae IDE and check how it reads project instructions.",
+    "commands": [
+      "--trae",
+      "trae"
+    ]
+  },
+  {
+    "term": "Kiro",
+    "term_zh": "Kiro",
+    "path": "agents/#kiro",
+    "zh": "配置 Kiro，核对项目入口与平台能力。",
+    "en": "Set up Kiro and check how it reads project instructions.",
+    "commands": [
+      "--kiro",
+      "kiro"
+    ]
+  },
+  {
+    "term": "Pi · Oh My Pi",
+    "term_zh": "Pi · Oh My Pi",
+    "path": "agents/#pi",
+    "zh": "配置 Pi · Oh My Pi，核对项目入口与平台能力。",
+    "en": "Set up Pi · Oh My Pi and check how it reads project instructions.",
+    "commands": [
+      "--pi",
+      "pi",
+      "--omp",
+      "omp",
+      "oh my pi"
+    ]
+  },
+  {
+    "term": "MiniMax Code",
+    "term_zh": "MiniMax Code",
+    "path": "agents/#minimax",
+    "zh": "配置 MiniMax Code，核对项目入口与平台能力。",
+    "en": "Set up MiniMax Code and check how it reads project instructions.",
+    "commands": [
+      "--mcode",
+      "minimax"
+    ]
+  },
+  {
+    "term": "ZCode",
+    "term_zh": "ZCode",
+    "path": "agents/#zcode",
+    "zh": "配置 ZCode，核对项目入口与平台能力。",
+    "en": "Set up ZCode and check how it reads project instructions.",
+    "commands": [
+      "--zcode",
+      "zcode"
+    ]
+  },
+  {
+    "term": "Factory Droid",
+    "term_zh": "Factory Droid",
+    "path": "agents/#droid",
+    "zh": "配置 Factory Droid，核对项目入口与平台能力。",
+    "en": "Set up Factory Droid and check how it reads project instructions.",
+    "commands": [
+      "--droid",
+      "droid"
+    ]
+  },
+  {
+    "term": "CodeBuddy",
+    "term_zh": "CodeBuddy",
+    "path": "agents/#codebuddy",
+    "zh": "配置 CodeBuddy，核对项目入口与平台能力。",
+    "en": "Set up CodeBuddy and check how it reads project instructions.",
+    "commands": [
+      "--codebuddy",
+      "codebuddy"
+    ]
+  },
+  {
+    "term": "DeepSeek Harness",
+    "term_zh": "DeepSeek Harness",
+    "path": "agents/#dsh",
+    "zh": "配置 DeepSeek Harness，核对项目入口与平台能力。",
+    "en": "Set up DeepSeek Harness and check how it reads project instructions.",
+    "commands": [
+      "--dsh",
+      "dsh"
+    ]
+  },
+  {
+    "term": "Missing session history",
+    "term_zh": "找不到旧会话",
+    "path": "troubleshooting/#session-history",
+    "zh": "排查会话记录缺失、平台不支持和本地文件读取告警。",
+    "en": "Check platform support, session storage and read warnings.",
+    "aliases_zh": [
+      "找不到会话",
+      "查不到会话",
+      "找不到历史",
+      "历史记录丢失",
+      "会话不存在",
+      "会话丢失",
+      "无法读取会话"
+    ],
+    "aliases": [
+      "missing session",
+      "missing history",
+      "cannot read session",
+      "session not found"
+    ]
+  },
+  {
+    "term": "Add another coding agent",
+    "term_zh": "为项目添加编程助手",
+    "path": "upgrade/#add-agent",
+    "zh": "在已有项目中接入新平台，保留其他助手的配置。",
+    "en": "Enable an additional platform in an initialized project.",
+    "aliases_zh": [
+      "添加助手",
+      "添加新助手",
+      "增加助手",
+      "添加平台",
+      "接入新平台"
+    ],
+    "aliases": [
+      "add an agent",
+      "add agent",
+      "another agent",
+      "new platform",
+      "add a platform"
+    ]
+  },
+  {
+    "term": "Continue after compaction",
+    "term_zh": "会话压缩后继续工作",
+    "path": "recall/#compact",
+    "zh": "先找已保存的项目依据，再按平台能力核对压缩前的原话。",
+    "en": "Start with project sources. Check earlier turns when the platform has kept them.",
+    "commands": [
+      "compact",
+      "compaction"
+    ],
+    "aliases_zh": [
+      "会话压缩",
+      "压缩后",
+      "上下文压缩",
+      "压缩前"
+    ],
+    "aliases": [
+      "after compaction",
+      "compact session"
+    ]
+  },
+  {
+    "term": "Troubleshoot installation and hooks",
+    "term_zh": "安装与 Hook 排障",
+    "path": "troubleshooting/#startup",
+    "zh": "检查信任设置、启动脚本、配置文件和 doctor 输出。",
+    "en": "Check project trust, the startup hook, configuration files and doctor output.",
+    "aliases_zh": [
+      "排查 hook",
+      "hook 不生效",
+      "hook 失败",
+      "启动失败",
+      "安装失败",
+      "doctor 报错"
+    ],
+    "aliases": [
+      "troubleshoot hooks",
+      "hook not working",
+      "missing hook",
+      "installation failed"
+    ]
+  },
+  {
+    "term": "0.5.2 release notes",
+    "term_zh": "0.5.2 版本记录",
+    "path": "releases/v0.5.2/",
+    "zh": "本版新增查询翻页与原文续读，支持对检索结果分页，并扩大了项目文档的检索范围。",
+    "en": "This release adds pagination, continuation within a source and wider document coverage.",
+    "commands": [
+      "0.5.2",
+      "v0.5.2"
+    ],
+    "aliases_zh": [
+      "0.5.2 更新",
+      "0.5.2 新功能"
+    ],
+    "aliases": [
+      "what’s new in 0.5.2"
+    ]
   }
 ]

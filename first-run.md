@@ -27,7 +27,7 @@ mini-trellis mem recall "SessionStart contract" --limit 1
 
 In an empty repository initialized with 0.5.2, the output includes these lines. The reference value and body are omitted here.
 
-```text
+```plaintext
 [doc] .trellis/spec/guides/mini-memory.md:15  § SessionStart contract  strong
   Partial excerpt. Use mem read with this ref.
   ref: …

@@ -14,7 +14,7 @@ shared_anchors: ["catalog", "journal", "local", "research", "spec", "work"]
 
 [Project initialization](/install/#new-project) creates `.trellis/` at the project root and installs integration files for the agents you select. These are the main files after running `mini-trellis init --codex -u Sam` in an empty repository. The developer directory takes its name from `-u`.
 
-```text
+```plaintext
 .trellis/
 ├── config.yaml
 ├── .developer
